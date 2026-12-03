@@ -136,6 +136,14 @@ h3{font-size:1rem;font-weight:700}
 .spk.sm{width:30px;height:30px;font-size:.85rem;vertical-align:middle;margin-left:2px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
 .rd{display:block;margin-top:4px;color:var(--mu);font-size:.8rem;line-height:1.5}.rd b{color:var(--tx);font-weight:700}.rd i{font-style:normal}
 .std b i.en{font-style:normal;color:var(--mu);font-weight:600;font-size:.85em}
+.wd{border-bottom:1.5px dotted var(--mu);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wdp{position:fixed;z-index:200;max-width:min(320px,92vw);background:var(--card);color:var(--tx);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:10px 12px;font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+#wdp .wh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin-bottom:4px}
+#wdp .wh b{overflow-wrap:normal;word-break:normal;max-width:100%}
+#wdp .wh b{font-size:1rem}
+#wdp small{color:var(--mu);font-weight:600}
+#wdp .spk{margin-left:auto;width:34px;height:34px}
+#wdp .wm{padding:3px 0;border-top:1px solid var(--ln)}
 .cardbox{position:relative}.cardbox .spk{position:absolute;top:10px;right:10px;width:46px;height:46px;font-size:1.3rem}
 .star.on{color:#ffb300}
 .cardbox{background:var(--card);border-radius:28px;box-shadow:var(--sh);min-height:260px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;margin-bottom:14px}
@@ -293,7 +301,7 @@ var store={
   get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 };
-var VERSION="3.9.3 · 2026.12.03";
+var VERSION="4.0.0 · 2026.12.03";
 var GOAL=780,HGOAL=400;
 
 /* ===== 데이터 ===== */
@@ -1966,46 +1974,78 @@ var CMP=[
 ];
 /* 요약 안의 영어 옆에 🔊 자동 부착 (카드마다 같은 말은 한 번만) */
 var SPK_SKIP={abnormal:1,normal:1,"normal-range":1,mmhg:1,mg:1,ml:1,kg:1,cm:1,mm:1,kcal:1,dl:1,meq:1,iu:1,cc:1,ug:1,l:1,g:1,ph:1,mcg:1,hr:1,min:1,sec:1,vs:1,and:1,or:1,the:1,of:1,to:1,in:1,at:1,by:1};
-var _spkw=null;function hasK(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
-function SPKW(){
-  if(_spkw)return _spkw;_spkw={};
-  function add(x){String(x||"").replace(/\([^)]*\)/g," ").split(/[,=\/;·]| vs /).forEach(function(w){w=w.trim().toLowerCase();if(w.length>=4&&/^[a-z][a-z0-9' \-]*$/.test(w))_spkw[w]=1})}
-  TERMS.concat(ACT).forEach(function(t){add(t.en)});
-  Object.keys(ENM).forEach(function(k){add(ENM[k]);(ENM[k].match(/\(([A-Za-z0-9]+)\)/)||[]).slice(1).forEach(function(a){_spkw[a.toLowerCase()]=1})});
-  ACAD.forEach(function(a){add(a[2])});
-  return _spkw;
+function hasK(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+/* 영어 단어 말풍선 사전 */
+var _wd=null;
+function wkey(x){return String(x||"").toLowerCase().replace(/\s+/g," ").replace(/\.$/,"").trim()}
+function shortT(x,n){x=String(x||"");return x.length>n?x.slice(0,n-1)+"…":x}
+function DICTW(){
+  if(_wd)return _wd;_wd={};
+  function put(k,e){k=wkey(k);if(k.length<2)return;var a=_wd[k]||(_wd[k]=[]);for(var q=0;q<a.length;q++)if(a[q].m===e.m)return;a.push(e)}
+  function cl(ds){return String(ds||"").replace(/\s*\((투약 약어|진료과·병원 부서 약어|임상 약어|기구|수액|마취|수술명|소독·멸균|어려운 말|드레싱카트)\)\s*$/,"")}
+  TERMS.concat(ACT).forEach(function(t){
+    var b=rdBase(t.ko);
+    if(/^[A-Za-z0-9][A-Za-z0-9.\/&\- ']*$/.test(b)){put(b,{m:shortT(cl(t.ds),90),f:t.en})}
+    String(t.en||"").replace(/\([^)]*\)/g," ").split(/[,=;·]| vs /).forEach(function(w){w=w.trim();if(/^[A-Za-z][A-Za-z0-9' \-]*$/.test(w)&&w.length>=3)put(w,{m:t.ko,n:shortT(cl(t.ds),60)})});
+  });
+  Object.keys(ENM).forEach(function(ko){
+    var e=ENM[ko];
+    var base=e.replace(/\s*\([^)]*\)/g,"").trim();
+    if(/^[A-Za-z][A-Za-z0-9' \-]*$/.test(base)&&base.length>=3)put(base,{m:ko});
+    var ab=e.match(/\(([A-Za-z0-9]+)\)/);if(ab)put(ab[1],{m:ko,f:base});
+  });
+  ACAD.forEach(function(a){put(a[0],{m:a[1],f:a[2]});String(a[2]).split(/[,]/).forEach(function(w){w=w.trim();if(/^[A-Za-z][A-Za-z0-9' \-]*$/.test(w)&&w.length>=4)put(w,{m:a[1]})})});
+  return _wd;
 }
 function speakify(html){
   var W="[A-Za-z][A-Za-z0-9'\\-]*",U="(?:[A-Za-z](?:\\.[A-Za-z])+|[A-Z]{1,4}(?:\\/[A-Z]{1,4})+|"+W+")";
-  var re=new RegExp(U+"(?: "+U+")*","g");
-  var parts=html.split(/(<[^>]+>|&[a-z]+;|&#\d+;)/),skip=0,seen={},ok=0,core=0;
+  var re=new RegExp(U+"(?: "+U+")*","g"),D=DICTW();
+  var parts=html.split(/(<[^>]+>|&[a-z]+;|&#\d+;)/),skip=0;
   for(var i=0;i<parts.length;i++){
     var p=parts[i];if(!p)continue;
     if(p.charAt(0)==="<"){
-      if(/^<details/i.test(p))seen={};
-      if(/^<div class="core"/i.test(p))core=1;
-      if(core&&/^<\/div>/i.test(p))core=0;
-      if(/^<(b|h4)[ >]/i.test(p)||/^<i class="en"/i.test(p))ok++;else if(/^<\/(b|h4)>/i.test(p)||/^<\/i>/i.test(p))ok=Math.max(0,ok-1);
-      if(/^<(summary|svg)/i.test(p))skip++;else if(/^<\/(summary|svg)/i.test(p))skip=Math.max(0,skip-1);
+      if(/^<(summary|svg|mark)/i.test(p))skip++;else if(/^<\/(summary|svg|mark)/i.test(p))skip=Math.max(0,skip-1);
       continue;
     }
-    if(p.charAt(0)==="&"||skip||core)continue;
-    var inCtx=ok>0;
+    if(p.charAt(0)==="&"||skip)continue;
     parts[i]=p.replace(re,function(m){
-      var t=m.trim(),k=t.toLowerCase();
-      if(t.length<2||hasK(SPK_SKIP,k)||/^[a-z]{1,2}$/.test(t))return m;
-      if(onlyAbbr(t))return m;
-      if(!inCtx&&!hasK(SPKW(),k))return m;
-      var sp=spkClean(t);if(!sp||seen[k])return m;
-      seen[k]=1;
-      return m+'<button class="spk sm" data-act="say" data-t="'+t.replace(/"/g,"&quot;")+'" aria-label="발음 듣기">🔊</button>';
+      var toks=m.split(" "),out=[],q=0;
+      while(q<toks.length){
+        var hit=0;
+        for(var n=Math.min(4,toks.length-q);n>=1;n--){
+          var ph=toks.slice(q,q+n).join(" "),k=wkey(ph);
+          if(k.length>=2&&!hasK(SPK_SKIP,k)&&!/^[a-z]{1,2}$/.test(ph)&&hasK(D,k)){
+            out.push('<span class="wd" data-act="wd" data-w="'+esc(ph)+'">'+ph+'</span>');q+=n;hit=1;break;
+          }
+        }
+        if(!hit){out.push(toks[q]);q++}
+      }
+      return out.join(" ");
     });
   }
   return parts.join("");
 }
+var wdY=0;
+function closeWd(){var e=document.getElementById("wdp");if(e&&e.parentNode)e.parentNode.removeChild(e)}
+function showWd(el){
+  var w=el.getAttribute("data-w"),k=wkey(w),en=DICTW()[k];
+  var old=document.getElementById("wdp");if(old&&old.getAttribute("data-k")===k&&old._el===el){closeWd();return}
+  closeWd();if(!en)return;
+  var rd=rdRead(w),speak="";
+  en.forEach(function(e){if(!speak&&e.f)speak=e.f});
+  if(!speak&&!onlyAbbr(w))speak=w;
+  var h='<div class="wh"><b>'+esc(w)+'</b>'+(rd?'<small> 읽기 '+esc(rd)+'</small>':'')+(speak?'<button class="spk" data-act="say" data-t="'+esc(speak)+'" aria-label="발음 듣기">🔊</button>':'')+'</div>';
+  h+=en.slice(0,4).map(function(e){return '<div class="wm"><strong>'+esc(e.m)+'</strong>'+(e.f?'<small> · '+esc(e.f)+'</small>':'')+(e.n?'<small> · '+esc(e.n)+'</small>':'')+'</div>'}).join("");
+  var d=document.createElement("div");d.id="wdp";d.setAttribute("data-k",k);d._el=el;d.innerHTML=h;
+  document.body.appendChild(d);wdY=window.pageYOffset||0;
+  var r=el.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight,bw=d.offsetWidth,bh=d.offsetHeight;
+  var left=Math.max(8,Math.min(vw-bw-8,r.left+r.width/2-bw/2));
+  var top=r.bottom+8;if(top+bh>vh-90)top=Math.max(8,r.top-bh-8);
+  d.style.left=left+"px";d.style.top=top+"px";
+}
 function acadHtml(){
   var SV={bp:'<div class="fig"><svg viewBox="0 0 320 120" role="img" aria-label="혈압 파형 그림"><path d="M10 95 C30 95 40 20 60 20 C80 20 85 80 105 88 C120 92 130 92 140 92 C160 92 170 20 190 20 C210 20 215 80 235 88 C250 92 270 92 310 92" fill="none" stroke="var(--ac)" stroke-width="3"/><line x1="10" y1="20" x2="310" y2="20" stroke="var(--er)" stroke-dasharray="4 4"/><line x1="10" y1="92" x2="310" y2="92" stroke="var(--ok)" stroke-dasharray="4 4"/><text x="14" y="14" font-size="11" fill="var(--er)">수축기 (가장 높을 때 · 좌심실 수축)</text><text x="14" y="112" font-size="11" fill="var(--ok)">이완기 (가장 낮을 때 · 좌심실 이완)</text></svg><small>혈압 파형 모식도 (직접 그린 단순 그림)</small></div>',bt:'<div class="fig"><svg viewBox="0 0 320 130" role="img" aria-label="체온계 종류별 범위"><g font-size="11" fill="var(--tx)"><text x="8" y="22">액와 체온계</text><text x="8" y="68">고막 체온계</text><text x="8" y="114">이마 체온계</text></g><line x1="105" y1="28" x2="310" y2="28" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="105" y1="74" x2="310" y2="74" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="105" y1="120" x2="310" y2="120" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="145" y1="28" x2="215" y2="28" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><line x1="135" y1="74" x2="245" y2="74" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><line x1="145" y1="120" x2="215" y2="120" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><g font-size="10" fill="var(--mu)"><text x="145" y="14">36.0~37.0</text><text x="135" y="60">35.8~38.0</text><text x="145" y="106">36.0~37.0</text></g></svg><small>기기별 정상 범위 (℃) · 직접 그린 그림</small></div>',fl:'<div class="fig"><svg viewBox="0 0 320 90" role="img" aria-label="수액 세 가지 구분"><g font-size="11" text-anchor="middle"><rect x="6" y="8" width="96" height="62" rx="12" fill="var(--acs)"/><text x="54" y="30" fill="var(--ac)" font-weight="700">기초수액</text><text x="54" y="48" fill="var(--tx)">생리식염수</text><text x="54" y="62" fill="var(--tx)">포도당</text><rect x="112" y="8" width="96" height="62" rx="12" fill="var(--oks)"/><text x="160" y="30" fill="var(--ok)" font-weight="700">영양수액</text><text x="160" y="48" fill="var(--tx)">분지 아미노산</text><text x="160" y="62" fill="var(--tx)">(헤파비아 등)</text><rect x="218" y="8" width="96" height="62" rx="12" fill="var(--wns)"/><text x="266" y="30" fill="var(--wn)" font-weight="700">특수수액</text><text x="266" y="48" fill="var(--tx)">관류액</text><text x="266" y="62" fill="var(--tx)">혈장증량제</text></g></svg><small>수액 3가지 · 직접 그린 그림</small></div>'};
-  var h='<p class="gh">🏫 실습 자료 요약</p><div class="acs"><b>학원에서 받은 실습 자료</b>를 일반 내용과 따로 모았어요. <mark class="hl">빨간 밑줄</mark> = 학원 자료에서 강조된 부분 · <b>⚠</b> = 자료 안에서 숫자가 서로 달라 선생님께 확인이 필요한 곳. 병원 지침이 항상 먼저예요. (사진 옮기는 과정에서 오타가 있을 수 있어요)</div>';
+  var h='<p class="gh">🏫 실습 자료 요약</p><div class="acs"><b>학원에서 받은 실습 자료</b>를 일반 내용과 따로 모았어요. <b>점선 밑줄</b> 친 영어는 누르면 뜻이 말풍선으로 나와요. <mark class="hl">빨간 밑줄</mark> = 학원 자료에서 강조된 부분 · <b>⚠</b> = 자료 안에서 숫자가 서로 달라 선생님께 확인이 필요한 곳. 병원 지침이 항상 먼저예요. (사진 옮기는 과정에서 오타가 있을 수 있어요)</div>';
   h+='<details class="tk"><summary><b>헷갈리는 것 비교</b><span class="pill n">비교표</span></summary><div class="tkb">'+CMP.map(function(r){return '<div class="std" style="flex-direction:column;gap:3px"><b>'+esc(r[0])+'</b><span style="text-align:left">'+esc(r[1])+'</span></div>'}).join("")+'</div></details>';
   ACARD.forEach(function(c,ci){
     h+='<details class="tk"><summary><b>'+esc(c.t)+'</b><span class="pill n">'+esc(c.tag)+'</span></summary><div class="tkb">';
@@ -2240,6 +2280,7 @@ var H={
     toast("삭제했어요",function(){memo=JSON.parse(snap);commit()});
   },
   /* 용어 */
+  "wd":function(a,e){if(e&&e.stopPropagation)e.stopPropagation();showWd(a)},
   "say":function(a,e){if(e&&e.stopPropagation)e.stopPropagation();say(a.getAttribute("data-t"))},
   "a-mode":function(a){aMode=a.getAttribute("data-v");renderAcad()},
   "a-cat":function(a){aCat=a.getAttribute("data-v");renderAcadChips();renderAcadList()},
@@ -2330,7 +2371,8 @@ document.addEventListener("pointermove",function(e){
 });
 function endDrag(){if(!drag)return;drag=null;renderHome()}
 document.addEventListener("pointerup",endDrag);document.addEventListener("pointercancel",endDrag);
-document.addEventListener("click",function(e){
+window.addEventListener("scroll",function(){if(Math.abs((window.pageYOffset||0)-wdY)>24)closeWd()},true);window.addEventListener("hashchange",closeWd);
+document.addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest(".wd,#wdp")))closeWd();
   var a=e.target.closest&&e.target.closest("[data-act]");if(!a||a.disabled)return;
   var f=H[a.getAttribute("data-act")];if(f)f(a,e);
 });
