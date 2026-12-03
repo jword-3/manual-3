@@ -290,7 +290,7 @@ var store={
   get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 };
-var VERSION="3.8.0 · 2026.12.03";
+var VERSION="3.8.2 · 2026.12.03";
 var GOAL=780,HGOAL=400;
 
 /* ===== 데이터 ===== */
@@ -1631,7 +1631,9 @@ function spkClean(en){
   }).join(" ").trim();
   return /[A-Za-z]/.test(t)?t:"";
 }
-function spkBtn(en){var t=spkClean(en);return t?'<button class="spk" data-act="say" data-t="'+esc(String(en))+'" aria-label="발음 듣기">🔊</button>':""}
+function isAbbr(w){return /^[A-Z0-9]{2,6}$/.test(w)||/^[A-Za-z](\.[A-Za-z])+\.?$/.test(w)||/^[A-Z]{1,4}(\/[A-Z]{1,4})+$/.test(w)||/^(bid|tid|qid|prn|qod|qd|hs|ac|pc|[A-Z][a-z]{1,2}|ht|hr|aa)$/.test(w)&&w.length<=4&&!/^(Tab|Med|Ped|Uro)$/.test(w)}
+function onlyAbbr(en){var w=String(en||"").replace(/[\u3131-\uD7A3]+/g," ").replace(/[()→,;·=]/g," ").split(/\s+/).filter(function(x){return /[A-Za-z]/.test(x)});return w.length>0&&w.every(isAbbr)}
+function spkBtn(en){var t=onlyAbbr(en)?"":spkClean(en);return t?'<button class="spk" data-act="say" data-t="'+esc(String(en))+'" aria-label="발음 듣기">🔊</button>':""}
 function say(en){
   var t=spkClean(en);if(!t)return;
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast("이 폰에서는 소리가 지원되지 않아요");return}
@@ -1657,7 +1659,7 @@ function renderTermChips(){
   $("#t-chips").innerHTML=CATS.map(function(c){return '<button class="chip'+(c[0]===tCat?" on":"")+'" data-act="t-cat" data-v="'+c[0]+'">'+c[1]+'</button>'}).join("");
 }
 function termHtml(t){
-  return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p>'+rdLine(t)+(t.my?'<button class="link" data-act="term-edit" data-id="'+esc(t.id)+'">수정</button>':"")+'</div>'+spkBtn(t.en)+'<button class="star'+(star[t.key]?" on":"")+'" data-act="star" data-key="'+esc(t.key)+'" aria-label="별표">★</button></div>';
+  return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p>'+rdLine(t)+(t.my?'<button class="link" data-act="term-edit" data-id="'+esc(t.id)+'">수정</button>':"")+'</div>'+(onlyAbbr(rdBase(t.ko))?"":spkBtn(t.en))+'<button class="star'+(star[t.key]?" on":"")+'" data-act="star" data-key="'+esc(t.key)+'" aria-label="별표">★</button></div>';
 }
 function termList(){
   var q=tQ.trim().toLowerCase().replace(/\s+/g,"");
@@ -1989,6 +1991,7 @@ function speakify(html){
     parts[i]=p.replace(re,function(m){
       var t=m.trim(),k=t.toLowerCase();
       if(t.length<2||SPK_SKIP[k]||/^[a-z]{1,2}$/.test(t))return m;
+      if(isAbbr(t))return m;
       if(!inCtx&&!SPKW()[k])return m;
       var sp=spkClean(t);if(!sp||seen[k])return m;
       seen[k]=1;
@@ -2042,11 +2045,11 @@ function renderAcadList(){
   var q=aQ.trim().toLowerCase().replace(/\s+/g,"");
   var l=ACT.filter(function(t){if(aCat!=="all"&&acat(t)!==aCat)return false;return !q||(t.ko+" "+t.en+" "+t.ds).toLowerCase().replace(/\s+/g,"").indexOf(q)>=0});
   $("#a-count").textContent=l.length+"개";
-  $("#a-list").innerHTML=l.length?l.map(function(t){return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p>'+rdLine(t)+'</div>'+spkBtn(t.en)+'</div>'}).join(""):'<p class="empty">찾는 용어가 없어요.</p>';
+  $("#a-list").innerHTML=l.length?l.map(function(t){return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p>'+rdLine(t)+'</div>'+(onlyAbbr(rdBase(t.ko))?"":spkBtn(t.en))+'</div>'}).join(""):'<p class="empty">찾는 용어가 없어요.</p>';
 }
 function renderAcadCards(){
   var n=ACAD.length;aIdx=(aIdx+n)%n;var x=ACAD[aIdx];
-  $("#a-box").innerHTML='<p class="sub small" style="text-align:center;margin:0 0 8px">'+(aIdx+1)+' / '+n+' · 카드를 누르면 뒤집혀요</p><div class="cardbox'+(aFlip?" back":"")+'" data-act="a-flip" role="button" tabindex="0">'+spkBtn(aFlip?x[2]:x[0])+(aFlip?'<b>'+esc(x[1]+"\n"+x[2])+'</b>':'<small>약어</small><b>'+esc(x[0])+'</b>')+'</div><div class="row" style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="flex:1" data-act="a-move" data-v="-1">← 이전</button><button class="btn" style="flex:1" data-act="a-move" data-v="1">다음 →</button></div>';
+  $("#a-box").innerHTML='<p class="sub small" style="text-align:center;margin:0 0 8px">'+(aIdx+1)+' / '+n+' · 카드를 누르면 뒤집혀요</p><div class="cardbox'+(aFlip?" back":"")+'" data-act="a-flip" role="button" tabindex="0">'+(aFlip?spkBtn(x[2]):"")+(aFlip?'<b>'+esc(x[1]+"\n"+x[2])+'</b>':'<small>약어</small><b>'+esc(x[0])+'</b>')+'</div><div class="row" style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="flex:1" data-act="a-move" data-v="-1">← 이전</button><button class="btn" style="flex:1" data-act="a-move" data-v="1">다음 →</button></div>';
 }
 function renderTasks(){
   var h='<header class="top"><div><p class="eyebrow">현장 가이드</p><h1>업무 <span class="em">🩺</span></h1></div></header><p class="sub" style="margin:-6px 2px 4px">병원 지침과 담당 선생님 설명이 항상 먼저예요.</p>';
