@@ -146,7 +146,7 @@ details.tk[open] summary::after{transform:rotate(-135deg);margin-bottom:-2px}
 .tkb ol{margin:0;padding-left:20px}.tkb li{margin-bottom:8px}
 .tkb ul{margin:0;padding-left:18px}
 .std{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;background:var(--fill);border-radius:12px;margin-bottom:6px;font-size:.9rem}
-.std b{flex:none}.std span{color:var(--mu);text-align:right}
+.std{flex-wrap:wrap}.std b{flex:none;max-width:100%;overflow-wrap:anywhere}.std span{color:var(--mu);text-align:right;min-width:0;flex:1 1 9em;overflow-wrap:anywhere}
 .say{background:var(--acs);color:var(--ac);border-radius:16px 16px 16px 4px;padding:13px 15px;font-weight:600;font-size:.95rem}
 .jar{display:flex;flex-wrap:wrap;gap:6px}
 
@@ -1887,6 +1887,8 @@ var CMP=[
  ["bid · tid · qid · q.d · qod","하루 2번 · 3번 · 4번 · 매일 1회 · 이틀마다(격일)"],
  ["IV · ID · S.C","정맥주사 · 피내주사 · 피하주사"],
  ["OS vs OS · OD · OU","OS: 정형외과(진료과) 또는 왼쪽 눈(눈 약어) / OD 오른쪽 눈 / OU 양쪽 눈"],
+ ["NS (같은 약어 다른 뜻)","진료과 NS = 신경외과 (neuro surgery) / 수액 NS = Normal saline (생리식염수)"],
+ ["세척 (같은 말 다른 뜻)","소독 용어 세척 = 먼지·얼룩 제거 / 임상 약어의 세척 = irrigation (상처·관 씻어냄)"],
  ["D/C vs D.C","D/C 퇴원 (discharge) / D.C 중단·중지 (discontinue)"],
  ["I&D vs I&O","I&D 절개와 배액 / I&O 섭취량과 배설량"],
  ["AU · AD · AS","양쪽 귀 · 오른쪽 귀 · 왼쪽 귀"]
