@@ -290,7 +290,7 @@ var store={
   get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 };
-var VERSION="3.5.0 · 2026.12.03";
+var VERSION="3.6.0 · 2026.12.03";
 var GOAL=780,HGOAL=400;
 
 /* ===== 데이터 ===== */
@@ -1595,16 +1595,16 @@ function allTerms(){
 }
 /* 영어·약어 한글 읽기 + 원래 말 */
 var RDL={A:"에이",B:"비",C:"씨",D:"디",E:"이",F:"에프",G:"지",H:"에이치",I:"아이",J:"제이",K:"케이",L:"엘",M:"엠",N:"엔",O:"오",P:"피",Q:"큐",R:"알",S:"에스",T:"티",U:"유",V:"브이",W:"더블유",X:"엑스",Y:"와이",Z:"제트","1":"원","2":"투","0":"제로"};
-var RDO={"Pt":"피티","Tx":"티엑스","Sx":"에스엑스","Cx":"씨엑스","Dx":"디엑스","Px":"피엑스","Fx":"에프엑스","BaE":"비에이이","qh / a.h":"큐에이치","dyspnea":"디스프니어","hyperpnea":"하이퍼프니어","arrhythmia":"어리드미아","hemovac":"헤모백","scalpel":"스칼펠","blade":"블레이드","fascia":"파시아","coagulation":"코애귤레이션","suction":"석션","Foley catheter":"폴리 카테터","indicator tape":"인디케이터 테이프","Forcep-Jar":"포셉 자","osmotic diuretics":"오스모틱 다이유레틱스","bilirubin":"빌리루빈","lactate":"락테이트","I&O":"아이앤오","I&D":"아이앤디","hr":"아워","ht":"하이트","Wt":"웨이트","amp":"앰플","amt":"어마운트","aq":"아쿠아","Tab":"타블렛","stat":"스탯","cap":"캡슐","inj":"인젝션","Med":"메드","supp":"서포지토리","para":"파라","grav":"그라비다","gtt":"거트","syr.":"시럽","syr":"시럽","adm.":"어드미션","Uro":"유로","Ped":"피디","V":"브이 (바이알)","c":"씨 (with, '위드'로 읽음)","aa":"에이에이","hook":"후크","saw":"소","drill":"드릴","Hct":"에이치씨티","Mannitol":"만니톨","Albumin":"알부민","Kypho":"카이포","bovie":"보비","Metzenbaum":"멧젠바움","Mosquito":"모스키토","Kelly":"켈리","Kocher":"코허","Allis":"앨리스","knife / mess":"나이프 / 메스","mess":"메스","cutting scissor":"커팅 시저","iris scissor":"아이리스 시저","Irris scissor":"아이리스 시저","cut scissor":"컷 시저","tooth forceps":"투스 포셉","smooth forceps":"스무스 포셉","sponge-holding forceps":"스펀지 홀딩 포셉","tissue forceps":"티슈 포셉","hemostatic forceps":"헤모스태틱 포셉","Towel clamp":"타월 클램프","suction tip":"석션 팁","retractor":"리트랙터","곡반 · bowl · tray":"볼 · 트레이","Mayo stand":"메이요 스탠드","dressing cart":"드레싱 카트","Betadine":"베타딘","Alcohol":"알코올","Boric-acid":"보릭 애시드","Povidone":"포비돈","long Forcep-Jar":"롱 포셉 자","Gauze":"거즈","Pus pan":"퍼스 팬","Elastic Bandage":"일래스틱 밴디지","Plaster":"플라스터","Stapler":"스테이플러","Remover":"리무버","Steri-Strip":"스테리 스트립","Fix roll":"픽스 롤","culture tube":"컬처 튜브","Ringer's Lactated":"링거 락테이티드","DW":"디더블유","bid":"비아이디","tid":"티아이디","qid":"큐아이디","prn":"피알엔","qod":"큐오디","X-ray":"엑스레이","qd":"큐디","hs":"에이치에스","ac":"에이씨","pc":"피씨","ad lib":"애드 립","L-tube":"엘 튜브","Rx":"알엑스"};
+var RDO={"Roll Cotton":"롤 코튼","knife or mess":"나이프 오어 메스","cutting":"커팅","iris":"아이리스","tooth":"투스","smooth":"스무스","sponge-holding":"스펀지 홀딩","kelly":"켈리","allis":"앨리스","tissue":"티슈","spring":"스프링","hemostatic":"헤모스태틱","normal-range":"노멀 레인지","Mayo stand":"메이요 스탠드","Pt":"피티","Tx":"티엑스","Sx":"에스엑스","Cx":"씨엑스","Dx":"디엑스","Px":"피엑스","Fx":"에프엑스","BaE":"비에이이","qh / a.h":"큐에이치","dyspnea":"디스프니어","hyperpnea":"하이퍼프니어","arrhythmia":"어리드미아","hemovac":"헤모백","scalpel":"스칼펠","blade":"블레이드","fascia":"파시아","coagulation":"코애귤레이션","suction":"석션","Foley catheter":"폴리 카테터","indicator tape":"인디케이터 테이프","Forcep-Jar":"포셉 자","osmotic diuretics":"오스모틱 다이유레틱스","bilirubin":"빌리루빈","lactate":"락테이트","I&O":"아이앤오","I&D":"아이앤디","hr":"아워","ht":"하이트","Wt":"웨이트","amp":"앰플","amt":"어마운트","aq":"아쿠아","Tab":"타블렛","stat":"스탯","cap":"캡슐","inj":"인젝션","Med":"메드","supp":"서포지토리","para":"파라","grav":"그라비다","gtt":"거트","syr.":"시럽","syr":"시럽","adm.":"어드미션","Uro":"유로","Ped":"피디","V":"브이 (바이알)","c":"씨 (with, '위드'로 읽음)","aa":"에이에이","hook":"후크","saw":"소","drill":"드릴","Hct":"에이치씨티","Mannitol":"만니톨","Albumin":"알부민","Kypho":"카이포","bovie":"보비","Metzenbaum":"멧젠바움","Mosquito":"모스키토","Kelly":"켈리","Kocher":"코허","Allis":"앨리스","knife / mess":"나이프 / 메스","mess":"메스","cutting scissor":"커팅 시저","iris scissor":"아이리스 시저","Irris scissor":"아이리스 시저","cut scissor":"컷 시저","tooth forceps":"투스 포셉","smooth forceps":"스무스 포셉","sponge-holding forceps":"스펀지 홀딩 포셉","tissue forceps":"티슈 포셉","hemostatic forceps":"헤모스태틱 포셉","Towel clamp":"타월 클램프","suction tip":"석션 팁","retractor":"리트랙터","곡반 · bowl · tray":"볼 · 트레이","Mayo stand":"메이요 스탠드","dressing cart":"드레싱 카트","Betadine":"베타딘","Alcohol":"알코올","Boric-acid":"보릭 애시드","Povidone":"포비돈","long Forcep-Jar":"롱 포셉 자","Gauze":"거즈","Pus pan":"퍼스 팬","Elastic Bandage":"일래스틱 밴디지","Plaster":"플라스터","Stapler":"스테이플러","Remover":"리무버","Steri-Strip":"스테리 스트립","Fix roll":"픽스 롤","culture tube":"컬처 튜브","Ringer's Lactated":"링거 락테이티드","DW":"디더블유","bid":"비아이디","tid":"티아이디","qid":"큐아이디","prn":"피알엔","qod":"큐오디","X-ray":"엑스레이","qd":"큐디","hs":"에이치에스","ac":"에이씨","pc":"피씨","ad lib":"애드 립","L-tube":"엘 튜브","Rx":"알엑스"};
 var RDLAT={"bid":"bis in die (하루 두 번)","tid":"ter in die (하루 세 번)","qid":"quater in die (하루 네 번)","qd":"quaque die (매일)","q.d":"quaque die (매일)","qod":"quaque altera die (이틀에 한 번)","q.h":"quaque hora (매시간)","qh / a.h":"quaque hora (매시간)","prn":"pro re nata (필요할 때)","h.s":"hora somni (잠자는 시간)","hs":"hora somni (잠자는 시간)","a.c":"ante cibum (밥 먹기 전)","ac":"ante cibum (밥 먹기 전)","p.c":"post cibum (밥 먹은 후)","pc":"post cibum (밥 먹은 후)","c":"cum (라틴어 '~와 함께')","PO":"per os (입으로)","NPO":"nil per os (입으로 아무것도 없음)","aa":"ana (각각)","grav":"gravida (임신한)","aq":"aqua (물)","stat":"statim (즉시)"};
 function rdKo(w){
   var o=w.replace(/[^A-Za-z0-9]/g,"").split("");
   return o.map(function(ch){return RDL[ch.toUpperCase()]||ch}).join("");
 }
 function rdBase(k){return k.replace(/\s*\([^)]*\)\s*$/,"").trim()}
-function rdLine(t){
-  var k=t.ko,b=rdBase(k);
-  if(/[ㄱ-힣]/.test(b)&&!RDO[k]&&!RDO[b])return "";
+function rdRead(k){
+  var b=rdBase(k);
+  if(/[\u3131-\uD7A3]/.test(b)&&!RDO[k]&&!RDO[b])return "";
   var r=RDO[k]||RDO[b];
   if(!r){
     var tok=b.split(/[\s]+/)[0],core=tok.replace(/[^A-Za-z0-9]/g,"");
@@ -1612,6 +1612,10 @@ function rdLine(t){
     if(b.indexOf(" ")>=0&&!/^[A-Z]{1,5}(\/[A-Z]{1,5})$/.test(b))up=false;
     if(up&&core.length>=1&&core.length<=7)r=rdKo(core);
   }
+  return r||"";
+}
+function rdLine(t){
+  var k=t.ko,b=rdBase(k),r=rdRead(k);
   if(!r)return "";
   var lt=RDLAT[k]||RDLAT[b]||"";
   return '<small class="rd">읽기 <b>'+esc(r)+'</b>'+(lt?' · 원래 말 <i>'+esc(lt)+'</i>':'')+'</small>';
@@ -1959,15 +1963,18 @@ var SPK_SKIP={mmhg:1,mg:1,ml:1,kg:1,cm:1,mm:1,kcal:1,dl:1,meq:1,iu:1,cc:1,ug:1,l
 function speakify(html){
   var W="[A-Za-z][A-Za-z0-9'\\-]*",U="(?:[A-Za-z](?:\\.[A-Za-z])+|[A-Z]{1,4}(?:\\/[A-Z]{1,4})+|"+W+")";
   var re=new RegExp(U+"(?: "+U+")*","g");
-  var parts=html.split(/(<[^>]+>|&[a-z]+;|&#\d+;)/),skip=0,seen={};
+  var parts=html.split(/(<[^>]+>|&[a-z]+;|&#\d+;)/),skip=0,seen={},ok=0,core=0;
   for(var i=0;i<parts.length;i++){
     var p=parts[i];if(!p)continue;
     if(p.charAt(0)==="<"){
       if(/^<details/i.test(p))seen={};
+      if(/^<div class="core"/i.test(p))core=1;
+      if(core&&/^<\/div>/i.test(p))core=0;
+      if(/^<(b|h4)[ >]/i.test(p)||/^<i class="en"/i.test(p))ok++;else if(/^<\/(b|h4)>/i.test(p)||/^<\/i>/i.test(p))ok=Math.max(0,ok-1);
       if(/^<(summary|svg)/i.test(p))skip++;else if(/^<\/(summary|svg)/i.test(p))skip=Math.max(0,skip-1);
       continue;
     }
-    if(p.charAt(0)==="&"||skip)continue;
+    if(p.charAt(0)==="&"||skip||!ok||core)continue;
     parts[i]=p.replace(re,function(m){
       var t=m.trim(),k=t.toLowerCase();
       if(t.length<2||SPK_SKIP[k]||/^[a-z]{1,2}$/.test(t))return m;
@@ -1988,13 +1995,13 @@ function acadHtml(){
     if(c.svg)h+=SV[c.svg];
     c.secs.forEach(function(x){
       h+='<h4>'+esc(x.h)+'</h4>';
-      if(x.rows)h+=x.rows.map(function(r){return '<div class="std"><b>'+hl(r[0])+'</b><span>'+hl(r[1])+'</span></div>'}).join("");
+      if(x.rows)h+=x.rows.map(function(r){var rk=rdRead(String(r[0]).replace(/[⟦⟧]/g,"").trim());return '<div class="std"><b>'+hl(r[0])+(rk?'<i class="en"> · '+esc(rk)+'</i>':'')+'</b><span>'+hl(r[1])+'</span></div>'}).join("");
       if(x.ul)h+='<ul>'+x.ul.map(function(p){return "<li>"+hl(p)+"</li>"}).join("")+'</ul>';
       if(x.say)h+='<div class="say">'+esc(x.say)+'</div>';
       if(x.svg)h+=SV[x.svg];
       if(x.note)h+='<div class="'+(x.note.indexOf("⚠")===0?"warnx":"sub small")+'" style="'+(x.note.indexOf("⚠")===0?"":"margin:6px 2px")+'">'+esc(x.note)+'</div>';
     });
-    if(HARD[ci])h+='<h4>어려운 말 · 영어 쉬운 풀이</h4>'+HARD[ci].map(function(r){return '<div class="std"><b>'+esc(r[0])+(ENM[r[0]]?'<i class="en"> '+esc(ENM[r[0]])+'</i>':'')+'</b><span>'+esc(r[1])+'</span></div>'}).join("");
+    if(HARD[ci])h+='<h4>어려운 말 · 영어 쉬운 풀이</h4>'+HARD[ci].map(function(r){var rk=ENM[r[0]]?"":rdRead(r[0]);return '<div class="std"><b>'+esc(r[0])+(ENM[r[0]]?'<i class="en"> '+esc(ENM[r[0]])+'</i>':'')+(rk?'<i class="en"> · '+esc(rk)+'</i>':'')+'</b><span>'+esc(r[1])+'</span></div>'}).join("");
     h+='</div></details>';
   });
   var hh='';
