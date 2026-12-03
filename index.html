@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="간조실습">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACc0lEQVR42u3d0VHjQBBF0ZaKDJwexGKIxelBDOKXsoWRZkYSmj43gd1aTr3WQlkM0zTF9n29fYTadbldd/hThu1wAHF2KO1xMNGNkmY4mOhPSQMcWPRKpAoHFn0TGcnou5ovU8lyYJFkQkYyTEgbHGSk8rH0rGCR8MSMZJiQchxkpPUxksFH++9zqPtGs2E8VuMgg4+RDP325fbMoTVnxWwYj3kcZPDhrGjlWTEbxsNyaOVymA3dMbAc8rMVFeNwU/R4WSyHnBWV4XBTNHtZLIecFcGhhg2fr+/+FWQ5BIfgEByCQ/+vl/DR8vBWI8shOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh+AQHBIcgkNwCA7BITgU3iYYu77bL8Nf/pD3F1oOwSE4BIfgEByCQ3AIDsEhOCQ4BIfgEByCQ3AIDsEhOASHBIfgEByKnj7UtP+ndBp+EumQjxhZDsEhOASH4BAcEhyCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4BAcgkNwCA7BIcXBbxOMBO8vtByCQ3BIcGgBjoYvfVZPXW5XyyFnRXCoMQ6PHZr99SOWQ86KinG4LHr8lVaWQ86KanC4LLpjYDm07KwYD7PhmUNFD6TGw2w8Ww4+yHBWVPR9DuNhNp4tBx/JZfxxVvjILMMzhyp+tmI80s7GouXgI6eMpWeFj4QyImKYpil8FhmL+gdSE5JHRsn/VvhIImP1WXFikrCo/T6HCelbRtVymJCOWTTDgUh/LBrjoKQbExvioOTsJvbAAcoZQfzsGx1pxzG4bf33AAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACc0lEQVR42u3d0VHjQBBF0ZaKDJwexGKIxelBDOKXsoWRZkYSmj43gd1aTr3WQlkM0zTF9n29fYTadbldd/hThu1wAHF2KO1xMNGNkmY4mOhPSQMcWPRKpAoHFn0TGcnou5ovU8lyYJFkQkYyTEgbHGSk8rH0rGCR8MSMZJiQchxkpPUxksFH++9zqPtGs2E8VuMgg4+RDP325fbMoTVnxWwYj3kcZPDhrGjlWTEbxsNyaOVymA3dMbAc8rMVFeNwU/R4WSyHnBWV4XBTNHtZLIecFcGhhg2fr+/+FWQ5BIfgEByCQ/+vl/DR8vBWI8shOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh+AQHBIcgkNwCA7BITgU3iYYu77bL8Nf/pD3F1oOwSE4BIfgEByCQ3AIDsEhOCQ4BIfgEByCQ3AIDsEhOASHBIfgEByKnj7UtP+ndBp+EumQjxhZDsEhOASH4BAcEhyCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4BAcgkNwCA7BIcXBbxOMBO8vtByCQ3BIcGgBjoYvfVZPXW5XyyFnRXCoMQ6PHZr99SOWQ86KinG4LHr8lVaWQ86KanC4LLpjYDm07KwYD7PhmUNFD6TGw2w8Ww4+yHBWVPR9DuNhNp4tBx/JZfxxVvjILMMzhyp+tmI80s7GouXgI6eMpWeFj4QyImKYpil8FhmL+gdSE5JHRsn/VvhIImP1WXFikrCo/T6HCelbRtVymJCOWTTDgUh/LBrjoKQbExvioOTsJvbAAcoZQfzsGx1pxzG4bf33AAAAAElFTkSuQmCC">
 <meta name="theme-color" content="#ec5a86">
 <title>실습 노트</title>
 <style>
@@ -123,7 +126,7 @@ h3{font-size:1rem;font-weight:700}
 /* terms */
 .term{padding:15px 0;border-bottom:1px solid var(--ln);display:flex;gap:10px}
 .term:last-child{border-bottom:0}
-.term .b{flex:1;min-width:0}
+.term .b{flex:1;min-width:0;overflow-wrap:anywhere}
 .term strong{font-size:1.02rem;font-weight:800}
 .term em{font-style:normal;color:var(--mu);font-size:.84rem;margin-left:6px;font-weight:600}
 .term p{margin-top:4px;font-size:.92rem;color:var(--tx);opacity:.85}
@@ -238,7 +241,7 @@ html[data-theme=dark][data-pal=blue]{--ac:#6f93ff;--ac2:#8aa8ff;--acs:#1f2a4a}
 .daily{padding:16px 18px}
 .cheer{font-weight:800;font-size:.95rem;color:var(--ac);margin-bottom:12px}
 .dt2{display:flex;gap:10px;background:var(--fill);border-radius:20px;padding:14px 14px 14px 16px}
-.dt2>div{flex:1;min-width:0}
+.dt2>div{flex:1;min-width:0;overflow-wrap:anywhere}
 .dt2 small{display:block;font-size:.74rem;font-weight:800;color:var(--mu);margin-bottom:4px}
 .dt2 strong{font-size:1.05rem;font-weight:800}.dt2 em{font-style:normal;color:var(--mu);font-size:.84rem;margin-left:6px;font-weight:600}
 .dt2 p{margin-top:4px;font-size:.9rem;opacity:.85}
@@ -290,7 +293,7 @@ var store={
   get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 };
-var VERSION="3.8.2 · 2026.12.03";
+var VERSION="3.9.2 · 2026.12.03";
 var GOAL=780,HGOAL=400;
 
 /* ===== 데이터 ===== */
@@ -1419,7 +1422,7 @@ var CHEERS=["오늘도 한 걸음씩 ✨","모르는 건 부끄러운 게 아니
 function dayNum(){return Math.floor(parseD(today()).getTime()/864e5)}
 function dailyHtml(){
   var n=dayNum(),ts=TERMS,t=ts[(n*7)%ts.length],c=CHEERS[n%CHEERS.length];
-  return '<section class="card daily"><p class="cheer">'+esc(c)+'</p><div class="dt2"><div><small>오늘의 용어 💡</small><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p></div>'+spkBtn(t.en)+'<button class="star'+(star[t.key]?" on":"")+'" data-act="star" data-key="'+esc(t.key)+'" aria-label="별표">★</button></div></section>';
+  return '<section class="card daily"><p class="cheer">'+esc(c)+'</p><div class="dt2"><div><small>오늘의 용어 💡</small><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p></div>'+(onlyAbbr(rdBase(t.ko))?"":spkBtn(t.en))+'<button class="star'+(star[t.key]?" on":"")+'" data-act="star" data-key="'+esc(t.key)+'" aria-label="별표">★</button></div></section>';
 }
 function burst(){
   var em=[palSticker(),"✨","💖","⭐","🎀"];
@@ -1595,7 +1598,7 @@ function allTerms(){
 }
 /* 영어·약어 한글 읽기 + 원래 말 */
 var RDL={A:"에이",B:"비",C:"씨",D:"디",E:"이",F:"에프",G:"지",H:"에이치",I:"아이",J:"제이",K:"케이",L:"엘",M:"엠",N:"엔",O:"오",P:"피",Q:"큐",R:"알",S:"에스",T:"티",U:"유",V:"브이",W:"더블유",X:"엑스",Y:"와이",Z:"제트","1":"원","2":"투","0":"제로"};
-var RDO={"Roll Cotton":"롤 코튼","knife or mess":"나이프 오어 메스","cutting":"커팅","iris":"아이리스","tooth":"투스","smooth":"스무스","sponge-holding":"스펀지 홀딩","kelly":"켈리","allis":"앨리스","tissue":"티슈","spring":"스프링","hemostatic":"헤모스태틱","normal-range":"노멀 레인지","Mayo stand":"메이요 스탠드","Pt":"피티","Tx":"티엑스","Sx":"에스엑스","Cx":"씨엑스","Dx":"디엑스","Px":"피엑스","Fx":"에프엑스","BaE":"비에이이","qh / a.h":"큐에이치","dyspnea":"디스프니어","hyperpnea":"하이퍼프니어","arrhythmia":"어리드미아","hemovac":"헤모백","scalpel":"스칼펠","blade":"블레이드","fascia":"파시아","coagulation":"코애귤레이션","suction":"석션","Foley catheter":"폴리 카테터","indicator tape":"인디케이터 테이프","Forcep-Jar":"포셉 자","osmotic diuretics":"오스모틱 다이유레틱스","bilirubin":"빌리루빈","lactate":"락테이트","I&O":"아이앤오","I&D":"아이앤디","hr":"아워","ht":"하이트","Wt":"웨이트","amp":"앰플","amt":"어마운트","aq":"아쿠아","Tab":"타블렛","stat":"스탯","cap":"캡슐","inj":"인젝션","Med":"메드","supp":"서포지토리","para":"파라","grav":"그라비다","gtt":"거트","syr.":"시럽","syr":"시럽","adm.":"어드미션","Uro":"유로","Ped":"피디","V":"브이 (바이알)","c":"씨 (with, '위드'로 읽음)","aa":"에이에이","hook":"후크","saw":"소","drill":"드릴","Hct":"에이치씨티","Mannitol":"만니톨","Albumin":"알부민","Kypho":"카이포","bovie":"보비","Metzenbaum":"멧젠바움","Mosquito":"모스키토","Kelly":"켈리","Kocher":"코허","Allis":"앨리스","knife / mess":"나이프 / 메스","mess":"메스","cutting scissor":"커팅 시저","iris scissor":"아이리스 시저","Irris scissor":"아이리스 시저","cut scissor":"컷 시저","tooth forceps":"투스 포셉","smooth forceps":"스무스 포셉","sponge-holding forceps":"스펀지 홀딩 포셉","tissue forceps":"티슈 포셉","hemostatic forceps":"헤모스태틱 포셉","Towel clamp":"타월 클램프","suction tip":"석션 팁","retractor":"리트랙터","곡반 · bowl · tray":"볼 · 트레이","Mayo stand":"메이요 스탠드","dressing cart":"드레싱 카트","Betadine":"베타딘","Alcohol":"알코올","Boric-acid":"보릭 애시드","Povidone":"포비돈","long Forcep-Jar":"롱 포셉 자","Gauze":"거즈","Pus pan":"퍼스 팬","Elastic Bandage":"일래스틱 밴디지","Plaster":"플라스터","Stapler":"스테이플러","Remover":"리무버","Steri-Strip":"스테리 스트립","Fix roll":"픽스 롤","culture tube":"컬처 튜브","Ringer's Lactated":"링거 락테이티드","DW":"디더블유","bid":"비아이디","tid":"티아이디","qid":"큐아이디","prn":"피알엔","qod":"큐오디","X-ray":"엑스레이","qd":"큐디","hs":"에이치에스","ac":"에이씨","pc":"피씨","ad lib":"애드 립","L-tube":"엘 튜브","Rx":"알엑스"};
+var RDO={"Roll Cotton":"롤 코튼","knife or mess":"나이프 오어 메스","cutting":"커팅","iris":"아이리스","tooth":"투스","smooth":"스무스","sponge-holding":"스펀지 홀딩","kelly":"켈리","allis":"앨리스","tissue":"티슈","spring":"스프링","hemostatic":"헤모스태틱","normal-range":"노멀 레인지","Mayo stand":"메이요 스탠드","Pt":"피티","Tx":"티엑스","Sx":"에스엑스","Cx":"씨엑스","Dx":"디엑스","Px":"피엑스","Fx":"에프엑스","BaE":"비에이이","qh / a.h":"큐에이치","dyspnea":"디스프니어","hyperpnea":"하이퍼프니어","arrhythmia":"어리드미아","hemovac":"헤모백","scalpel":"스칼펠","blade":"블레이드","fascia":"파시아","coagulation":"코애귤레이션","suction":"석션","Foley catheter":"폴리 카테터","indicator tape":"인디케이터 테이프","Forcep-Jar":"포셉 자","osmotic diuretics":"오스모틱 다이유레틱스","bilirubin":"빌리루빈","lactate":"락테이트","I&O":"아이앤오","I&D":"아이앤디","hr":"아워","ht":"하이트","Wt":"웨이트","amp":"앰플","amt":"어마운트","aq":"아쿠아","Tab":"타블렛","stat":"스탯","cap":"캡슐","inj":"인젝션","Med":"메드","supp":"서포지토리","para":"파라","grav":"그라비다","syr.":"시럽","syr":"시럽","adm.":"어드미션","Uro":"유로","Ped":"피디","V":"브이 (바이알)","c":"씨 (with, '위드'로 읽음)","aa":"에이에이","hook":"후크","saw":"소","drill":"드릴","Hct":"에이치씨티","Mannitol":"만니톨","Albumin":"알부민","Kypho":"카이포","bovie":"보비","Metzenbaum":"멧젠바움","Mosquito":"모스키토","Kelly":"켈리","Kocher":"코허","Allis":"앨리스","knife / mess":"나이프 / 메스","mess":"메스","cutting scissor":"커팅 시저","iris scissor":"아이리스 시저","Irris scissor":"아이리스 시저","cut scissor":"컷 시저","tooth forceps":"투스 포셉","smooth forceps":"스무스 포셉","sponge-holding forceps":"스펀지 홀딩 포셉","tissue forceps":"티슈 포셉","hemostatic forceps":"헤모스태틱 포셉","Towel clamp":"타월 클램프","suction tip":"석션 팁","retractor":"리트랙터","곡반 · bowl · tray":"볼 · 트레이","Mayo stand":"메이요 스탠드","dressing cart":"드레싱 카트","Betadine":"베타딘","Alcohol":"알코올","Boric-acid":"보릭 애시드","Povidone":"포비돈","long Forcep-Jar":"롱 포셉 자","Gauze":"거즈","Pus pan":"퍼스 팬","Elastic Bandage":"일래스틱 밴디지","Plaster":"플라스터","Stapler":"스테이플러","Remover":"리무버","Steri-Strip":"스테리 스트립","Fix roll":"픽스 롤","culture tube":"컬처 튜브","Ringer's Lactated":"링거 락테이티드","DW":"디더블유","bid":"비아이디","tid":"티아이디","qid":"큐아이디","prn":"피알엔","qod":"큐오디","X-ray":"엑스레이","qd":"큐디","hs":"에이치에스","ac":"에이씨","pc":"피씨","ad lib":"애드 립","L-tube":"엘 튜브","Rx":"알엑스"};
 var RDLAT={"bid":"bis in die (하루 두 번)","tid":"ter in die (하루 세 번)","qid":"quater in die (하루 네 번)","qd":"quaque die (매일)","q.d":"quaque die (매일)","qod":"quaque altera die (이틀에 한 번)","q.h":"quaque hora (매시간)","qh / a.h":"quaque hora (매시간)","prn":"pro re nata (필요할 때)","h.s":"hora somni (잠자는 시간)","hs":"hora somni (잠자는 시간)","a.c":"ante cibum (밥 먹기 전)","ac":"ante cibum (밥 먹기 전)","p.c":"post cibum (밥 먹은 후)","pc":"post cibum (밥 먹은 후)","c":"cum (라틴어 '~와 함께')","PO":"per os (입으로)","NPO":"nil per os (입으로 아무것도 없음)","aa":"ana (각각)","grav":"gravida (임신한)","aq":"aqua (물)","stat":"statim (즉시)"};
 function rdKo(w){
   var o=w.replace(/[^A-Za-z0-9]/g,"").split("");
@@ -1631,7 +1634,7 @@ function spkClean(en){
   }).join(" ").trim();
   return /[A-Za-z]/.test(t)?t:"";
 }
-function isAbbr(w){return /^[A-Z0-9]{2,6}$/.test(w)||/^[A-Za-z](\.[A-Za-z])+\.?$/.test(w)||/^[A-Z]{1,4}(\/[A-Z]{1,4})+$/.test(w)||/^(bid|tid|qid|prn|qod|qd|hs|ac|pc|[A-Z][a-z]{1,2}|ht|hr|aa)$/.test(w)&&w.length<=4&&!/^(Tab|Med|Ped|Uro)$/.test(w)}
+function isAbbr(w){return /^[A-Z0-9]{2,6}$/.test(w)||/^[A-Za-z](\.[A-Za-z])+\.?$/.test(w)||/^[A-Z]{1,4}(\/[A-Z]{1,4})+$/.test(w)||/^(bid|tid|qid|prn|qod|qd|hs|ac|pc|[A-Z][a-z]{1,2}|ht|hr|aa|vs)$/.test(w)&&w.length<=4&&!/^(Tab|Med|Ped|Uro)$/.test(w)}
 function onlyAbbr(en){var w=String(en||"").replace(/[\u3131-\uD7A3]+/g," ").replace(/[()→,;·=]/g," ").split(/\s+/).filter(function(x){return /[A-Za-z]/.test(x)});return w.length>0&&w.every(isAbbr)}
 function spkBtn(en){var t=onlyAbbr(en)?"":spkClean(en);return t?'<button class="spk" data-act="say" data-t="'+esc(String(en))+'" aria-label="발음 듣기">🔊</button>':""}
 function say(en){
@@ -1668,7 +1671,7 @@ function termList(){
     if(tCat==="my"&&!t.my)return false;
     if(tCat!=="all"&&tCat!=="star"&&tCat!=="my"&&t.cat!==tCat)return false;
     if(!q)return true;
-    return (t.ko+" "+t.en+" "+t.ds).toLowerCase().replace(/\s+/g,"").indexOf(q)>=0;
+    return (t.ko+" "+t.en+" "+t.ds+" "+rdRead(t.ko)).toLowerCase().replace(/\s+/g,"").indexOf(q)>=0;
   });
 }
 function renderTermList(){
@@ -1861,7 +1864,7 @@ var ACARD=[
  {t:"드레싱 카트 (Dressing-cart)",tag:"드레싱",secs:[
   {h:"정의·목적",ul:["정의: 상처를 깨끗하게 하고 소독, 약물처치 후 거즈·붕대로 상처를 보호하는 것 → 상처 치유 촉진","목적: 감염 & 출혈 방지, 습도 제공, 분비물 흡수, 상처 보호"]},
   {h:"소독약",rows:[["H2O2 (과산화수소수)","무색. 상처에 접촉하면 즉시 분해되며 소독작용. 피부를 자극하지 않음. 균 성장 억제"],["Betadine","황갈색 액체. 외용 살균소독제"],["Alcohol","주사 시 피부소독. 휘발성·인화성이 있어 취급 주의. 70~75%에서 소독력이 가장 강함"],["Boric-acid","붕산 20g + 멸균증류수 1000ml. 자극성이 적고 약한 살균력·항곰팡이 작용. 건강한 피부에서는 거의 흡수되지 않으나 화상피부·습진 등 개방성 상처에 용이"],["Povidone","기구소독 및 광범위 피부소독에 이용. 자극성으로 개방성 상처에는 부적합"]]},
-  {h:"도구·재료",rows:[["long Forcep-Jar","드레싱 도구, 멸균된 볼·거즈를 꺼낼 때"],["cut scissor","hemovac 제거 시 culture tube에 일부 잘라 넣을 때"],["Irris scissor","안과나 성형외과에서 사용하는 가위(일반 scissor보다 작음) — cut scissor 없을 때"],["Mosquito","소독볼을 잡을 때, Forcep 대신 폴리줄 잡을 때"],["Kelly","Mosquito보다 입꼬리가 긴 것"],["Gauze","2x2, 2x2 Y, 4x4, 4x8 (⟦1 inch => 2.5cm⟧)"],["Pus pan","곡반. 드레싱할 때 오염물 모으는 것"],["Elastic Bandage","EB. 탄력붕대"],["Plaster","반창고. EB 고정 시 사용"],["Stapler","hemovac 제거 시 구멍 메울 때 (hemo=혈액, vac=vacuum 진공)"],["Remover","Stapler 제거 시 사용"],["mess","조직을 절개하거나 절제하기 위해 사용하는 외과용 칼 (필요시 실밥 제거 시 사용)"],["Roll Cotton","(원본 설명 없음)"],["Steri-Strip","살이 벌어지지 않게 붙여주는 것"],["Fix roll","고정시키는 테이프 (드레싱 시 거즈 고정에 사용)"],["culture tube","상처부위 및 수술 후 필요시 검체물 세균 배양을 위해 검체물을 담는 튜브"]]}]},
+  {h:"도구·재료",rows:[["long Forcep-Jar","드레싱 도구, 멸균된 볼·거즈를 꺼낼 때"],["cut scissor","hemovac 제거 시 culture tube에 일부 잘라 넣을 때"],["Irris scissor","안과나 성형외과에서 사용하는 가위(일반 scissor보다 작음) — cut scissor 없을 때"],["Mosquito","소독볼을 잡을 때, Forcep 대신 폴리줄 잡을 때"],["Kelly","Mosquito보다 입꼬리가 긴 것"],["Gauze","2x2, 2x2 Y, 4x4, 4x8 (⟦1 inch = 2.5cm⟧)"],["Pus pan","곡반. 드레싱할 때 오염물 모으는 것"],["Elastic Bandage","EB. 탄력붕대"],["Plaster","반창고. EB 고정 시 사용"],["Stapler","hemovac 제거 시 구멍 메울 때 (hemo=혈액, vac=vacuum 진공)"],["Remover","Stapler 제거 시 사용"],["mess","조직을 절개하거나 절제하기 위해 사용하는 외과용 칼 (필요시 실밥 제거 시 사용)"],["Roll Cotton","(원본 설명 없음)"],["Steri-Strip","살이 벌어지지 않게 붙여주는 것"],["Fix roll","고정시키는 테이프 (드레싱 시 거즈 고정에 사용)"],["culture tube","상처부위 및 수술 후 필요시 검체물 세균 배양을 위해 검체물을 담는 튜브"]]}]},
  {t:"기구 (수술·처치 도구)",tag:"기구",secs:[
   {h:"칼·가위",rows:[["knife or mess","조직을 절개하거나 절제. scalpel과 blade로 구성"],["Metzenbaum","조직을 박리하는 가위. 가볍고 가위날이 얇으며 날 끝이 부드러움"],["cutting","Doctor's or Nurse's scissor. 봉합사나 딱딱한 물체를 자름"],["iris","성형외과나 안과에서 주로 사용"]]},
   {h:"집게 (forceps)",rows:[["tooth","끝에 이빨이 있어 조직이 빠지는 것을 막음. 조직 손상 위험이 있어 장이나 혈관 등을 잡으면 안 됨"],["smooth","이빨 없이 옆으로 홈이 있어 조직이 빠지는 것을 막음. 부드러운 조직을 잡을 때"],["sponge-holding","끝이 큰 둥근 모양. cotton ball이나 거즈를 잡을 때"],["Mosquito","straight·curved 두 종류. fascia를 고정"],["kelly","straight·curved 두 종류. 지침기·지혈기·핀셋 등 다양한 용도"],["Kocher","straight·curved 두 종류. 잡는 힘이 강해 fascia 등을 잡아당길 때"],["allis","fascia를 잡거나 피하지방을 잡아서 당길 때"],["tissue","조직을 잡을 때"],["spring","(원본 설명 없음)"],["Towel clamp","수술포 등을 고정할 때"],["hemostatic","혈관을 잡거나 조직을 잡아서 지혈할 때. 크기와 끝 모양이 여러 가지 (straight, curved, right angle 등)"]]},
@@ -1963,7 +1966,7 @@ var CMP=[
 ];
 /* 요약 안의 영어 옆에 🔊 자동 부착 (카드마다 같은 말은 한 번만) */
 var SPK_SKIP={abnormal:1,normal:1,"normal-range":1,mmhg:1,mg:1,ml:1,kg:1,cm:1,mm:1,kcal:1,dl:1,meq:1,iu:1,cc:1,ug:1,l:1,g:1,ph:1,mcg:1,hr:1,min:1,sec:1,vs:1,and:1,or:1,the:1,of:1,to:1,in:1,at:1,by:1};
-var _spkw=null;
+var _spkw=null;function hasK(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
 function SPKW(){
   if(_spkw)return _spkw;_spkw={};
   function add(x){String(x||"").replace(/\([^)]*\)/g," ").split(/[,=\/;·]| vs /).forEach(function(w){w=w.trim().toLowerCase();if(w.length>=4&&/^[a-z][a-z0-9' \-]*$/.test(w))_spkw[w]=1})}
@@ -1990,9 +1993,9 @@ function speakify(html){
     var inCtx=ok>0;
     parts[i]=p.replace(re,function(m){
       var t=m.trim(),k=t.toLowerCase();
-      if(t.length<2||SPK_SKIP[k]||/^[a-z]{1,2}$/.test(t))return m;
-      if(isAbbr(t))return m;
-      if(!inCtx&&!SPKW()[k])return m;
+      if(t.length<2||hasK(SPK_SKIP,k)||/^[a-z]{1,2}$/.test(t))return m;
+      if(onlyAbbr(t))return m;
+      if(!inCtx&&!hasK(SPKW(),k))return m;
       var sp=spkClean(t);if(!sp||seen[k])return m;
       seen[k]=1;
       return m+'<button class="spk sm" data-act="say" data-t="'+t.replace(/"/g,"&quot;")+'" aria-label="발음 듣기">🔊</button>';
@@ -2001,8 +2004,8 @@ function speakify(html){
   return parts.join("");
 }
 function acadHtml(){
-  var SV={bp:'<div class="fig"><svg viewBox="0 0 320 120" role="img" aria-label="혈압 파형 그림"><path d="M10 95 C30 95 40 20 60 20 C80 20 85 80 105 88 C120 92 130 92 140 92 C160 92 170 20 190 20 C210 20 215 80 235 88 C250 92 270 92 310 92" fill="none" stroke="var(--ac)" stroke-width="3"/><line x1="10" y1="20" x2="310" y2="20" stroke="var(--er)" stroke-dasharray="4 4"/><line x1="10" y1="92" x2="310" y2="92" stroke="var(--ok)" stroke-dasharray="4 4"/><text x="14" y="14" font-size="11" fill="var(--er)">수축기 (가장 높을 때 · 좌심실 수축)</text><text x="14" y="112" font-size="11" fill="var(--ok)">이완기 (가장 낮을 때 · 좌심실 이완)</text></svg><small>혈압 파형 모식도 (직접 그린 단순 그림)</small></div>',bt:'<div class="fig"><svg viewBox="0 0 320 130" role="img" aria-label="체온계 종류별 범위"><g font-size="11" fill="var(--tx)"><text x="8" y="22">액와 체온계</text><text x="8" y="68">고막 체온계</text><text x="8" y="114">이마 체온계</text></g><line x1="105" y1="28" x2="310" y2="28" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="105" y1="74" x2="310" y2="74" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="105" y1="120" x2="310" y2="120" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="145" y1="28" x2="215" y2="28" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><line x1="135" y1="74" x2="245" y2="74" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><line x1="145" y1="120" x2="215" y2="120" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><g font-size="10" fill="var(--mu)"><text x="145" y="14">36.0~37.0</text><text x="135" y="60">35.8~38.0</text><text x="145" y="106">36.0~37.0</text></g></svg><small>학원 자료의 기기별 정상 범위 (℃) · 직접 그린 그림</small></div>',fl:'<div class="fig"><svg viewBox="0 0 320 90" role="img" aria-label="수액 세 가지 구분"><g font-size="11" text-anchor="middle"><rect x="6" y="8" width="96" height="62" rx="12" fill="var(--acs)"/><text x="54" y="30" fill="var(--ac)" font-weight="700">기초수액</text><text x="54" y="48" fill="var(--tx)">생리식염수</text><text x="54" y="62" fill="var(--tx)">포도당</text><rect x="112" y="8" width="96" height="62" rx="12" fill="var(--oks)"/><text x="160" y="30" fill="var(--ok)" font-weight="700">영양수액</text><text x="160" y="48" fill="var(--tx)">분지 아미노산</text><text x="160" y="62" fill="var(--tx)">(헤파비아 등)</text><rect x="218" y="8" width="96" height="62" rx="12" fill="var(--wns)"/><text x="266" y="30" fill="var(--wn)" font-weight="700">특수수액</text><text x="266" y="48" fill="var(--tx)">관류액</text><text x="266" y="62" fill="var(--tx)">혈장증량제</text></g></svg><small>수액 3가지 (학원 자료) · 직접 그린 그림</small></div>'};
-  var h='<p class="gh">🏫 학원 자료 요약 (학원 기준)</p><div class="acs"><b>학원에서 받은 실습 자료</b>를 일반 내용과 따로 모았어요. <mark class="hl">빨간 밑줄</mark> = 학원 자료에서 강조된 부분 · <b>⚠</b> = 자료 안에서 숫자가 서로 달라 선생님께 확인이 필요한 곳. 병원 지침이 항상 먼저예요. (사진 옮기는 과정에서 오타가 있을 수 있어요)</div>';
+  var SV={bp:'<div class="fig"><svg viewBox="0 0 320 120" role="img" aria-label="혈압 파형 그림"><path d="M10 95 C30 95 40 20 60 20 C80 20 85 80 105 88 C120 92 130 92 140 92 C160 92 170 20 190 20 C210 20 215 80 235 88 C250 92 270 92 310 92" fill="none" stroke="var(--ac)" stroke-width="3"/><line x1="10" y1="20" x2="310" y2="20" stroke="var(--er)" stroke-dasharray="4 4"/><line x1="10" y1="92" x2="310" y2="92" stroke="var(--ok)" stroke-dasharray="4 4"/><text x="14" y="14" font-size="11" fill="var(--er)">수축기 (가장 높을 때 · 좌심실 수축)</text><text x="14" y="112" font-size="11" fill="var(--ok)">이완기 (가장 낮을 때 · 좌심실 이완)</text></svg><small>혈압 파형 모식도 (직접 그린 단순 그림)</small></div>',bt:'<div class="fig"><svg viewBox="0 0 320 130" role="img" aria-label="체온계 종류별 범위"><g font-size="11" fill="var(--tx)"><text x="8" y="22">액와 체온계</text><text x="8" y="68">고막 체온계</text><text x="8" y="114">이마 체온계</text></g><line x1="105" y1="28" x2="310" y2="28" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="105" y1="74" x2="310" y2="74" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="105" y1="120" x2="310" y2="120" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="145" y1="28" x2="215" y2="28" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><line x1="135" y1="74" x2="245" y2="74" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><line x1="145" y1="120" x2="215" y2="120" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><g font-size="10" fill="var(--mu)"><text x="145" y="14">36.0~37.0</text><text x="135" y="60">35.8~38.0</text><text x="145" y="106">36.0~37.0</text></g></svg><small>기기별 정상 범위 (℃) · 직접 그린 그림</small></div>',fl:'<div class="fig"><svg viewBox="0 0 320 90" role="img" aria-label="수액 세 가지 구분"><g font-size="11" text-anchor="middle"><rect x="6" y="8" width="96" height="62" rx="12" fill="var(--acs)"/><text x="54" y="30" fill="var(--ac)" font-weight="700">기초수액</text><text x="54" y="48" fill="var(--tx)">생리식염수</text><text x="54" y="62" fill="var(--tx)">포도당</text><rect x="112" y="8" width="96" height="62" rx="12" fill="var(--oks)"/><text x="160" y="30" fill="var(--ok)" font-weight="700">영양수액</text><text x="160" y="48" fill="var(--tx)">분지 아미노산</text><text x="160" y="62" fill="var(--tx)">(헤파비아 등)</text><rect x="218" y="8" width="96" height="62" rx="12" fill="var(--wns)"/><text x="266" y="30" fill="var(--wn)" font-weight="700">특수수액</text><text x="266" y="48" fill="var(--tx)">관류액</text><text x="266" y="62" fill="var(--tx)">혈장증량제</text></g></svg><small>수액 3가지 · 직접 그린 그림</small></div>'};
+  var h='<p class="gh">🏫 실습 자료 요약</p><div class="acs"><b>학원에서 받은 실습 자료</b>를 일반 내용과 따로 모았어요. <mark class="hl">빨간 밑줄</mark> = 학원 자료에서 강조된 부분 · <b>⚠</b> = 자료 안에서 숫자가 서로 달라 선생님께 확인이 필요한 곳. 병원 지침이 항상 먼저예요. (사진 옮기는 과정에서 오타가 있을 수 있어요)</div>';
   h+='<details class="tk"><summary><b>헷갈리는 것 비교</b><span class="pill n">비교표</span></summary><div class="tkb">'+CMP.map(function(r){return '<div class="std" style="flex-direction:column;gap:3px"><b>'+esc(r[0])+'</b><span style="text-align:left">'+esc(r[1])+'</span></div>'}).join("")+'</div></details>';
   ACARD.forEach(function(c,ci){
     h+='<details class="tk"><summary><b>'+esc(c.t)+'</b><span class="pill n">'+esc(c.tag)+'</span></summary><div class="tkb">';
@@ -2034,7 +2037,7 @@ function acat(t){var d=t.ds;
 function renderAcad(){
   var h='<header class="top"><div><p class="eyebrow">학원에서 받은 자료</p><h1>학원 <span class="em">🏫</span></h1></div></header>';
   h+='<div class="seg"><button data-act="a-mode" data-v="sum" class="'+(aMode==="sum"?"on":"")+'">요약</button><button data-act="a-mode" data-v="dict" class="'+(aMode==="dict"?"on":"")+'">용어</button><button data-act="a-mode" data-v="cards" class="'+(aMode==="cards"?"on":"")+'">약어 암기</button></div>';
-  if(aMode==="sum")h+=acadHtml().replace('<p class="gh">🏫 학원 자료 요약 (학원 기준)</p>','');
+  if(aMode==="sum")h+=acadHtml().replace('<p class="gh">🏫 실습 자료 요약</p>','');
   else if(aMode==="dict")h+='<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="in" id="a-q" placeholder="약어, 한글, 영어, 기구 이름으로 검색" autocomplete="off" value="'+esc(aQ)+'"></div><div class="chips" id="a-chips"></div><p class="sub small" id="a-count" style="margin:0 2px 8px"></p><section class="card" id="a-list" style="padding:4px 18px"></section>';
   else h+='<div id="a-box"></div>';
   $("#v-acad").innerHTML=h;
@@ -2043,7 +2046,7 @@ function renderAcad(){
 function renderAcadChips(){$("#a-chips").innerHTML=ACATS.map(function(c){return '<button class="chip'+(c[0]===aCat?" on":"")+'" data-act="a-cat" data-v="'+c[0]+'">'+c[1]+'</button>'}).join("")}
 function renderAcadList(){
   var q=aQ.trim().toLowerCase().replace(/\s+/g,"");
-  var l=ACT.filter(function(t){if(aCat!=="all"&&acat(t)!==aCat)return false;return !q||(t.ko+" "+t.en+" "+t.ds).toLowerCase().replace(/\s+/g,"").indexOf(q)>=0});
+  var l=ACT.filter(function(t){if(aCat!=="all"&&acat(t)!==aCat)return false;return !q||(t.ko+" "+t.en+" "+t.ds+" "+rdRead(t.ko)).toLowerCase().replace(/\s+/g,"").indexOf(q)>=0});
   $("#a-count").textContent=l.length+"개";
   $("#a-list").innerHTML=l.length?l.map(function(t){return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p>'+rdLine(t)+'</div>'+(onlyAbbr(rdBase(t.ko))?"":spkBtn(t.en))+'</div>'}).join(""):'<p class="empty">찾는 용어가 없어요.</p>';
 }
