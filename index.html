@@ -1,0 +1,2268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ec5a86">
+<title>실습 노트</title>
+<style>
+:root{
+  --bg:#fff6f3;--card:#fff;--tx:#3b2f36;--mu:#9a8a92;--ln:#f4e6e6;--fill:#fbeeee;
+  --ac:#ec5a86;--ac2:#d94673;--acs:#ffe6ee;--on:#fff;
+  --ok:#25a67c;--oks:#def6ec;--wn:#e08a2e;--wns:#fff0d9;--er:#e5546c;--ers:#ffe3e8;--pu:#8f6fe0;--pus:#eee7ff;
+  --sh:0 2px 4px rgba(236,90,134,.05),0 8px 22px rgba(236,90,134,.09);
+  --r:26px;--tab:64px;--hg1:#ff86a6;--hg2:#c58bf2;--ctat:#d9457a;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#1b1518;--card:#262026;--tx:#f7eef1;--mu:#b3a2aa;--ln:#3a2f35;--fill:#312a30;
+  --ac:#ff8aab;--ac2:#ffa3bd;--acs:#4a2634;--on:#1b1518;
+  --ok:#5fd6aa;--oks:#173a2e;--wn:#ffb86a;--wns:#3b2a14;--er:#ff8a9a;--ers:#4a1f27;--pu:#c3a8ff;--pus:#31264d;
+  --sh:0 1px 2px rgba(0,0,0,.3)}}
+:root[data-theme=dark]{
+  --bg:#1b1518;--card:#262026;--tx:#f7eef1;--mu:#b3a2aa;--ln:#3a2f35;--fill:#312a30;
+  --ac:#ff8aab;--ac2:#ffa3bd;--acs:#4a2634;--on:#1b1518;
+  --ok:#5fd6aa;--oks:#173a2e;--wn:#ffb86a;--wns:#3b2a14;--er:#ff8a9a;--ers:#4a1f27;--pu:#c3a8ff;--pus:#31264d;
+  --sh:0 1px 2px rgba(0,0,0,.3)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.5;letter-spacing:-.01em;word-break:keep-all;padding-bottom:calc(var(--tab) + 28px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+h1,h2,h3,p{margin:0}
+.view{display:none;max-width:560px;margin:0 auto;padding:18px 16px 0}
+.view.on{display:block}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 2px 16px}
+.eyebrow{color:var(--mu);font-size:.85rem;font-weight:600}
+h1{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+h2{font-size:1.2rem;font-weight:800;letter-spacing:-.02em}
+h3{font-size:1rem;font-weight:700}
+.sub{color:var(--mu);font-size:.88rem}
+.small{font-size:.8rem}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:700;background:var(--acs);color:var(--ac)}
+.pill.ok{background:var(--oks);color:var(--ok)}.pill.wn{background:var(--wns);color:var(--wn)}.pill.er{background:var(--ers);color:var(--er)}.pill.pu{background:var(--pus);color:var(--pu)}.pill.n{background:var(--fill);color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 20px;border-radius:16px;font-weight:700;background:var(--fill);color:var(--tx)}
+.btn.pri{background:var(--ac);color:#fff}.btn.pri:active{background:var(--ac2)}
+.btn.wide{width:100%}.btn.sm{min-height:38px;padding:0 14px;border-radius:12px;font-size:.88rem}
+.btn.dng{background:var(--ers);color:var(--er)}
+.btn[disabled]{opacity:.45;cursor:default}
+.link{color:var(--ac);font-weight:700;font-size:.9rem;padding:8px 2px}
+/* hero */
+.hero{border-radius:32px;background:linear-gradient(145deg,var(--hg1) 0%,var(--hg2) 100%);color:#fff;border-radius:28px;padding:20px;box-shadow:0 12px 30px rgba(236,90,134,.30);margin-bottom:14px}
+:root[data-theme=dark] .hero,:root:not([data-theme=light]) .hero{border-radius:32px;}
+.hero .row{display:flex;align-items:center;gap:18px}
+.ring{position:relative;width:124px;height:124px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:1.9rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ring span{font-size:.75rem;opacity:.85;margin-top:3px}
+.stats{flex:1;display:flex;flex-direction:column;gap:11px;min-width:0}
+.stat small{display:block;font-size:.76rem;opacity:.82;font-weight:600}
+.stat b{font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.stat i{font-style:normal;font-size:.78rem;opacity:.8;font-weight:600}
+.bar{height:7px;background:rgba(255,255,255,.28);border-radius:9px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:#fff;border-radius:9px}
+.cta{margin-top:18px;width:100%;min-height:54px;border-radius:18px;background:#fff;color:var(--ctat);font-weight:800;font-size:1.02rem}
+.cta.done{background:rgba(255,255,255,.2);color:#fff}
+.hint{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--sh)}
+.hint p{flex:1;font-size:.9rem;font-weight:600}
+.hint.wn{background:var(--wns);box-shadow:none}.hint.wn p{color:var(--wn)}
+.hint.ac{background:var(--acs);box-shadow:none}.hint.ac p{color:var(--ac)}
+/* calendar */
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead .mv{width:40px;height:40px;border-radius:12px;background:var(--fill);font-size:1.2rem;font-weight:700}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.dow span{text-align:center;font-size:.72rem;color:var(--mu);font-weight:700;padding-bottom:4px}
+.grid button{position:relative;aspect-ratio:1/1.08;border-radius:14px;background:var(--fill);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.88rem;font-weight:700;color:var(--tx)}
+.grid button small{font-size:.66rem;font-weight:800;line-height:1.1}
+.grid .e{background:none}
+.grid .off{opacity:.38}
+.grid .ok{background:var(--oks)}.grid .ok small{color:var(--ok)}
+.grid .wn{background:var(--wns)}.grid .wn small{color:var(--wn)}
+.grid .er{background:var(--ers)}.grid .er small{color:var(--er)}
+.grid .un{background:none;box-shadow:inset 0 0 0 1.5px var(--ln)}
+.grid .un small{color:var(--mu)}
+.grid .td{box-shadow:inset 0 0 0 2px var(--ac)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.74rem;color:var(--mu);font-weight:600}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.plan{margin-top:12px;font-size:.86rem;color:var(--mu);font-weight:600;line-height:1.5}
+.plan.wn{color:var(--wn)}
+/* segmented & chips */
+.seg{display:flex;background:var(--fill);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;min-height:40px;border-radius:11px;font-weight:700;color:var(--mu)}
+.seg button.on{background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;padding:0 15px;border-radius:999px;background:var(--card);color:var(--mu);font-weight:700;font-size:.88rem;box-shadow:var(--sh)}
+.chip.on{background:var(--tx);color:var(--bg)}
+/* inputs */
+.in,.sel,.ta{width:100%;background:var(--fill);border:2px solid transparent;border-radius:14px;padding:13px 14px;outline:none}
+.in:focus,.sel:focus,.ta:focus{border-color:var(--ac);background:var(--card)}
+.ta{min-height:92px;resize:none;line-height:1.5}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field>span{font-size:.82rem;font-weight:700;color:var(--mu)}
+.search{position:relative;margin-bottom:10px}
+.search .in{padding-left:42px;background:var(--card);box-shadow:var(--sh)}
+.search svg{position:absolute;left:14px;top:50%;margin-top:-10px;width:20px;height:20px;stroke:var(--mu);fill:none;stroke-width:2;stroke-linecap:round}
+/* list rows */
+.item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--ln)}
+.item:last-child{border-bottom:0}
+.item .tx{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.96rem}
+.item .meta{font-size:.76rem;color:var(--mu);margin-top:3px}
+.item.done .tx{text-decoration:line-through;color:var(--mu)}
+.ck{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--ln);margin-top:1px;display:flex;align-items:center;justify-content:center;color:transparent}
+.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.kind{flex:none;margin-top:1px}
+.dnav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dnav .mv{width:42px;height:42px;border-radius:14px;background:var(--card);box-shadow:var(--sh);font-size:1.1rem;font-weight:700;flex:none}
+.dnav .dt{flex:1;text-align:center;font-weight:800;font-size:1.05rem}
+.dnav .dt small{display:block;font-size:.75rem;color:var(--mu);font-weight:600}
+.kinds{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.kinds button{min-height:36px;padding:0 13px;border-radius:999px;background:var(--fill);font-weight:700;font-size:.85rem;color:var(--mu)}
+.kinds button.on{background:var(--ac);color:#fff}
+/* terms */
+.term{padding:15px 0;border-bottom:1px solid var(--ln);display:flex;gap:10px}
+.term:last-child{border-bottom:0}
+.term .b{flex:1;min-width:0}
+.term strong{font-size:1.02rem;font-weight:800}
+.term em{font-style:normal;color:var(--mu);font-size:.84rem;margin-left:6px;font-weight:600}
+.term p{margin-top:4px;font-size:.92rem;color:var(--tx);opacity:.85}
+.star{flex:none;width:40px;height:40px;border-radius:12px;font-size:1.25rem;color:var(--ln)}
+.star.on{color:#ffb300}
+.cardbox{background:var(--card);border-radius:28px;box-shadow:var(--sh);min-height:260px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;margin-bottom:14px}
+.cardbox small{color:var(--mu);font-weight:700;font-size:.78rem;margin-bottom:12px}
+.cardbox b{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;white-space:pre-wrap}
+.cardbox.back b{font-size:1.15rem;font-weight:700;line-height:1.6}
+.two{display:flex;gap:10px}.two>*{flex:1}
+/* tasks */
+details.tk{background:var(--card);border-radius:20px;box-shadow:var(--sh);margin-bottom:10px;overflow:hidden}
+details.tk summary{list-style:none;padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:60px}
+details.tk summary::-webkit-details-marker{display:none}
+details.tk summary b{flex:1;font-size:1.02rem;font-weight:800}
+details.tk summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px 2px;border-right:2.5px solid var(--mu);border-bottom:2.5px solid var(--mu);border-radius:2px;transform:rotate(45deg);transition:transform .15s}
+details.tk[open] summary::after{transform:rotate(-135deg);margin-bottom:-2px}
+.tkb{padding:0 18px 18px}
+.tkb h4{margin:16px 0 8px;font-size:.82rem;color:var(--mu);font-weight:800}
+.tkb ol{margin:0;padding-left:20px}.tkb li{margin-bottom:8px}
+.tkb ul{margin:0;padding-left:18px}
+.std{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;background:var(--fill);border-radius:12px;margin-bottom:6px;font-size:.9rem}
+.std b{flex:none}.std span{color:var(--mu);text-align:right}
+.say{background:var(--acs);color:var(--ac);border-radius:16px 16px 16px 4px;padding:13px 15px;font-weight:600;font-size:.95rem}
+.jar{display:flex;flex-wrap:wrap;gap:6px}
+
+mark.hl{background:linear-gradient(transparent 58%,rgba(255,86,86,.32) 58%);color:inherit;border-radius:2px;padding:0 1px;font-weight:700}
+.warnx{background:var(--wns);color:var(--wn);border-radius:12px;padding:10px 12px;font-size:.84rem;font-weight:600;margin:8px 0}
+.acs{background:var(--acs);border-radius:16px;padding:12px 14px;margin:6px 0 12px;font-size:.82rem;color:var(--tx)}
+.acs b{color:var(--ac)}
+.core{background:var(--acs);border-radius:14px;padding:10px 14px;margin:2px 0 6px;font-size:.9rem}.core b{color:var(--ac)}.core ul{margin:6px 0 0;padding-left:18px}.core li{margin:3px 0;font-weight:600}.core p{margin:6px 0 0;color:var(--mu);font-weight:600;font-size:.84rem}
+.fig{background:var(--fill);border-radius:14px;padding:8px;margin:8px 0;text-align:center}
+.fig svg{width:100%;height:auto;max-width:420px}
+.fig small{display:block;color:var(--mu);font-size:.72rem;margin-top:2px}
+.gh{margin:22px 4px 10px;font-size:.9rem;color:var(--mu);font-weight:800}
+/* more */
+.menu{background:var(--card);border-radius:20px;box-shadow:var(--sh);margin-bottom:14px;overflow:hidden}
+.menu>*{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 18px;min-height:58px;text-align:left;border-bottom:1px solid var(--ln)}
+.menu>*:last-child{border-bottom:0}
+.menu b{font-weight:700}
+.sect{margin:22px 4px 10px;font-size:.85rem;color:var(--mu);font-weight:800}
+.dchips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dchips button{width:100%;height:44px;border-radius:14px;background:var(--fill);font-weight:800;color:var(--mu)}
+.dchips button.on{background:var(--ac);color:#fff}
+.prog{height:8px;background:var(--fill);border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;width:100%;text-align:left}
+details.fold{background:var(--card);border-radius:20px;box-shadow:var(--sh);margin-bottom:10px}
+details.fold>summary{list-style:none;padding:16px 18px;font-weight:800;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font-size:1.4rem;color:var(--mu);font-weight:500}
+details.fold[open]>summary::after{content:"−"}
+details.fold .fb{padding:0 18px 16px}
+.fb p,.fb li{font-size:.92rem;margin-bottom:8px}
+.fb ul{padding-left:18px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+td,th{border-bottom:1px solid var(--ln);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mu);font-size:.76rem}
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+.tabbar .in2{pointer-events:auto;width:100%;max-width:520px;height:var(--tab);display:flex;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 8px 28px rgba(20,30,50,.16);padding:6px}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mu);text-decoration:none;font-size:.7rem;font-weight:700;border-radius:18px}
+.tabbar a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current=page]{color:var(--ac);background:var(--acs)}
+/* sheet */
+#scrim{position:fixed;inset:0;background:rgba(10,14,22,.45);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
+#scrim.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0 auto;max-width:560px;max-height:88vh;overflow:auto;background:var(--card);border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .22s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+#sheet{visibility:hidden}#sheet.on{transform:none;visibility:visible}
+#sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--ln);margin:0 auto 14px}
+#sheet h2{margin-bottom:14px}
+.stat-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.stat-row button{min-height:42px;padding:0 14px;border-radius:13px;background:var(--fill);font-weight:700;font-size:.9rem;color:var(--mu)}
+.stat-row button.on{background:var(--ac);color:#fff}
+.step{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--fill);border-radius:16px;padding:8px;margin-bottom:14px}
+.step button{width:48px;height:48px;border-radius:13px;background:var(--card);font-size:1.4rem;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.step b{font-size:1.5rem;font-weight:800}
+.step b small{font-size:.9rem;font-weight:700;color:var(--mu);margin-left:2px}
+#toast{position:fixed;left:50%;bottom:calc(var(--tab) + 28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#20252d;color:#fff;border-radius:16px;padding:13px 16px;font-weight:600;font-size:.9rem;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100% - 32px);z-index:60;transition:all .2s}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{color:#ffb3c8;font-weight:800;flex:none;padding:6px}
+.empty{text-align:center;color:var(--mu);padding:26px 10px;font-size:.92rem}
+@media(min-width:700px){.view{padding-top:28px}}
+
+.card,.menu,details.tk,details.fold{border-radius:26px}
+.btn,.in,.sel,.ta{border-radius:18px}
+.grid button{border-radius:18px;aspect-ratio:1/1.1}.grid button small{font-size:.62rem}
+.grid .td{box-shadow:inset 0 0 0 2px var(--ac)}
+.pill{padding:5px 12px}
+h1 .em,.em{font-size:.85em}
+.tabbar .in2{border-radius:30px}
+.tabbar a{border-radius:22px}
+.cardbox{border-radius:32px}
+html[data-pal=lav]{--bg:#f7f4ff;--ac:#7e5be0;--ac2:#7e5be0;--acs:#ebe4ff;--fill:#f1edfb;--ln:#e6e0f5;--hg1:#9d84f5;--hg2:#f08fd0;--ctat:#6a46c9;--sh:0 2px 4px rgba(126,91,224,.05),0 8px 22px rgba(126,91,224,.10)}
+@media(prefers-color-scheme:dark){html[data-pal=lav]:not([data-theme=light]){--ac:#b59cff;--ac2:#c8b6ff;--acs:#2f2650}}
+html[data-theme=dark][data-pal=lav]{--ac:#b59cff;--ac2:#c8b6ff;--acs:#2f2650}
+html[data-pal=mint]{--bg:#f1fbf7;--ac:#1fa57f;--ac2:#1fa57f;--acs:#dcf5ec;--fill:#e9f6f1;--ln:#d9eee6;--hg1:#38c9a0;--hg2:#6aa9f0;--ctat:#12805f;--sh:0 2px 4px rgba(31,165,127,.05),0 8px 22px rgba(31,165,127,.10)}
+@media(prefers-color-scheme:dark){html[data-pal=mint]:not([data-theme=light]){--ac:#5fd6aa;--ac2:#8be6c3;--acs:#173a2e}}
+html[data-theme=dark][data-pal=mint]{--ac:#5fd6aa;--ac2:#8be6c3;--acs:#173a2e}
+html[data-pal=blue]{--bg:#f3f6fc;--ac:#3b6cf6;--ac2:#2f57d4;--acs:#e6edff;--fill:#edf1f9;--ln:#e0e7f3;--hg1:#4f86f7;--hg2:#7a6cf0;--ctat:#2f57d4;--sh:0 2px 4px rgba(59,108,246,.05),0 8px 22px rgba(59,108,246,.10)}
+@media(prefers-color-scheme:dark){html[data-pal=blue]:not([data-theme=light]){--ac:#6f93ff;--ac2:#8aa8ff;--acs:#1f2a4a}}
+html[data-theme=dark][data-pal=blue]{--ac:#6f93ff;--ac2:#8aa8ff;--acs:#1f2a4a}
+
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.bd{background:rgba(255,255,255,.24);color:#fff;border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:800}
+.daily{padding:16px 18px}
+.cheer{font-weight:800;font-size:.95rem;color:var(--ac);margin-bottom:12px}
+.dt2{display:flex;gap:10px;background:var(--fill);border-radius:20px;padding:14px 14px 14px 16px}
+.dt2>div{flex:1;min-width:0}
+.dt2 small{display:block;font-size:.74rem;font-weight:800;color:var(--mu);margin-bottom:4px}
+.dt2 strong{font-size:1.05rem;font-weight:800}.dt2 em{font-style:normal;color:var(--mu);font-size:.84rem;margin-left:6px;font-weight:600}
+.dt2 p{margin-top:4px;font-size:.9rem;opacity:.85}
+.pals{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:8px}
+.pal{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 12px;font-size:.92rem;border-radius:18px;background:var(--fill);font-weight:700;border:2px solid transparent}
+.pal i{width:26px;height:26px;border-radius:50%;flex:none}
+.pal.on{border-color:var(--ac);background:var(--card)}
+.burst{position:fixed;left:50%;top:42%;font-size:1.7rem;pointer-events:none;z-index:70;animation:bu 1.3s ease-out forwards}
+@keyframes bu{0%{transform:translate(-50%,0) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(1.15) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.burst{display:none}}
+.star{color:var(--mu);opacity:.4}.star.on{color:#ffb300;opacity:1}
+.btn:active,.cta:active{transform:scale(.985)}
+.grid .sel{box-shadow:inset 0 0 0 3px var(--ac);background:var(--acs)}.grid .sel.td{box-shadow:inset 0 0 0 3px var(--ac)}
+.grid.ms{touch-action:none;-webkit-user-select:none;user-select:none}
+.selrow{display:flex;gap:8px;align-items:center;margin-top:10px}.selrow .cnt{flex:1;font-weight:800;font-size:.92rem}
+.btn,.cta,.chip,.grid button,.pal{transition:transform .08s}
+
+.fb{overflow-x:auto}td,th{overflow-wrap:anywhere}
+details.tk summary{flex-wrap:wrap}.pill{max-width:100%;overflow-wrap:anywhere}
+.pal{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<section class="view on" id="v-home"></section>
+<section class="view" id="v-rec"></section>
+<section class="view" id="v-terms"></section>
+<section class="view" id="v-tasks"></section>
+<section class="view" id="v-acad"></section>
+<section class="view" id="v-more"></section>
+</main>
+<nav class="tabbar" aria-label="메뉴"><div class="in2">
+<a href="#home" data-r="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>홈</a>
+<a href="#rec" data-r="rec"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 11h8M8 15h8"/></svg>기록</a>
+<a href="#terms" data-r="terms"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 8h7"/></svg>용어</a>
+<a href="#tasks" data-r="tasks"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>업무</a>
+<a href="#acad" data-r="acad"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>학원</a>
+<a href="#more" data-r="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>더보기</a>
+</div></nav>
+<div id="scrim"></div>
+<div id="sheet" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status"><span id="toast-t"></span><button id="toast-u">되돌리기</button></div>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var store={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+};
+var VERSION="3.1.0 · 2026.12.03";
+var GOAL=780,HGOAL=400;
+
+/* ===== 데이터 ===== */
+var TASKS=[
+    {t:"체온 측정",jar:[["BT","체온 (body temperature)"],["V/S","활력징후. '바이탈'이라고도 부름"]],tag:"T · 매 근무 때",tone:"teal",
+     prep:["체온계(고막, 비접촉, 겨드랑이용 중 병원 것)","알코올솜 또는 프로브 커버","기록지나 수첩"],
+     steps:["손위생을 하고 환자에게 이름을 확인한 뒤 \"체온을 재겠습니다\"라고 설명합니다.","병원에서 쓰는 측정 부위와 체온계를 따릅니다. 겨드랑이는 땀을 닦고 체온계를 밀착시킨 뒤 팔을 몸에 붙입니다.","고막체온계는 귀지나 이물이 없는지 보고 프로브를 맞게 넣습니다.","측정음이나 정해진 시간이 지나면 숫자를 읽습니다.","수치와 시각을 기록하고 체온계를 닦아 제자리에 둡니다."],
+     std:[["36~37.5℃","참고 범위 (자료마다 조금씩 다름)"],["기관별 기준","부위와 병원에 따라 다르니 병원 기준을 따름"]],
+     warn:["방금 목욕하거나 운동했거나 이불을 많이 덮고 있으면 값이 달라질 수 있습니다.","환자마다 같은 체온계를 쓸 때는 매번 닦아서 오염을 막습니다."],
+     say:"302호 김영희님, 체온 38.2도입니다."},
+    {t:"맥박 측정",jar:[["PR","맥박 (pulse rate)"],["V/S","활력징후"]],tag:"P · 요골동맥",tone:"teal",
+     prep:["초침이 있는 시계","기록지나 수첩"],
+     steps:["환자를 편안히 앉거나 눕게 하고 손목을 받쳐 줍니다.","엄지 쪽 손목 안쪽(요골동맥)에 검지·중지·약지 세 손가락을 가볍게 댑니다. 엄지는 쓰지 않습니다. 내 맥박이 섞일 수 있습니다.","박동의 빠르기, 규칙적인지, 세기를 느낍니다.","1분 동안 셉니다. 규칙적이면 30초를 세어 2배 하는 병원도 있으니 지침을 따릅니다.","수치와 불규칙 여부를 기록합니다."],
+     std:[["60~100회/분","성인 정상 폭"],["100 초과","빈맥"],["60 미만","서맥"]],
+     warn:["너무 세게 누르면 맥박이 눌려 느껴지지 않습니다.","맥박이 불규칙하면 반드시 1분을 다 셉니다."],
+     say:"302호 김영희님, 맥박 120회이고 불규칙합니다."},
+    {t:"호흡 측정",jar:[["RR","호흡수 (respiratory rate)"]],tag:"R · 몰래 세기",tone:"teal",
+     prep:["초침이 있는 시계"],
+     steps:["맥박을 재던 자세 그대로 손목을 잡고 있습니다. 호흡을 센다고 알면 호흡이 달라질 수 있습니다.","가슴이나 배가 올라갔다 내려오면 1회로 셉니다.","1분 동안 세며 규칙적인지, 깊이가 얕거나 깊은지, 소리(쌕쌕, 가래 끓는 소리)가 나는지 봅니다.","수치와 관찰 내용을 기록합니다."],
+     std:[["12~20회/분","성인 정상 폭"],["빈호흡","정상보다 빠른 호흡"]],
+     warn:["숨이 차 보이거나 입술이 푸르면 측정을 마치기 전에 바로 알립니다."],
+     say:"302호 김영희님, 호흡 28회이고 숨이 차 보입니다."},
+    {t:"혈압 측정",jar:[["BP","혈압 (blood pressure)"],["SBP / DBP","수축기 / 이완기 혈압"]],tag:"BP · 수동·자동",tone:"teal",
+     prep:["혈압계(수동 또는 자동)","청진기(수동일 때)","알코올솜"],
+     steps:["측정 전에 5분쯤 안정하게 하고, 소변·흡연·운동 직후는 피합니다.","소매를 걷어 팔을 편하게 놓고 심장 높이에 둡니다. 두꺼운 옷이 팔을 조이지 않게 합니다.","커프 아래 가장자리를 팔꿈치 안쪽 2~3cm 위에 감고, 손가락 한두 개가 들어갈 정도로 맞춥니다.","수동: 청진기를 상완동맥 위에 대고 공기를 넣은 뒤 천천히 뺍니다. 처음 들리는 소리가 수축기, 소리가 사라지는 때가 이완기입니다.","자동: 시작 버튼을 누르고 팔을 움직이지 않게 합니다.","\"수축기/이완기\"로 기록합니다. 다시 재야 하면 1~2분 쉬었다 잽니다."],
+     std:[["120/80 미만","일반적인 정상"],["90~120","수축기 정상 폭"],["60~80","이완기 정상 폭"]],
+     warn:["커프 크기가 팔에 안 맞거나 다리를 꼬거나 말을 하면 오차가 납니다.","수액을 맞는 팔, 마비된 팔, 투석 통로가 있는 팔은 재도 되는지 간호사에게 먼저 묻습니다."],
+     say:"302호 김영희님, 혈압 180에 100입니다. 다시 재도 같습니다."},
+    {t:"산소포화도 측정",jar:[["SpO2","산소포화도. '새츄'라고도 부름"],["RA","room air. 산소 없이 숨 쉬는 상태"],["O2","산소를 공급 중"]],tag:"SpO2 · 손가락 센서",tone:"teal",
+     prep:["산소포화도 측정기(손가락 클립형)"],
+     steps:["환자 손이 차거나 매니큐어가 있으면 오차가 나므로 확인합니다.","클립을 검지나 중지 끝에 끼우고 손을 심장 높이 가까이 편하게 둡니다.","숫자가 안정될 때까지 기다린 뒤 읽습니다.","수치와 산소 사용 여부(실내공기, 산소 마스크 등)를 함께 기록합니다."],
+     std:[["95% 이상","일반적인 정상 폭"]],
+     warn:["만성 폐질환 환자는 목표 수치가 다를 수 있어 간호사의 기준을 따릅니다.","센서가 헐거워 숫자가 흔들리면 다시 끼우고 잽니다."],
+     say:"302호 김영희님, 산소포화도 88%입니다."},
+    {t:"손위생",jar:[["HH","hand hygiene, 손위생"],["핸드럽","알코올 손소독제로 손 문지르기"]],tag:"감염관리의 기본",tone:"teal",
+     prep:["흐르는 물과 비누","알코올 손소독제(병원 지급)"],
+     steps:["흐르는 물에 손을 적시고 비누칠을 합니다.","① 손바닥과 손바닥을 마주 대고 문지릅니다.","② 손등을 손바닥으로 문지릅니다.","③ 손깍지를 끼고 손가락 사이를 닦습니다.","④ 두 손을 모아 손가락을 마주 잡고 비빕니다.","⑤ 엄지손가락을 다른 손으로 감싸 돌려 닦습니다.","⑥ 손톱 밑을 손바닥에 대고 문지릅니다.","30초 이상 씻고 물로 헹군 뒤 종이타월로 닦습니다. 수도꼭지는 그 종이타월로 잠급니다."],
+     std:[["30초 이상","흐르는 물 + 비누"],["5시점","접촉 전, 청결·무균 처치 전, 체액 노출 후, 접촉 후, 주변 접촉 후"]],
+     warn:["눈에 보이는 오염이 없으면 병원에서는 알코올 손소독제를 쓰기도 합니다. 병원 교육 방식을 따릅니다.","장갑을 껴도 손위생을 대신하지 못합니다. 벗은 뒤에도 손을 씻습니다.","장갑·가운 착탈은 병원 교육 순서를 따르고, 벗을 때 겉면이 몸에 닿지 않게 합니다."],
+     say:"3층 병동 손소독제가 비어 있습니다. 보충 부탁드립니다."},
+    {t:"혈당 측정",jar:[["BST","혈당 검사 (blood sugar test)"],["FBS","공복혈당"],["PP2","식후 2시간 혈당 (표기는 병원마다 다름)"]],tag:"손끝 채혈",tone:"teal",
+     prep:["혈당 측정기와 시험지","란셋(채혈침)","알코올솜, 마른 거즈","바늘 전용 폐기통","장갑"],
+     steps:["손위생을 하고 장갑을 끼고, 환자 이름을 확인해 설명합니다.","측정기에 시험지를 끼우고 준비합니다.","손끝(손가락 측면)을 알코올솜으로 닦고 완전히 마를 때까지 기다립니다.","란셋으로 찌른 뒤 첫 방울은 닦고, 다음 방울을 시험지에 댑니다.","결과를 읽는 동안 거즈로 눌러 지혈합니다.","란셋은 바로 바늘 전용 폐기통에 버리고, 장갑을 벗고 손위생을 합니다.","수치와 시각을 기록합니다."],
+     std:[["100 미만","공복혈당 정상 (99 이하, mg/dL)"],["70 이하","저혈당 주의 (자료마다 70 이하/미만)"],["당뇨 환자","목표 범위가 다르니 간호사 지시를 따름"]],
+     warn:["혈당 측정은 피부를 찌르는 처치예요. 실습생은 간호사의 지시와 감독 없이 하지 않고, 처음에는 순서를 이해하며 지켜봅니다.","식은땀, 떨림, 어지러움, 의식이 흐려지는 증상은 수치와 함께 즉시 보고합니다.","란셋을 뚜껑 없이 두지 말고 바로 버립니다. 찔림 사고가 가장 흔한 단계입니다."],
+     say:"302호 김영희님, 혈당 58입니다. 식은땀이 나고 어지러워하십니다."},
+    {t:"체위변경·이동·낙상 예방",jar:[["체변","체위변경을 줄여 부르는 말"],["낙상 고위험","낙상 위험이 높은 환자. 표시하는 방법은 병원마다 다름"]],tag:"몸을 쓰는 일",tone:"teal",
+     prep:["체위변경용 베개나 쿠션","이동 시트(있으면)","미끄럼 방지 양말"],
+     steps:["환자에게 \"자세를 바꿔 드리겠습니다\"라고 설명하고, 침대 높이를 허리 높이로 맞춥니다.","환자를 끌지 말고 들어 올리듯 옮깁니다. 끌면 피부에 마찰과 전단력이 생깁니다.","어깨와 엉덩이를 함께 돌려 옆으로 눕히고, 몸이 약 30도 기울게 등과 다리 사이에 베개를 댑니다.","엉치뼈, 뒤꿈치, 팔꿈치, 뒤통수의 피부가 붉거나 벗겨졌는지 봅니다.","침상 난간, 바퀴 잠금, 호출벨 위치를 확인하고 시각과 자세를 기록합니다."],
+     std:[["보통 2시간마다","근거 확실성은 낮아 환자 위험도·병원 지침을 따름"],["30도 측위","옆으로 기울이는 각도 (완전히 90도는 피함)"],["침대 머리","식사 외에는 30도 이하로 유지하는 권고가 있음"]],
+     warn:["환자를 이동시킬 때는 혼자 무리하지 않고 무겁거나 움직이지 못하면 도움을 청합니다. 환자를 몸 가까이 두고 무릎을 굽혀 본인 허리를 보호합니다.","낙상 예방: 바닥 물기 제거, 침대 낮춤, 일어날 때 천천히 앉았다가 서게 하기."],
+     say:"302호 김영희님, 엉치뼈 부위가 붉습니다. 체위변경 후에도 안 없어집니다."},
+    {t:"드레싱 세트 세척·멸균 보조",jar:[["CSSD","중앙공급실. 기구를 소독·멸균해 공급하는 곳"],["오토클레이브","고압증기멸균기 (autoclave)"]],tag:"후기에 가장 많은 일",tone:"teal",
+     prep:["장갑, 앞치마","세척 솔과 세제","멸균 포장지, 멸균 표시 테이프","고압증기멸균기"],
+     steps:["사용한 세트를 분해해 오염된 곳에서 세척합니다. 날카로운 기구는 보이게 두고 천천히 다룹니다.","병원 방식대로 헹구고 건조합니다.","세트를 구성품에 맞게 포장하고 멸균 표시 테이프를 붙입니다.","날짜와 내용을 적습니다.","멸균기에 넣고 정해진 대로 작동하게 합니다.","끝난 뒤 표시 테이프의 색 변화를 확인하고, 청결한 곳에 보관합니다."],
+     std:[["청결 vs 오염","구역을 섞지 않음"]],
+     warn:["포장이 젖었거나 찢어졌으면 쓰지 않고 간호사에게 알립니다.","세척과 포장 방식은 병원마다 달라서 현장 설명을 그대로 따릅니다."],
+     say:"포장이 젖은 세트가 있습니다. 어떻게 할까요?"},
+    {t:"식사·배설 보조와 기록",jar:[["I/O","섭취량·배설량"],["NPO","금식"],["L-tube","콧줄 (비위관)"],["Foley","소변줄 (유치도뇨관)"],["BM","대변 (bowel movement)"]],tag:"기본 케어",tone:"teal",
+     prep:["장갑, 앞치마","물수건과 일회용 기저귀","섭취·배설 기록지"],
+     steps:["식사: 손위생을 하고 환자를 반좌위나 좌위로 앉힙니다. 음식 온도를 확인합니다.","작은 양씩 천천히 먹이고 삼킬 때까지 기다립니다. 사레가 들리면 중단하고 간호사를 부릅니다.","식후에는 잠시 상체를 세운 자세를 유지합니다. 먹은 양을 기록합니다.","배설: 커튼을 치고 장갑을 낀 뒤 앞에서 뒤로 닦습니다. 피부 상태를 확인합니다.","소변·대변의 색, 양, 횟수, 냄새와 모양을 관찰해 기록합니다. 소변줄 백은 방광보다 낮게 두고 바닥에 닿지 않게 합니다."],
+     std:[["I/O","섭취량·배설량 기록"]],
+     warn:["삼킴이 어려운 환자는 반드시 간호사 지시 후 먹입니다.","환자 존엄을 지켜 드러내지 않고, 존댓말로 설명합니다."],
+     say:"302호 김영희님, 식사 후 계속 기침하십니다. 사레가 들린 것 같습니다."},
+    {t:"환자 확인과 보고",jar:[["노티","'알렸다·보고했다'는 뜻으로 쓰는 말 (notify). 병원마다 다름"],["오더","의사의 처방·지시"],["SBAR","상황·배경·평가·요청 순서의 보고"]],tag:"모든 처치의 시작",tone:"teal",
+     prep:["수첩과 볼펜","환자 명단"],
+     steps:["처치 전에 환자 이름과 등록번호(또는 생년월일, 손목밴드)를 말로 묻고 확인합니다.","처치하는 이유와 방법을 설명하고 동의를 얻습니다.","커튼을 치고 필요한 만큼만 노출합니다.","이상을 발견하면 누구, 무엇, 언제부터, 지금 상태 순서로 보고합니다.","끝나면 호출벨이 손에 닿는지 확인하고 인사합니다."],
+     std:[["2가지 확인","이름 + 등록번호/생년월일"]],
+     warn:["급할 때는 혼자 판단하지 말고 큰 소리로 \"도와주세요\"라고 외칩니다.","보고할 때 수치를 정확히 말하고, 추측은 붙이지 않습니다."],
+     say:"302호 김영희님이 30분 전부터 숨이 차 합니다. 산소포화도는 90입니다. 봐 주세요."},
+    {t:"처음 보는 환자 응대",jar:[["신환","새로 입원하거나 처음 온 환자"],["입원 / 퇴원","admission / discharge"],["D/C","퇴원(discharge)과 처방 중단(discontinue) 두 뜻이 있음. 문맥으로 구분하고 헷갈리면 물어보기"]],tag:"태도와 말씨",tone:"teal",
+     prep:[],
+     steps:["노크하고 이름과 소속을 말합니다. \"실습생 ○○○입니다.\"","환자를 호칭으로 \"○○○님\"이라고 부르고 존댓말을 씁니다.","치매·섬망 환자는 반박하지 않고 낮은 목소리로 안정시킵니다. 위험하면 간호사를 부릅니다.","보호자 질문에 \"저는 실습생이라 확인하고 알려 드리겠습니다\"라고 답하고 간호사에게 넘깁니다.","환자 사진, 이름, 병명을 개인 휴대폰이나 SNS에 남기지 않습니다."],
+     std:[],
+     warn:["진단, 약, 예후에 대한 질문에 추측해 답하지 않습니다."],
+     say:"실습생이라 정확히 말씀드리기 어렵습니다. 간호사 선생님께 바로 전해 드리겠습니다."},
+    {t:"입원·퇴원 보조",jar:[["입원 / 퇴원","admission / discharge"],["신환","새로 입원하거나 처음 온 환자"],["D/C","퇴원(discharge)과 처방 중단(discontinue) 두 뜻이 있음. 문맥으로 구분하고 헷갈리면 물어보기"],["전동","병실이나 병동을 옮김 (transfer)"]],tag:"안내와 보조까지만",tone:"teal",
+     prep:["병원의 입원·퇴원 절차 (지도자에게 확인)","수첩","환자 확인에 쓰는 정보 (이름, 등록번호 또는 생년월일)"],
+     steps:["입원 환자가 오면 인사하고 \"실습생 ○○○입니다\"라고 말한 뒤 병실과 침상으로 함께 갑니다.","환자 확인은 환자가 직접 말하게 묻습니다. 이름과 생년월일(또는 등록번호) 두 가지를 확인합니다.","소지품 정리, 병실 사용법 안내, 휠체어 이동은 간호사가 시킨 범위에서 돕습니다.","환자나 보호자가 아프다, 불편하다, 궁금하다고 하면 직접 답하지 말고 그대로 간호사에게 전합니다.","퇴원 때는 짐 챙기기와 휠체어 이동을 돕습니다. 퇴원약과 주의사항 설명은 간호사가 하니 옆에서 듣고 배웁니다.","퇴원 후 침상 정리와 물품 정리는 병원이 정한 방식과 담당을 따릅니다. 모르면 하기 전에 묻습니다.","끝나면 본 것과 모르는 점을 메모 탭에 적습니다."],
+     std:[["2가지 확인","이름 + 생년월일/등록번호"],["병원마다 다름","입원·퇴원 순서, 서류, 담당 부서"]],
+     warn:["퇴원약, 복용법, 주의사항, 서류 내용을 실습생이 설명하지 않습니다.","서류에 서명하거나 서류를 대신 받아 처리하지 않습니다.","환자 이름, 병명, 입퇴원 사실을 밖에서 말하거나 휴대폰·SNS에 남기지 않습니다.","첫날 지도자에게 입원·퇴원 때 실습생이 어디까지 해도 되는지 물어봅니다."],
+     say:"입원하신 김영희님입니다. 302호 2번 침상으로 안내했고, 어지럽다고 하셔서 말씀드립니다."},
+    {t:"외래 방문 환자 응대",jar:[["OPD","외래 (outpatient department)"],["원무과","접수·수납·입퇴원 행정"],["수납","진료비를 내는 일"]],tag:"접수에서 안내까지",tone:"teal",
+     prep:["병원의 접수·안내 순서표","진료과와 진료실 위치","자주 묻는 질문 메모"],
+     steps:["인사하고 용건을 묻습니다. \"안녕하세요. 어떻게 오셨어요?\"","처음 온 환자는 이름·주민등록번호·주소·전화번호 등 병원이 정한 항목을 확인합니다. 재방문 환자는 이름과 등록번호(또는 생년월일)로 확인합니다.","환자가 직접 말하게 묻습니다. \"성함과 생년월일을 말씀해 주세요.\" 먼저 불러 주고 \"맞으시죠?\"라고 묻지 않습니다.","진료과, 대기 순서, 예상 대기 시간을 안내하고 진료실 방향을 손으로 가리켜 알려 줍니다.","대기 중 상태를 가끔 살핍니다. 얼굴이 창백하거나 어지러워하거나 숨차 하면 바로 간호사에게 알립니다.","거동이 불편한 환자는 휠체어나 부축을 돕고, 낙상에 주의합니다.","진료 후 수납, 처방, 다음 예약 안내를 병원 순서대로 합니다.","전화는 병원명과 이름을 말하며 받습니다. 진료나 증상 상담은 간호사나 의사에게 연결합니다."],
+     std:[["2가지 확인","이름 + 생년월일/등록번호"]],
+     warn:["대기실에서 다른 환자의 이름, 병명, 진료 내용을 말하지 않습니다. 호명 방식은 병원 방식을 따릅니다.","진단, 약, 검사 결과, 치료 방법은 설명하지 않고 의료진에게 연결합니다.","불만이 있는 환자는 끝까지 듣고 \"불편하셨겠습니다\"라고 공감한 뒤, 혼자 해결하려 하지 말고 담당자에게 알립니다.","환자 정보가 보이는 화면과 서류는 다른 사람이 보지 않게 합니다."],
+     say:"실습생이라 정확히 말씀드리기 어렵습니다. 선생님께 바로 말씀드리겠습니다. 잠시만 기다려 주세요."},
+    {t:"간호기록과 인계 이해하기",jar:[["인계","근무 교대 때 환자 상태를 넘겨줌 (handover)"],["차트","환자 기록"],["EMR","전자의무기록"],["D/E/N","낮·저녁·밤 근무 (표기는 병원마다 다름)"],["라운딩","병실을 돌며 환자 상태를 확인함"]],tag:"읽고, 정확히 보고하기",tone:"teal",
+     prep:["수첩과 볼펜","약어 정리 (용어 탭)","병원 기록 시스템 설명"],
+     steps:["간호기록은 환자 상태와 처치를 시간 순서로 남기는 기록이라는 것을 이해합니다. 법적 기록이라 정확해야 합니다.","내가 하는 일을 기록해도 되는지, 어디에 어떻게 적는지는 병원마다 달라서 담당 선생님께 먼저 확인합니다.","측정값은 시간, 항목, 숫자와 단위를 정확히 메모합니다. 예: 14:10 혈압 130/80, 맥박 78.","본 것과 들은 것을 구분합니다. \"숨이 가빠 보였다\"처럼 보인 그대로 쓰고, 추측이나 진단명은 쓰지 않습니다.","간호사에게 보고할 때는 상황, 배경, 현재 상태, 요청 순서가 도움이 됩니다(SBAR). 짧게 수치부터 말합니다.","인계(근무 교대) 시간에는 조용히 듣고 환자 이름, 주의할 점, 해야 할 일을 메모합니다. 모르는 약어는 나중에 묻습니다.","기록이나 메모를 고칠 때는 원래 내용을 지우지 말고 병원이 정한 방식으로 수정합니다. 임의로 고치지 않습니다.","수첩 메모에 환자 이름, 병실 번호 같은 식별 정보를 쓰지 않고, 병원 밖으로 가져가지 않습니다."],
+     std:[["SBAR","상황·배경·평가·요청"]],
+     warn:["측정하지 않은 값을 적거나 기억에 의존해 적지 않습니다.","기록 시스템 비밀번호와 계정은 다른 사람과 공유하지 않습니다.","환자 사진이나 기록을 개인 휴대폰에 찍거나 SNS에 올리지 않습니다."],
+     say:"14시 10분에 잰 혈압입니다. 130에 80, 맥박 78입니다. 어지럽다고 하십니다. 확인 부탁드립니다."},
+    {t:"보호구 착용과 벗기",jar:[["PPE","개인보호구"]],tag:"감염관리",tone:"teal",
+     prep:["마스크, 가운, 장갑, 보안경","손소독제","폐기물 용기 위치"],
+     steps:["착용 전에 손위생을 합니다.","가운을 입고 끈을 단단히 묶습니다.","마스크를 코와 턱을 덮게 쓰고 코 부분을 눌러 맞춥니다.","필요하면 보안경이나 안면보호구를 씁니다.","장갑을 마지막에 끼고, 가운 소매 끝을 덮게 합니다.","벗을 때는 병실 안에서 장갑을 먼저 벗고, 겉면을 만지지 않게 가운을 벗습니다. 장갑과 가운은 함께 말아서 버립니다.","보안경을 벗고, 마스크는 맨 마지막에 끈만 잡고 벗어 버립니다.","벗은 뒤 바로 손위생을 합니다."],
+     std:[["착용 순서","손위생 → 가운 → 마스크 → 보안경 → 장갑"],["벗는 순서","장갑 → 가운 → 보안경 → 마스크 → 손위생"]],
+     warn:["벗는 순서는 병원마다 조금 달라서 병원이 붙여 둔 순서를 먼저 따릅니다.","쓰는 동안 마스크 겉면과 얼굴을 손으로 만지지 않습니다.","장갑을 꼈다고 손위생을 건너뛰지 않습니다. 장갑은 손위생을 대신하지 못합니다.","보호구가 찢어지거나 젖으면 바로 바꾸고 간호사에게 알립니다."],
+     say:"선생님, 장갑이 찢어졌습니다. 새것으로 바꾸고 오겠습니다."},
+    {t:"바늘 찔림·체액 노출 사고",jar:[["바늘 찔림","needlestick"],["노출 보고","찔림·튐 사고 보고. 서식과 담당 부서는 병원마다 다름"]],tag:"감염관리",tone:"teal",
+     prep:["지정 날카로운 물건 용기(주사바늘 통)","병원의 사고 보고 절차"],
+     steps:["예방: 쓴 바늘에 뚜껑을 다시 씌우지 않습니다.","쓴 바늘과 날카로운 기구는 쓴 사람이 바로 지정 용기에 버립니다. 용기가 가득 차기 전에 간호사에게 알립니다.","체액을 다른 용기에 옮기는 일은 간호사의 지시와 감독 아래에서만 합니다.","찔렸거나 베였을 때: 흐르는 물과 비누로 씻습니다. 짜거나 문지르지 않습니다.","눈, 코, 입에 튀었으면 깨끗한 물이나 식염수로 충분히 씻어 냅니다.","씻고 나서 바로 간호사와 실습 지도자에게 알립니다. 병원의 사고 보고 절차와 검사 안내를 따릅니다.","사고 상황(시간, 기구, 환자 체액 여부)을 메모해 두고 학원에도 알립니다.","불안해도 혼자 판단하지 말고 병원이 안내하는 검사와 상담을 받습니다."],
+     std:[],
+     warn:["찔린 부위를 소독약이나 표백제로 닦거나 입으로 빨지 않습니다.","\"괜찮겠지\" 하고 보고하지 않으면 검사와 조치 시기를 놓칠 수 있습니다.","사고 후 처치와 검사 방법은 병원마다 달라서, 첫날 담당자와 순서를 미리 확인합니다."],
+     say:"선생님, 방금 쓴 바늘에 손가락이 찔렸습니다. 씻고 왔습니다. 어떻게 해야 합니까?"},
+    {t:"격리 환자 응대",jar:[["접촉 / 비말 / 공기","contact / droplet / airborne 격리"],["MRSA·VRE","접촉 격리 대상으로 흔한 균"],["음압병실","공기 격리용 방"],["코호트","같은 감염 환자를 한 구역에 모아 돌보는 방식"]],tag:"감염관리",tone:"teal",
+     prep:["격리 표지와 보호구 위치","환자 전용 체온계·혈압계"],
+     steps:["격리실 앞 표지를 읽고 어떤 격리인지 확인합니다. 모르면 간호사에게 묻습니다.","접촉 격리: 손위생 후 가운과 장갑을 착용하고 들어갑니다.","비말 격리: 손위생 후 수술용 또는 비말 차단 마스크를 쓰고, 분비물이 튈 수 있으면 눈 보호도 합니다.","공기 격리: N95나 KF94 같은 호흡보호구를 쓰고 들어갑니다. 문은 닫아 둡니다. 결핵, 수두, 홍역 등이 대상입니다.","가능하면 환자 전용 기구를 쓰고, 공용 기구는 쓴 뒤 소독합니다.","나올 때 보호구를 벗고 손위생을 한 뒤 나옵니다.","환자와 보호자에게 이유를 설명하고, 격리가 불편하지 않게 대합니다.","어떤 격리인지 모르거나 보호구가 부족하면 들어가지 않습니다."],
+     std:[["접촉","가운 + 장갑"],["비말","수술용 마스크 (+ 눈 보호)"],["공기","N95·KF94 + 문 닫기"]],
+     warn:["보호구 종류와 착용 범위는 병원 지침이 우선입니다.","호흡기 증상이 있는 환자에게는 마스크를 쓰게 합니다. 기침 예절도 안내합니다.","혼자 판단해서 격리실에 들어가지 말고, 간호사에게 먼저 확인합니다."],
+     say:"선생님, 이 병실은 어떤 격리입니까? 어떤 보호구를 쓰고 들어가면 됩니까?"}
+  ];
+var TGROUPS=[["활력징후·혈당 측정",["체온 측정","맥박 측정","호흡 측정","혈압 측정","산소포화도 측정","혈당 측정"]],["감염관리",["손위생","보호구 착용과 벗기","바늘 찔림·체액 노출 사고","격리 환자 응대"]],["몸을 쓰는 케어·보조",["체위변경·이동·낙상 예방","드레싱 세트 세척·멸균 보조","식사·배설 보조와 기록"]],["환자 응대·보고·기록",["환자 확인과 보고","처음 보는 환자 응대","입원·퇴원 보조","외래 방문 환자 응대","간호기록과 인계 이해하기"]]];
+var CHECK=[
+    {g:"건강",items:["B형간염 항체(표면항체) 검사 받기","항체가 없으면 예방접종 일정 잡기","건강진단서·검진 요건을 학원에 확인"]},
+    {g:"준비물 (병원 지침 우선)",items:["이름표","실습복, 실내화, 흰 양말","메모 수첩과 볼펜 (검정, 빨강)","초침 시계","개인 청진기 (병원 제공 여부 확인)","출결 앱 설치와 실습 계획서"]},
+    {g:"실습장소와 첫날",items:["실습장소 확정","첫날 도착 시각과 담당자 이름·연락처 확인","통근 경로와 소요 시간 미리 가 보기"]},
+    {g:"미리 익히기",items:["활력징후 정상 범위 암기","손 씻기 6단계와 5시점 암기","장갑·가운 착탈 순서 암기","가족을 상대로 맥박·호흡·혈압 3~5번 연습","약 약어(PO, IV, IM, SC 등) 암기"]},
+    {g:"마지막 날 전",items:["이수증명서에 병원장·의원장 직인이 있음","생년월일이 주민번호 앞자리와 일치","발급일자가 실습 만료일보다 같거나 늦음","총 780시간 이상, 병원급 400시간 이상"]}
+  ];
+var DECK=[
+    ["정상 체온","36~37.5℃ 안팎 (기관마다 다름)"],["정상 맥박","60~100회/분"],["정상 호흡","12~20회/분"],["정상 혈압","120/80mmHg 미만"],
+    ["공복 혈당 정상 범위","100mg/dL 미만 (99 이하)\n70 이하이면 저혈당 주의"],["산소포화도(SpO2) 정상","95% 이상"],
+    ["손 씻기 5시점","환자 접촉 전\n청결·무균 처치 전\n체액 노출 후\n환자 접촉 후\n환자 주변 접촉 후"],
+    ["올바른 손씻기 기준","흐르는 물, 비누, 30초 이상, 6단계"],
+    ["손 씻기 6단계","손바닥 → 손등 → 손가락 사이 → 두 손 모아 → 엄지 → 손톱 밑"],
+    ["격리 3종류","접촉 격리\n비말 격리\n공기 격리"],
+    ["욕창 호발 부위 4곳","엉치뼈, 뒤꿈치, 팔꿈치, 뒤통수"],["체위변경 간격(흔한 기준)","보통 2시간마다 (환자 위험도·병원 지침에 따라 다름)"],["측위 각도","약 30도"],
+    ["소독 방향","안쪽에서 바깥쪽"],
+    ["혈당 측정 순서","손위생·장갑 → 시험지 준비 → 손끝 소독·건조 → 채혈 → 첫 방울 닦기 → 측정 → 지혈 → 란셋 폐기 → 기록"],
+    ["BLS 기본 순서","반응 확인 → 119 신고·AED 요청 → 가슴압박 30회 → 인공호흡 2회 → 반복"],
+    ["가슴압박 깊이·속도·비율","약 5cm(5~6cm), 분당 100~120회, 압박 30 : 인공호흡 2"],
+    ["맥박 재는 손가락","검지·중지·약지 (엄지는 안 씀)"],
+    ["커프 감는 위치","팔꿈치 안쪽 2~3cm 위"],
+    ["측정 중 이상 수치를 봤을 때","혼자 판단하지 말고 바로 간호사에게 보고"],
+    ["지시받지 않은 침습적 처치","하지 않는다. 모르면 \"해 본 적 없습니다. 보고 배우겠습니다\""],
+    ["환자 정보를 올려도 되는 곳","어디에도 안 된다 (카톡, SNS, 후기, 복도, 엘리베이터)"],
+    ["병원급 최소 실습 시간","400시간 (전체 780시간)"],["훈련기관 실습 인정 상한","234시간 (30%)"],
+    ["환자 확인 2가지","이름 + 등록번호(또는 생년월일)"],
+    ["보호구 착용 순서","손위생 → 가운 → 마스크 → 보안경 → 장갑\n(병원이 붙여 둔 순서가 우선)"],
+    ["보호구 벗는 순서","장갑 → 가운 → 보안경 → 마스크 → 손위생\n(병원마다 조금 다름)"],
+    ["장갑과 손위생","장갑을 꼈어도 손위생은 건너뛰지 않는다.\n장갑은 손위생을 대신하지 못한다"],
+    ["격리별 보호구","접촉: 가운 + 장갑\n비말: 수술용 마스크 (+ 눈 보호)\n공기: N95·KF94 + 문 닫기 (결핵, 수두, 홍역 등)"],
+    ["바늘에 찔렸을 때","흐르는 물과 비누로 씻기 (짜거나 문지르지 않기)\n→ 바로 간호사·실습 지도자에게 알리기\n→ 병원의 보고 절차와 검사 안내 따르기\n눈·코·입에 튀었으면 깨끗한 물이나 식염수로 충분히 씻기"],
+    ["쓴 바늘 처리","뚜껑을 다시 씌우지 않고, 쓴 사람이 바로 지정 용기에 버린다"],
+    ["SBAR 보고","상황 → 배경 → 평가(현재 상태) → 요청\n짧게, 수치부터 말한다"],
+    ["기록·보고할 때","본 것과 들은 것을 구분한다. 보인 그대로 쓰고 추측·진단명은 쓰지 않는다\n측정값은 시간·항목·숫자·단위"],
+    ["입퇴원 때 실습생이 하지 않는 것","퇴원약·주의사항 설명, 서류 서명·처리, 환자 정보 외부 공개\n안내·동행·정리 보조까지만 하고 나머지는 간호사에게 넘긴다"],
+    ["환자 확인 묻는 법","환자가 직접 말하게 묻는다: \"성함과 생년월일을 말씀해 주세요\"\n먼저 이름을 불러 주고 \"맞으시죠?\"라고 묻지 않는다"]
+  ];
+var TERMS_RAW=[
+  "rec|노티 (notify)|notify|현장에서 '알렸다·보고했다'는 뜻으로 쓰는 말. 병원마다 다름",
+  "eq|청진기|stethoscope|심장·폐·장 소리를 듣는 도구. 혈압을 잴 때도 씀",
+  "eq|혈압계|sphygmomanometer|혈압을 재는 기구. 수동식(청진기와 함께)과 자동식이 있음",
+  "eq|체온계|thermometer|체온을 재는 기구. 겨드랑이·귀·이마(비접촉) 등 종류가 병원마다 다름",
+  "eq|커프|cuff|혈압계에서 팔에 감는 띠. 팔 굵기에 맞는 크기를 써야 정확함",
+  "eq|란셋|lancet|손끝을 살짝 찔러 피를 내는 일회용 바늘. 쓴 뒤 바로 바늘 전용 폐기통에 버림",
+  "eq|혈당 시험지|test strip|혈당측정기에 끼워 피 한 방울을 묻히는 일회용 띠",
+  "eq|카테터|catheter|몸 안에 넣어 액체를 빼거나 넣는 가는 관. 소변줄 등이 있음",
+  "eq|일회용 장갑|disposable gloves|손을 보호하는 장갑. 환자마다 갈아 끼우고, 손위생을 대신하지는 못함",
+  "eq|가운 (격리가운)|gown|옷을 보호하는 겉옷. 접촉 격리 등에서 입고, 벗을 때 겉면을 만지지 않게 함",
+  "eq|손소독제|hand sanitizer|물 없이 쓰는 손 소독제. 손이 눈에 보이게 더러우면 물과 비누로 씻음",
+  "eq|체중계|scale|환자 체중을 재는 기구. 거동이 어려운 환자는 재는 방법이 달라 병원 방식을 따름",
+  "eq|산소포화도 측정기 (펄스옥시미터)|pulse oximeter|손가락에 끼워 SpO2와 맥박을 재는 기기. '새츄 기계'라고도 부름",
+  "eq|혈당측정기 (글루코미터)|glucometer|손끝 피로 혈당을 재는 기기. 쓴 바늘은 바로 지정 용기에 버림",
+  "eq|주사기|syringe|약이나 액체를 주입하거나 뽑는 도구. 쓴 바늘은 바로 니들박스에 버림",
+  "eq|니들박스 (손상성 폐기물 용기)|sharps container|바늘·날카로운 물건을 버리는 단단한 통. 바늘 뚜껑을 다시 씌우지 않고 바로 버리는 게 원칙",
+  "eq|알코올솜|alcohol swab|피부나 기구를 닦아 소독하는 솜",
+  "eq|거즈|gauze|상처를 덮거나 닦는 천. 멸균 포장인지 확인함",
+  "eq|핀셋 (포셉)|forceps|거즈나 물건을 집는 기구. 멸균된 것은 오염되지 않게 다룸",
+  "eq|테이프 (반창고)|adhesive tape|드레싱이나 관을 붙이는 테이프. 피부가 약한 환자는 간호사에게 알림",
+  "eq|붕대|bandage|상처 부위나 드레싱을 감싸는 천",
+  "eq|링거폴대 (IV pole)|IV pole|수액을 거는 대. 환자가 움직일 때 같이 옮기고 줄이 당겨지지 않게 함",
+  "eq|수액세트|IV set|수액 병과 정맥을 잇는 줄. 속도 조절은 간호사가 함",
+  "eq|석션기|suction machine|가래나 분비물을 빨아내는 기계. 병 안의 양과 연결 상태는 간호사에게 확인",
+  "eq|네뷸라이저|nebulizer|약을 안개처럼 만들어 숨으로 들이마시게 하는 기구",
+  "eq|산소 유량계|oxygen flowmeter|벽이나 산소통에 달린, 산소 양(L/분)을 조절하는 장치. 조절은 간호사가 함",
+  "eq|산소통|oxygen cylinder|이동용 산소 용기. 넘어지지 않게 고정하고 옮김",
+  "eq|인공호흡기 (ventilator)|ventilator|호흡을 기계로 돕는 장치. 알람이 울리면 만지지 말고 바로 알림",
+  "eq|제세동기 (AED)|defibrillator|심장 충격으로 리듬을 되돌리는 응급 기계. 위치를 미리 확인해 둠",
+  "eq|이동변기|bedside commode|침대 옆에 두고 쓰는 이동식 변기",
+  "eq|소변기 / 변기통|urinal / bedpan|누워 있는 환자의 소변(소변기)·대변(변기통)을 받는 용기",
+  "eq|소변주머니|urine bag|소변줄 끝에 연결해 소변을 모으는 주머니. 방광보다 낮게 두고 바닥에 닿지 않게 함",
+  "eq|기저귀|diaper|배설을 받는 속옷. 상태와 양을 확인해 기록하거나 보고함",
+  "eq|환자복 (환의)|patient gown|입원 환자가 입는 옷. 갈아입힐 때 가림막으로 사생활을 지킴",
+  "eq|에어매트|air mattress|압력을 나눠 욕창을 줄여 주는 매트리스. 작동·공기 상태를 확인함",
+  "eq|침대 난간 (bed rail)|bed rail|낙상을 막는 침대 가장자리 난간. 환자 곁을 떠날 때 올렸는지 확인함",
+  "eq|스트레처 카|stretcher|누운 채 환자를 옮기는 이동 침대. 이동 전 바퀴 잠금과 난간을 확인함",
+  "eq|보행기 / 지팡이|walker / cane|걷기를 돕는 보조 기구. 높이와 잠금은 맞는지 확인함",
+  "eq|리프트|patient lift|환자를 들어 옮기는 기계. 사용법을 배운 뒤에만 함께 사용함",
+  "eq|약카트 (투약 카트)|medication cart|약을 싣고 돌며 나눠 주는 카트. 투약은 간호사가 함",
+  "eq|드레싱 카트|dressing cart|드레싱 물품을 싣고 다니는 카트. 깨끗한 쪽과 오염된 쪽을 구분함",
+  "eq|손목밴드 (환자 팔찌)|ID wristband|환자 이름·등록번호가 적힌 밴드. 환자 확인 때 말로 묻고 함께 봄",
+  "eq|린넨|linen|침구·시트·환자복 등 세탁물. 더러워진 것은 따로 모아 처리함",
+  "eq|처치실|treatment room|주사, 드레싱 같은 처치를 하는 방",
+  "eq|검사실|examination room|검사를 하는 방",
+  "eq|오물실 (dirty utility)|dirty utility room|소변·오물을 처리하고 쓴 용기를 닦는 곳",
+  "eq|약국|pharmacy|약을 조제하고 내보내는 곳. 약 심부름을 시키면 병원 방식을 확인함",
+  "dis|뇌경색 / 뇌출혈|cerebral infarction / hemorrhage|뇌혈관이 막히거나(경색) 터진(출혈) 뇌졸중. 편마비·말하기·삼킴 장애가 남을 수 있음",
+  "dis|편마비|hemiplegia|몸 한쪽이 마비된 상태. 마비된 쪽의 낙상·욕창·자세에 주의함",
+  "dis|신부전 / 투석|renal failure / hemodialysis|콩팥 기능이 떨어진 상태. 투석 환자는 투석 혈관이 있는 팔에 혈압 측정·주사를 하지 않는 게 원칙",
+  "dis|간경화|liver cirrhosis|간이 굳어 기능이 떨어진 상태. 복수, 출혈 경향, 의식 변화에 주의함",
+  "dis|암 / 항암치료|cancer / chemotherapy|항암 약물 치료는 환자 상태와 노출 주의가 필요함. 다루는 일은 간호사가 함",
+  "dis|대퇴골(고관절) 골절|hip fracture|노인 낙상으로 흔한 골절. 수술 뒤 자세·움직임 제한을 지킴",
+  "dis|인공관절 수술 (TKR / THR)|total knee / hip replacement|무릎·고관절을 인공관절로 바꾸는 수술. 수술 뒤 자세 제한은 병원 지침을 따름",
+  "dis|요실금|urinary incontinence|소변이 저절로 새는 것. 피부 관리와 기저귀 상태를 확인함",
+  "dis|전립선비대증 (BPH)|benign prostatic hyperplasia|남성 노인에게 흔한 배뇨 장애. 소변줄을 하는 경우가 있음",
+  "dis|대상포진|herpes zoster|한쪽에 물집과 통증이 생김. 감염 관리 방법은 병원 지침을 따름",
+  "dis|옴 (scabies)|scabies|옴진드기가 피부에 파고들어 생기는 감염. 접촉으로 퍼지니 접촉주의와 린넨 처리 지침을 따름",
+  "dis|C. difficile (C.diff)|Clostridioides difficile|설사를 일으키는 균. 접촉 격리를 하고 알코올보다 물과 비누 손씻기를 권하는 경우가 많음",
+  "dis|독감 / 코로나19|influenza / COVID-19|호흡기 감염. 비말·접촉 주의 등 격리 방법은 병원 지침을 따름",
+  "care|채혈|blood sampling|검사용 피를 뽑는 일. 실습생은 하지 않고 검체 이름·시간 표시를 확인함",
+  "care|정맥주사|IV injection|정맥에 약을 놓는 일. 실습생은 하지 않음",
+  "care|수혈|transfusion|혈액을 정맥으로 주는 치료. 환자 확인과 활력징후 관찰이 중요하고 이상하면 즉시 알림",
+  "care|배액관 (JP drain)|surgical drain|수술 부위의 피·진물을 빼는 관. 당기거나 꺾이지 않게 하고 양은 간호사가 기록함",
+  "care|실밥 제거 (발사)|suture removal|상처를 꿰맨 실을 뽑는 일. 실습생은 하지 않음",
+  "care|기관절개관|tracheostomy tube|목에 낸 구멍에 넣은 관. 숨 상태가 이상하면 바로 알림",
+  "care|흉관|chest tube|가슴 속 공기나 물을 빼는 관. 연결이 빠지거나 넘어지지 않게 주의함",
+  "care|내시경|endoscopy|위·대장을 직접 보는 검사. 금식과 장정결 준비를 확인함",
+  "care|장정결|bowel preparation|검사나 수술 전에 장을 비우는 약. 설사 횟수와 어지러움을 관찰해 알림",
+  "care|수술 전 금식|preoperative fasting|수술·마취 전에 먹지 않는 것. 식사·물 제공 전에 금식 표시를 확인함",
+  "care|석고 (cast)|cast|부러진 부위를 고정하는 단단한 붕대. 붓기, 저림, 색 변화는 바로 알림",
+  "care|물리치료 / 재활|physical therapy / rehabilitation|움직임과 근력을 되찾게 돕는 치료. 이동 보조는 치료사 방식을 따름",
+  "obs|경련|seizure|갑자기 몸이 떨리고 의식이 흐려지는 것. 다치지 않게 주변을 치우고 즉시 알림",
+  "obs|실신|syncope|잠깐 의식을 잃고 쓰러짐. 눕히고 바로 알림",
+  "obs|흉통|chest pain|가슴 통증. 바로 알림",
+  "obs|저산소증|hypoxia|산소가 부족한 상태. SpO2 저하, 입술·손톱 푸름, 숨참이 보이면 바로 알림",
+  "obs|쇼크|shock|혈압이 떨어지고 맥이 약하며 식은땀이 나는 위급한 상태. 바로 알림",
+  "obs|알레르기 반응|allergic reaction|두드러기, 붓기, 숨참 등. 약이나 음식 뒤에 생기면 즉시 알림",
+  "obs|혈변 / 흑색변|hematochezia / melena|대변에 피가 섞이거나 검은 변. 소화관 출혈일 수 있어 보고함",
+  "obs|혈뇨|hematuria|소변에 피가 섞임. 색을 확인하고 보고함",
+  "obs|핍뇨|oliguria|소변량이 눈에 띄게 줄어든 상태. 섭취·배설량 기록과 함께 보고함",
+  "obs|배회 / 야간 불안|wandering / sundowning|치매 환자가 돌아다니거나 저녁·밤에 불안해하는 것. 낙상과 이탈에 주의하고 간호사에게 알림",
+  "care|BM|bowel movement|대변을 본 것. 횟수·양·모양을 기록함",
+  "test|PP2 (식후 2시간 혈당)|2-hour postprandial glucose|식사를 시작하고 2시간 뒤에 잰 혈당. 표기와 기준은 병원마다 다름",
+  "rec|신환|new patient|새로 입원하거나 처음 온 환자",
+  "care|체변|repositioning|체위변경을 줄여 부르는 말",
+  "care|침상목욕|bed bath|움직이기 어려운 환자를 침대에서 닦아 주는 목욕. 피부 상태를 함께 살핌",
+  "care|구강간호|oral care|입안과 치아를 닦아 주는 간호. 거동이 어려운 환자에게 특히 중요함",
+  "care|회음부 간호|perineal care|배설 뒤나 소변줄이 있을 때 회음부를 닦고 피부를 살피는 간호. 앞에서 뒤로 닦음",
+  "care|온찜질·냉찜질|hot / cold pack|따뜻하게 또는 차게 대는 처치. 화상·동상에 주의하고 간호사 지시에 따름",
+  "care|소변줄|Foley catheter|유치도뇨관을 흔히 부르는 말",
+  "care|콧줄|L-tube|비위관을 흔히 부르는 말",
+  "eq|보호안경 (고글)|goggles|분비물이 튈 수 있을 때 눈을 보호하는 도구",
+  "eq|N95·KF94 마스크|respirator|공기로 전파되는 감염 때 쓰는 호흡보호구. 얼굴에 밀착해야 함",
+  "rec|환자 차트|patient chart|환자의 기록지. 필요한 것만 보고, 밖으로 가져나가거나 사진을 찍지 않음",
+  "rec|노출 보고|exposure report|바늘 찔림·체액 튐 사고를 병원에 알리는 보고. 서식과 담당 부서는 병원마다 다름",
+  "rec|스테이션 (NS)|nursing station|간호사실. 간호사들이 기록하고 대기하는 곳. 병원마다 '스테이션'이라고 부르는 곳이 많음",
+  "rec|콜벨 (호출벨)|call bell|환자가 간호사를 부를 때 누르는 벨. 울리면 확인하고 간호사에게 알림",
+  "rec|보호자 / 간병인|guardian / caregiver|보호자는 환자 가족, 간병인은 돌봄을 맡은 사람. 환자 정보를 전할 때는 병원 기준을 따름",
+  "rec|중환자실 (ICU)|intensive care unit|상태가 위중한 환자를 집중 관찰하는 병실. 실습생 출입은 병원마다 다름",
+  "rec|수술실 (OR)|operating room|수술하는 곳. 멸균 구역 규칙이 엄격함",
+  "rec|회복실 (PACU)|post-anesthesia care unit|수술·마취 후 깨어날 때까지 관찰하는 곳",
+  "care|CPR (심폐소생술)|cardiopulmonary resuscitation|심장이 멈춘 환자에게 하는 응급처치. 실습생은 혼자 판단하지 않고 지시를 따르고 즉시 알림",
+  "care|코드 블루|code blue|병원 안 심정지·응급 상황 방송. 쓰는 말은 병원마다 다름. 방송이 나오면 비켜서고 지시에 따름",
+  "care|산소마스크|oxygen mask|입과 코를 덮어 산소를 주는 마스크. 유량 조절은 간호사가 함",
+  "care|정맥라인 (IV line)|intravenous line|정맥에 수액이나 약을 주는 관. 실습생은 만지거나 속도를 바꾸지 않고 이상하면 바로 알림",
+  "care|체중 측정|body weight|체중계나 침상저울로 재는 기본 측정. 부종·탈수 변화 확인에 쓰임",
+  "rec|근무 (D/E/N)|day / evening / night|낮·저녁·밤 근무. 표기는 병원마다 다름",
+  "rec|원무과|administration office|접수·수납·입퇴원 행정을 맡는 곳",
+  "care|라운딩|rounding|병실을 돌며 환자 상태를 확인함",
+  "care|코호트 격리|cohort isolation|같은 감염 환자를 한 구역에 모아 돌보는 방식",
+  "care|VRE|vancomycin-resistant enterococci|항생제 내성균. 접촉 격리 대상",
+  "care|CSSD|central sterile supply department|중앙공급실. 기구를 소독·멸균해 공급하는 곳",
+  "care|오토클레이브|autoclave|고압증기멸균기",
+  "obs|BT·PR·RR·BP|body temperature, pulse rate, respiratory rate, blood pressure|체온·맥박·호흡·혈압을 줄여 부르는 말",
+  "test|BST|blood sugar test|손끝 채혈로 재는 혈당 검사",
+  "dir|앞쪽|anterior (ventral)|몸의 앞쪽. 복측이라고도 함",
+  "dir|뒤쪽|posterior (dorsal)|몸의 뒤쪽. 배측이라고도 함",
+  "dir|위쪽|superior (cranial)|머리 쪽",
+  "dir|아래쪽|inferior (caudal)|발 쪽",
+  "dir|몸쪽|proximal|몸통에 가까운 쪽 (팔다리 기준)",
+  "dir|먼쪽|distal|몸통에서 먼 쪽",
+  "dir|안쪽|medial|몸의 중심선에 가까운 쪽",
+  "dir|가쪽|lateral|몸의 중심선에서 먼 쪽",
+  "dir|양측|bilateral|양쪽 모두. 한쪽만이면 편측(unilateral)",
+  "dir|시상면|sagittal plane|몸을 좌우로 나누는 세로 단면",
+  "dir|관상면|coronal plane|몸을 앞뒤로 나누는 세로 단면",
+  "dir|횡단면|transverse plane|몸을 위아래로 나누는 가로 단면",
+  "dir|앙와위|supine position|똑바로 누운 자세",
+  "dir|복위|prone position|엎드린 자세",
+  "dir|측위|lateral (side-lying) position|옆으로 누운 자세",
+  "dir|반좌위|semi-Fowler's position|상체를 반쯤(약 30~45도) 올린 자세",
+  "dir|좌위|Fowler's position|상체를 높이 세운 앉은 자세",
+  "dir|트렌델렌버그 자세|Trendelenburg position|머리를 낮추고 다리를 높인 자세",
+  "obs|활력징후|vital signs (V/S)|체온·맥박·호흡·혈압 (산소포화도를 더하기도 함)",
+  "obs|체온|body temperature (T)|몸의 온도",
+  "obs|맥박|pulse (P)|심장 박동이 동맥에서 느껴지는 것",
+  "obs|호흡|respiration (R)|숨 쉬는 횟수와 양상",
+  "obs|혈압|blood pressure (BP)|혈관 벽에 가해지는 압력",
+  "obs|수축기 혈압|systolic blood pressure|심장이 수축할 때 혈압 (큰 숫자)",
+  "obs|이완기 혈압|diastolic blood pressure|심장이 이완할 때 혈압 (작은 숫자)",
+  "obs|산소포화도|oxygen saturation (SpO2)|혈액 속 산소 비율. 일반적으로 95% 이상",
+  "obs|빈맥|tachycardia|맥박이 빠름 (대개 분당 100회 초과)",
+  "obs|서맥|bradycardia|맥박이 느림 (대개 분당 60회 미만)",
+  "obs|빈호흡|tachypnea|호흡이 빠름",
+  "obs|호흡곤란|dyspnea|숨이 차고 힘듦",
+  "obs|발열|fever|체온이 올라간 상태",
+  "obs|저체온|hypothermia|체온이 비정상적으로 낮음",
+  "obs|저혈압|hypotension|혈압이 낮은 상태",
+  "obs|청색증|cyanosis|산소 부족으로 입술·손끝이 푸르스름해짐",
+  "obs|부종|edema|조직에 물이 고여 붓는 것",
+  "obs|의식수준|level of consciousness (LOC)|환자가 얼마나 깨어 있고 반응하는지",
+  "obs|통증|pain|아픔. 위치·정도·양상을 물어 기록",
+  "obs|오심|nausea|메스꺼움",
+  "obs|구토|vomiting|토함",
+  "obs|어지러움|dizziness|핑 도는 느낌, 휘청거림",
+  "obs|탈수|dehydration|몸에 수분이 부족한 상태",
+  "obs|변비|constipation|배변이 어렵거나 드문 상태",
+  "obs|설사|diarrhea|묽은 변을 자주 봄",
+  "obs|연하곤란|dysphagia|삼키기 어려움",
+  "obs|가래|sputum|기도에서 나오는 분비물",
+  "obs|출혈|bleeding|피가 나는 것",
+  "obs|발진|rash|피부에 생긴 붉은 반점이나 두드러기",
+  "rx|qd|quaque die, once a day|하루 1회",
+  "rx|bid|bis in die, twice a day|하루 2회",
+  "rx|tid|ter in die, three times a day|하루 3회",
+  "rx|qid|quater in die, four times a day|하루 4회",
+  "rx|qod|every other day|격일",
+  "rx|qh · q2h|every hour · every 2 hours|매시간 · 2시간마다. q4h는 4시간마다",
+  "rx|hs|hora somni, at bedtime|취침 전",
+  "rx|ac|ante cibum, before meals|식전",
+  "rx|pc|post cibum, after meals|식후",
+  "rx|prn|pro re nata, as needed|필요할 때",
+  "rx|stat|statim, immediately|즉시",
+  "rx|PO|per os, by mouth|경구 (먹는 약)",
+  "rx|IV|intravenous|정맥주사",
+  "rx|IM|intramuscular|근육주사",
+  "rx|SC (SQ)|subcutaneous|피하주사",
+  "rx|ID|intradermal|피내주사",
+  "rx|SL|sublingual|혀 밑에 넣는 투여",
+  "rx|NPO|nil per os, nothing by mouth|금식",
+  "rx|DC (d/c)|discontinue|중단, 처방 취소. 퇴원(discharge)의 뜻으로도 써서 헷갈리니 문맥을 보고 모르면 확인함",
+  "rx|Rx|prescription|처방",
+  "rx|ad lib|ad libitum, freely|자유롭게",
+  "rx|OD · OS · OU|right eye · left eye · both eyes|오른눈 · 왼눈 · 양눈",
+  "rx|supp|suppository|좌약",
+  "rx|tab · cap|tablet · capsule|정제 · 캡슐",
+  "rx|inj|injection|주사",
+  "care|드레싱|dressing|상처를 소독하고 덮는 처치",
+  "care|소독|disinfection|병원균을 줄이는 것. 멸균과 다름",
+  "care|멸균|sterilization|모든 미생물을 없애는 것",
+  "care|무균술|aseptic technique|무균 상태를 유지하는 방법",
+  "care|석션|suction|가래·분비물을 흡인해 빼내는 것",
+  "care|흡인|aspiration|음식물이나 분비물이 기도로 들어감(사레)",
+  "care|도뇨|catheterization|관으로 소변을 빼는 것",
+  "care|유치도뇨관|indwelling (Foley) catheter|방광에 넣어 두는 소변줄",
+  "care|비위관 (L-tube)|nasogastric tube (Levin tube)|코로 위까지 넣는 관",
+  "care|경관영양|tube feeding|관으로 영양을 주는 것",
+  "care|관장|enema|항문으로 약액을 넣어 배변을 돕는 처치",
+  "care|욕창|pressure ulcer (bedsore)|오래 눌린 부위의 피부·조직 손상",
+  "care|체위변경|repositioning|환자의 자세를 바꿔 주는 것",
+  "care|낙상|fall|넘어지거나 떨어지는 사고",
+  "care|억제대|restraint|환자 움직임을 제한하는 도구. 병원 지침과 동의가 필요",
+  "care|일상생활활동|activities of daily living (ADL)|식사·이동·배설·목욕 등",
+  "care|섭취량·배설량|intake & output (I/O)|먹은 양과 배설한 양 기록",
+  "care|접촉주의|contact precautions|가운과 장갑으로 접촉 전파를 막는 격리",
+  "care|비말주의|droplet precautions|마스크 등으로 비말 전파를 막는 격리",
+  "care|공기주의|airborne precautions|N95 등과 음압실로 공기 전파를 막는 격리",
+  "care|개인보호구 (PPE)|personal protective equipment|마스크, 가운, 장갑, 보안경 등",
+  "care|기침 예절|cough etiquette|기침할 때 입과 코를 가리고 손위생 하는 것",
+  "care|의료관련감염|healthcare-associated infection (HAI)|의료기관에서 치료받다 걸리는 감염",
+  "care|바늘 찔림 사고|needlestick injury|쓴 바늘에 찔리는 사고. 즉시 씻고 보고",
+  "care|음압실|negative pressure room|공기가 밖으로 새지 않게 한 격리실",
+  "care|다제내성균|multidrug-resistant organism (MDRO)|여러 항생제가 듣지 않는 균",
+  "care|격리|isolation|감염 전파를 막기 위해 분리하는 것",
+  "care|표준주의|standard precautions|모든 환자에게 적용하는 감염 예방 원칙",
+  "care|손위생|hand hygiene|비누 손씻기 또는 알코올 손소독",
+  "care|의료폐기물|medical waste|감염성·날카로운 폐기물. 분리해서 버림",
+  "care|수액|IV fluid (infusion)|정맥으로 들어가는 액체",
+  "care|산소요법|oxygen therapy|산소를 공급하는 치료",
+  "care|보행|ambulation|걷기, 거동",
+  "care|휠체어|wheelchair (w/c)|이동용 의자",
+  "rec|입원|admission|병원에 들어와 병동에 머묾",
+  "rec|퇴원|discharge|병원에서 나감",
+  "rec|전동|transfer|다른 병동·병원으로 옮김",
+  "rec|회진|rounds|의사가 병실을 돌며 환자를 보는 것",
+  "rec|처방 (오더)|order|의사의 지시",
+  "rec|인계|handover (report)|근무 교대 때 환자 상태를 넘겨줌",
+  "rec|간호기록|nursing record|환자 상태와 처치를 적은 기록",
+  "rec|외래|outpatient (OPD)|입원하지 않고 진료받는 것",
+  "rec|병동|ward|입원 환자가 있는 구역",
+  "rec|응급실|emergency room (ER)|응급 환자를 보는 곳",
+  "rec|주호소|chief complaint (c/o)|환자가 가장 불편하다고 말하는 것",
+  "rec|진단|diagnosis (Dx)|병명을 판단함",
+  "rec|치료|treatment (Tx)|치료",
+  "rec|병력|history (Hx)|지난 병과 치료 이력",
+  "rec|의심|rule out (r/o)|~일 가능성을 확인·배제하는 중",
+  "rec|TPR|temperature, pulse, respiration|체온·맥박·호흡",
+  "rec|SBAR|situation-background-assessment-recommendation|상황·배경·평가·요청 순서로 보고하는 방법",
+  "rec|전자의무기록 (EMR)|electronic medical record|진료 기록을 전산으로 보관하는 시스템",
+  "rec|환자 확인|patient identification|처치 전에 이름과 생년월일 등 두 가지 이상으로 환자를 확인하는 것",
+  "rec|접수|registration|진료를 위해 환자 정보를 등록하는 것",
+  "rec|수납|payment|진료비를 받는 것",
+  "rec|예약|appointment|진료 날짜와 시간을 미리 정함",
+  "rec|초진·재진|first visit · follow-up visit|처음 오는 진료 · 다시 오는 진료",
+  "rec|진료의뢰서|referral|다른 병원 진료를 위해 의사가 써 주는 서류",
+  "rec|처방전|prescription|약을 조제하라고 의사가 적은 서류",
+  "rec|개인정보 보호|privacy|환자 정보를 허락 없이 알리지 않는 것",
+  "rec|DNR|do not resuscitate|심폐소생술을 하지 않기로 한 지시",
+  "rec|동의서|informed consent|설명을 듣고 동의했다는 서류",
+  "rec|병원급 · 의원급|hospital-level · clinic-level|실습 시간 요건 구분. 이름이 병원이면 병원급, 의원이면 의원급",
+  "dis|고혈압|hypertension (HTN)|혈압이 높은 상태",
+  "dis|당뇨병|diabetes mellitus (DM)|혈당 조절이 안 되는 병",
+  "dis|저혈당|hypoglycemia|혈당이 지나치게 낮음. 식은땀·떨림·어지러움",
+  "dis|고혈당|hyperglycemia|혈당이 높음",
+  "dis|치매|dementia|기억·판단 능력이 떨어지는 병",
+  "dis|섬망|delirium|갑자기 생기는 의식 혼란. 시간·장소를 헷갈림",
+  "dis|뇌졸중|stroke (CVA)|뇌혈관이 막히거나 터진 병",
+  "dis|심근경색|myocardial infarction (MI)|심장 혈관이 막혀 심장 근육이 손상",
+  "dis|협심증|angina pectoris|심장 혈류가 부족해 생기는 가슴 통증",
+  "dis|심부전|heart failure|심장이 충분히 펌프질하지 못함",
+  "dis|부정맥|arrhythmia|심장 박동이 불규칙함",
+  "dis|폐렴|pneumonia|폐의 염증",
+  "dis|천식|asthma|기관지가 좁아져 쌕쌕거리는 병",
+  "dis|만성폐쇄성폐질환|COPD|오래된 폐질환으로 숨이 참",
+  "dis|결핵|tuberculosis (TB)|결핵균 감염. 공기 격리가 필요할 수 있음",
+  "dis|요로감염|urinary tract infection (UTI)|소변길 감염",
+  "dis|골절|fracture (Fx)|뼈가 부러짐",
+  "dis|골다공증|osteoporosis|뼈가 약해지는 병",
+  "dis|관절염|arthritis|관절의 염증",
+  "dis|파킨슨병|Parkinson's disease|떨림과 느린 움직임이 생기는 신경질환",
+  "dis|빈혈|anemia|혈색소가 부족한 상태",
+  "dis|패혈증|sepsis|감염에 대한 전신 반응. 위급 상황",
+  "dis|MRSA|methicillin-resistant Staphylococcus aureus|항생제에 내성이 있는 황색포도알균. 접촉 격리 대상",
+  "test|CBC|complete blood count|전혈구 검사 (백혈구, 적혈구, 혈소판)",
+  "test|UA|urinalysis|소변검사",
+  "test|FBS|fasting blood sugar|공복혈당",
+  "test|ECG (EKG)|electrocardiogram|심전도",
+  "test|X-ray|radiograph|엑스선 촬영",
+  "test|CT|computed tomography|컴퓨터단층촬영",
+  "test|MRI|magnetic resonance imaging|자기공명영상",
+  "test|검체|specimen|검사에 쓰는 소변·혈액·가래 등",
+  "test|공복|fasting|검사 전 금식 상태",
+  "ana|심장|heart|혈액을 내보내는 펌프",
+  "ana|폐|lung|가스를 교환하는 장기",
+  "ana|간|liver|해독과 대사를 맡음",
+  "ana|담낭|gallbladder|담즙을 저장함",
+  "ana|췌장|pancreas|소화액과 인슐린을 만듦",
+  "ana|위|stomach|음식을 소화하는 주머니",
+  "ana|소장|small intestine|영양분을 흡수하는 긴 장",
+  "ana|대장|large intestine|수분을 흡수하고 변을 만듦",
+  "ana|신장|kidney|소변을 만드는 장기",
+  "ana|방광|urinary bladder|소변을 모아 두는 주머니",
+  "ana|요도|urethra|소변이 나가는 길",
+  "ana|뇌|brain|신경계의 중심",
+  "ana|척수|spinal cord|척추 안의 신경 다발",
+  "ana|척추|vertebral column (spine)|등뼈",
+  "ana|갈비뼈|rib|가슴을 둘러싼 뼈",
+  "ana|대퇴골|femur|허벅지뼈",
+  "ana|경골|tibia|정강이뼈",
+  "ana|상완골|humerus|위팔뼈",
+  "ana|요골|radius|아래팔의 엄지 쪽 뼈. 맥박 짚는 곳이 요골동맥",
+  "ana|동맥|artery|심장에서 나가는 혈관",
+  "ana|정맥|vein|심장으로 돌아오는 혈관. 정맥주사 부위",
+  "ana|모세혈관|capillary|가장 가는 혈관. 혈당 채혈에 쓰이는 손끝 혈액",
+  "ana|상완동맥|brachial artery|팔 안쪽 동맥. 혈압 청진기를 대는 곳",
+  "ana|기관|trachea|공기가 지나는 관",
+  "ana|식도|esophagus|음식이 지나는 관",
+  "ana|갑상선|thyroid|목 앞의 호르몬샘",
+  "ana|피부|skin|가장 큰 장기. 욕창이 생기는 곳",
+  "ana|근육|muscle|움직임을 만드는 조직",
+  "ana|관절|joint|뼈와 뼈가 만나는 곳",
+  "test|ABGA (ABG)|arterial blood gas analysis|동맥혈 가스 검사. 동맥에서 채혈해 산소, 이산화탄소, pH를 확인함. 호흡 상태가 안 좋은 환자에게 시행",
+  "test|HbA1c|glycated hemoglobin|당화혈색소. 최근 2~3개월 평균 혈당을 보는 검사",
+  "test|OGTT|oral glucose tolerance test|경구 당부하 검사. 포도당 용액을 마신 뒤 시간별로 혈당을 잼",
+  "test|WBC|white blood cell|백혈구. 염증이나 감염이 있으면 늘어나는 경우가 많음",
+  "test|RBC|red blood cell|적혈구. 산소를 나르는 혈액 세포",
+  "test|Hb (헤모글로빈)|hemoglobin|혈색소. 빈혈 여부를 볼 때 가장 먼저 확인하는 수치",
+  "test|Hct|hematocrit|적혈구가 혈액에서 차지하는 비율",
+  "test|PLT|platelet|혈소판. 피를 멎게 하는 세포. 적으면 출혈 위험이 커짐",
+  "test|CRP|C-reactive protein|C-반응성 단백. 몸에 염증이 있으면 올라가는 수치",
+  "test|ESR|erythrocyte sedimentation rate|적혈구 침강속도. 염증 여부를 보조로 보는 검사",
+  "test|AST · ALT|aspartate and alanine aminotransferase|간 수치. 간세포가 손상되면 올라감",
+  "test|BUN · Cr|blood urea nitrogen, creatinine|신장 기능을 보는 혈액 수치",
+  "test|eGFR|estimated glomerular filtration rate|추정 사구체 여과율. 신장이 걸러 주는 능력",
+  "test|전해질 (Na, K, Cl)|electrolytes|혈액 속 나트륨, 칼륨, 염소 등. 균형이 깨지면 부정맥이나 근력 저하가 생길 수 있음",
+  "test|PT · INR|prothrombin time, INR|혈액이 굳는 데 걸리는 시간. 와파린 복용자를 확인할 때 씀",
+  "test|aPTT|activated partial thromboplastin time|혈액 응고 검사의 하나. 헤파린을 쓸 때 확인함",
+  "test|지질검사 (TC, TG, LDL, HDL)|lipid profile|총콜레스테롤, 중성지방, LDL, HDL 수치",
+  "test|Troponin|troponin|심장 근육이 손상되면 올라가는 수치. 심근경색 확인에 씀",
+  "test|BNP|B-type natriuretic peptide|심부전 여부를 볼 때 쓰는 수치",
+  "test|D-dimer|D-dimer|혈전이 있을 가능성을 보는 수치",
+  "test|B/C (혈액배양)|blood culture|혈액에서 세균이 자라는지 보는 검사. 패혈증이 의심될 때 시행",
+  "test|U/C (소변배양)|urine culture|소변에서 세균이 자라는지 보는 검사. 요로감염 확인",
+  "test|S/C (객담배양)|sputum culture|가래에서 세균이 자라는지 보는 검사",
+  "test|Stool OB|stool occult blood|대변 잠혈 검사. 눈에 안 보이는 출혈을 확인",
+  "test|Chest PA|chest PA view|흉부 X선 촬영. 폐와 심장 크기를 봄",
+  "test|Sono (초음파)|ultrasonography|초음파 검사. 방사선 없이 장기를 봄",
+  "test|EEG · EMG|electroencephalogram, electromyogram|EEG는 뇌파 검사, EMG는 근전도 검사",
+  "test|PFT|pulmonary function test|폐기능 검사. 숨을 얼마나 잘 쉬는지 확인",
+  "test|HBsAg|hepatitis B surface antigen|B형간염 표면항원 검사. 양성이면 B형간염 바이러스에 감염된 상태",
+  "rec|V/S|vital signs|활력징후. 체온, 맥박, 호흡, 혈압을 묶어서 부르는 말",
+  "rec|c/o|complaining of|환자가 호소하는 증상. 예: c/o 두통",
+  "rec|Pt.|patient|환자. 차트에서 쓰는 약어",
+  "rec|Dx · Hx · Tx · Sx · Fx · Bx · Ca|diagnosis, history, treatment, symptom, fracture, biopsy, cancer|차트 약어. 진단, 병력, 치료, 증상, 골절, 조직검사, 암",
+  "rec|r/o · s/p|rule out, status post|r/o는 의심되는 병을 검사로 배제하는 중이라는 뜻, s/p는 수술이나 시술을 받은 뒤라는 뜻",
+  "rec|H/D (HD)|hemodialysis|혈액투석. 신부전 환자가 기계로 피를 걸러 내는 치료",
+  "rec|OP (수술)|operation|수술. 수술 전후 환자는 금식, 활력징후, 상처 관찰이 중요",
+  "rec|OT · PT|occupational therapy, physical therapy|OT는 작업치료, PT는 물리치료",
+  "care|위루관 (PEG · G-tube)|percutaneous endoscopic gastrostomy|배 피부를 통해 위에 직접 연결해 둔 영양 공급관. 코로 넣는 관 대신 오래 쓰는 경우에 해당",
+  "care|기관내관 (ET tube)|endotracheal tube|입이나 코를 통해 기관에 넣는 인공호흡용 관. 기관내삽관을 한 환자에게 있음",
+  "care|PICC|peripherally inserted central catheter|팔 정맥으로 넣어 심장 가까운 큰 정맥까지 이어 둔 긴 주사관. 오래 정맥주사를 맞을 때 씀",
+  "care|케모포트 (Port)|implantable venous port|가슴 피부 아래에 심어 둔 주사 통로. 항암치료나 오래 걸리는 정맥주사에 씀. 바늘은 전용 바늘만 사용",
+  "care|중심정맥관 (CVC)|central venous catheter|목, 가슴, 사타구니 등을 통해 큰 정맥에 넣어 둔 관. 감염 관리가 매우 중요",
+  "care|동맥관 (A-line)|arterial line|동맥에 넣어 혈압을 실시간으로 재고 ABGA 채혈에도 쓰는 관. 중환자실에서 흔함. 빠지면 출혈 위험이 큼",
+  "care|헤모백 (Hemovac)|Hemovac drain|수술 부위의 피와 진물을 음압으로 빼내는 배액관과 통. 양과 색을 기록",
+  "care|장루 (Stoma)|ostomy, stoma|장을 배 밖으로 연결해 대변이 나오게 만든 구멍. 장루 주머니를 붙이며, 주변 피부 관찰이 중요",
+  "care|ROM 운동|range of motion exercise|관절을 끝까지 움직여 주는 운동. 누워 지내는 환자의 관절 굳음을 막음",
+  "care|침상안정 (BR)|bed rest|침대에서 쉬는 것. 활동 제한 정도는 의사 지시에 따름",
+  "care|OOB|out of bed|침대 밖으로 나와도 된다는 뜻. 의자에 앉기, 걷기 등 활동 허용",
+  "rx|N/S (생리식염수)|normal saline, 0.9% NaCl|가장 흔한 수액. 몸의 수분과 염분을 채울 때 쓰고 주사약을 섞어 쓰기도 함",
+  "rx|D/W (5% 포도당)|dextrose in water|포도당이 들어 있는 수액. 수분과 에너지를 보충",
+  "rx|H/S (하트만) · RL|Hartmann's solution, Ringer's lactate|전해질이 고루 들어 있는 수액. 수술 전후나 탈수 때 흔히 씀",
+  "rx|TPN|total parenteral nutrition|입이나 관으로 먹을 수 없을 때 정맥으로 모든 영양을 공급하는 것",
+  "rx|gtt (방울수)|guttae, drops|수액 속도를 세는 단위(방울 수). 예: 분당 20방울",
+  "rx|KVO|keep vein open|정맥주사 통로가 막히지 않게 수액을 아주 천천히 흘려 두는 것",
+  "rx|헤파린락 · 생리식염수락|heparin lock, saline lock|수액을 쓰지 않을 때 정맥주사 통로를 막아 두는 것. 약을 넣기 전후에 관을 씻어 줌",
+  "rx|인슐린|insulin|혈당을 낮추는 호르몬 주사제. 종류마다 작용 시간이 다름. 투약 시간과 식사 시간을 정확히 맞춰야 함",
+  "rx|항생제|antibiotics|세균 감염을 치료하는 약. 정해진 시간에 빠짐없이 투여하고 알레르기 반응을 관찰",
+  "rx|진통제|analgesics|통증을 줄이는 약. 마약성 진통제는 엄격히 관리되고 호흡 억제와 졸림을 관찰",
+  "rx|해열제|antipyretics|열을 내리는 약. 투약 뒤 체온을 다시 재서 기록",
+  "rx|항응고제 (와파린·헤파린)|anticoagulants|피가 굳는 것을 막는 약. 출혈 위험이 있어 멍, 코피, 대변 색을 관찰",
+  "rx|항혈소판제 (아스피린)|antiplatelet drugs|혈소판이 뭉치는 것을 막아 혈전을 예방하는 약. 출혈 경향 주의",
+  "rx|이뇨제|diuretics|소변량을 늘려 부종과 혈압을 줄이는 약. 소변량 기록과 탈수, 전해질 이상 관찰",
+  "rx|혈압약 (항고혈압제)|antihypertensives|혈압을 낮추는 약. 먹기 전 혈압과 맥박을 재고 어지러움, 낙상을 주의",
+  "rec|식이 종류|diet types|일반식, 연식, 죽, 미음, 당뇨식, 저염식 등. 환자 식사를 나르거나 도울 때 식이 종류를 꼭 확인",
+  "rec|Pre-op · Post-op|preoperative, postoperative|Pre-op은 수술 전, Post-op은 수술 후. 수술 전 금식과 동의서, 수술 후 활력징후와 상처 관찰이 핵심",
+  "test|소변 스틱검사 (Urine dipstick)|urine dipstick|스틱을 소변에 담가 색 변화로 당, 단백, 잠혈, 백혈구 등을 보는 간단한 검사",
+  "test|중간뇨 채취|midstream urine|처음 나오는 소변은 버리고 중간 소변을 받는 방법. 오염을 줄여 소변검사와 배양에 정확",
+  "test|24시간 소변 (24hr urine)|24-hour urine collection|하루 동안 나온 소변을 모두 모아 보는 검사. 시작 시각에 첫 소변은 버리고 이후 전부 모음",
+  "test|EGD (위내시경)|esophagogastroduodenoscopy|식도, 위, 십이지장을 카메라로 보는 검사. 검사 전 금식 필요",
+  "test|Colonoscopy (대장내시경)|colonoscopy|대장을 카메라로 보는 검사. 전날부터 장정결(장 비우기)이 필요",
+  "test|골밀도 검사 (DEXA)|bone mineral density|뼈의 밀도를 재는 검사. 골다공증 확인",
+  "test|갑상선기능검사 (TFT)|thyroid function test|갑상선 호르몬(T3, T4, TSH) 수치를 보는 혈액검사",
+  "test|종양표지자 (CEA, AFP, PSA)|tumor markers|암이 있을 때 올라갈 수 있는 혈액 수치. 단독으로 진단하지는 못함. PSA는 전립선 관련",
+  "test|혈액형 · 교차시험|ABO/Rh typing, cross-match|수혈 전에 혈액형을 확인하고 환자 피와 수혈 혈액이 맞는지 보는 검사. 환자 확인이 가장 중요",
+  "test|항HCV · 항HBs|anti-HCV, anti-HBs|항HCV는 C형간염 감염 여부, 항HBs는 B형간염 면역(항체) 여부를 보는 검사",
+  "test|VDRL|VDRL|매독 선별검사",
+  "test|결핵검사 (PPD · AFB)|tuberculin skin test, acid-fast bacilli|PPD는 결핵균 접촉 여부를 보는 피부반응 검사, AFB는 가래에서 결핵균을 찾는 검사",
+  "test|신속항원검사 · PCR|rapid antigen test, PCR|코로나19 등 감염 여부를 보는 검사. 신속항원은 빠르고 PCR은 더 정확",
+  "test|심초음파 (Echo)|echocardiography|초음파로 심장의 크기와 움직임을 보는 검사",
+  "test|홀터 (24시간 심전도)|Holter monitor|가슴에 기계를 붙이고 하루 동안 심전도를 기록하는 검사",
+  "test|운동부하검사 (Treadmill)|treadmill stress test|걷기나 달리기를 하면서 심전도를 보는 검사. 협심증 등 확인",
+  "test|간·췌장 수치 (Alb, T.bil, Amylase, Lipase)|albumin, bilirubin, amylase, lipase|알부민은 영양과 간 기능, 빌리루빈은 황달, 아밀라아제·리파아제는 췌장 염증을 볼 때 쓰는 수치",
+  "test|CK · LDH|creatine kinase, lactate dehydrogenase|근육이나 심장 조직이 손상되면 올라갈 수 있는 수치",
+  "test|요산 (Uric acid)|uric acid|통풍과 관련된 혈액 수치",
+  "rx|투약 5원칙 (5R)|five rights of medication|맞는 환자, 맞는 약, 맞는 용량, 맞는 방법, 맞는 시간. 투약 전에 꼭 확인",
+  "rx|서방정 (SR · ER)|sustained release, extended release|천천히 녹아 오래 작용하게 만든 약. 부수거나 씹으면 안 됨",
+  "rx|일반의약품 · 전문의약품 (OTC · ETC)|over-the-counter, ethical drug|일반의약품은 약국에서 처방 없이 살 수 있는 약, 전문의약품은 의사 처방이 필요한 약",
+  "rx|마약류 (Narcotics)|narcotics, controlled drugs|엄격히 보관하고 사용량을 기록하는 약. 병원 규정에 따라서만 다루며 실습생은 만지지 않음",
+  "rx|고위험 약물 (High-alert)|high-alert medications|잘못 쓰면 위험이 큰 약. 인슐린, 헤파린, 농축 칼륨, 마약류 등. 두 사람이 확인하는 경우가 많음",
+  "rx|수면제 · 신경안정제|hypnotics, sedatives|졸림, 어지러움, 낙상 위험이 커짐. 복용 후 환자 상태 관찰",
+  "rx|항경련제|anticonvulsants|경련(간질)을 막는 약. 정해진 시간에 빠짐없이 먹는 것이 중요",
+  "rx|스테로이드|steroids|염증과 면역을 억제하는 약. 혈당 상승, 감염, 부종 등에 주의",
+  "rx|소염진통제 (NSAIDs)|nonsteroidal anti-inflammatory drugs|염증과 통증을 줄이는 약. 위장 장애와 신장 영향에 주의",
+  "rx|아세트아미노펜 (타이레놀)|acetaminophen|열을 내리고 통증을 줄이는 약. 하루 최대 용량을 넘기지 않아야 함",
+  "rx|제산제 · 위산억제제 (PPI)|antacids, proton pump inhibitors|위산을 줄이는 약. 속쓰림, 위염, 위궤양에 사용",
+  "rx|완하제 · 지사제|laxatives, antidiarrheals|완하제는 변비약, 지사제는 설사를 멈추는 약. 배변 횟수와 모양을 기록",
+  "rx|기관지확장제 (흡입제)|bronchodilators, inhalers|숨길을 넓혀 호흡을 돕는 약. 천식, COPD에 사용. 사용 뒤 입을 헹구는 경우가 많음",
+  "rx|항히스타민제|antihistamines|알레르기와 가려움을 줄이는 약. 졸림이 올 수 있음",
+  "rx|니트로글리세린 (NTG)|nitroglycerin|협심증 가슴 통증에 혀 밑에 넣는 약. 혈압이 떨어질 수 있어 앉거나 누운 상태에서 사용",
+  "rx|디곡신|digoxin|심장 박동을 조절하는 약. 투약 전 맥박 확인이 중요하며 기준은 병원 지침에 따름",
+  "rx|점안 · 점이 · 외용|eye drops, ear drops, topical|눈, 귀, 피부에 바르거나 넣는 약. 용기 끝이 닿지 않게 하고 손위생 후 사용",
+  "rx|부작용 · 이상반응|side effect, adverse reaction|약 때문에 생기는 원치 않는 반응. 이상이 보이면 투약을 멈추고 바로 보고",
+  "rx|투약 오류 보고|medication error report|잘못된 약, 용량, 시간이 의심되면 숨기지 말고 바로 간호사에게 알림",
+  "rec|수간호사 · 책임간호사|head nurse, charge nurse|수간호사는 병동 전체 책임자, 책임간호사는 그 근무조의 업무를 이끄는 간호사",
+  "rec|주치의 · 전공의 · 당직의|attending, resident, on-call doctor|주치의는 환자를 맡은 담당 의사, 전공의는 수련 중인 의사, 당직의는 야간과 휴일 당직 의사",
+  "rec|협진 (Consult)|consultation|담당 과 의사가 다른 과 의사에게 환자 진료를 요청하는 것",
+  "rec|OCS|order communication system|의사의 처방이 전산으로 병동, 약국, 검사실에 전달되는 시스템",
+  "rec|PACS|picture archiving and communication system|X선, CT 등 영상을 저장하고 컴퓨터로 보는 시스템",
+  "rec|구두 처방 (Verbal order)|verbal order|말로 내리는 처방. 실습생은 받아 적거나 전달하지 않고 간호사에게 연결",
+  "rec|그래픽지 (V/S sheet)|graphic sheet|활력징후와 체중, 섭취·배설량 등을 그래프로 기록하는 서식",
+  "rec|퇴원교육|discharge education|퇴원하는 환자와 보호자에게 약, 식사, 상처, 재방문 시기를 알려 주는 교육",
+  "rec|건강보험 · 의료급여|national health insurance, medical aid|병원비를 보험이 일부 부담하는 제도. 접수와 수납 때 확인하며 본인부담금이 따로 있음",
+  "rec|진단서 · 소견서|medical certificate, medical opinion|진단서는 진단 내용을 공식 증명하는 문서, 소견서는 의사의 의견을 적은 문서. 의사만 발급",
+  "rec|사고 보고 (Incident report)|incident report|낙상, 투약 오류, 바늘 찔림 등 사고를 기록해 보고하는 것. 비난이 아니라 재발 방지가 목적",
+  "rec|Triage (KTAS)|Korean Triage and Acuity Scale|응급실에서 환자를 위급한 정도에 따라 1~5단계로 나누는 것",
+  "rec|임종 · 사후간호|end of life care, postmortem care|돌아가시는 환자와 가족을 돕고 사후에 몸을 깨끗이 하는 간호. 반드시 간호사 지도 아래 보조하고 마음이 힘들면 학원에 이야기",
+  "obs|GCS|Glasgow Coma Scale|의식 수준을 눈뜨기, 말하기, 움직이기로 점수 매김. 3점에서 15점이며 낮을수록 의식이 나쁨",
+  "obs|AVPU|alert, voice, pain, unresponsive|의식을 간단히 보는 방법. 깨어 있음, 목소리에 반응, 통증에 반응, 무반응 순으로 나쁨",
+  "obs|MEWS|modified early warning score|활력징후와 의식으로 환자가 나빠지는지 점수로 확인하는 조기경보 도구. 점수가 높으면 바로 보고",
+  "obs|통증 척도 (NRS · VAS)|numeric rating scale, visual analog scale|통증을 0점(없음)에서 10점(최악)으로 환자가 직접 말하게 하는 방법",
+  "obs|브레이든 척도 (Braden)|Braden scale|욕창 위험을 점수로 평가하는 도구. 점수가 낮을수록 위험이 큼",
+  "obs|모스 낙상척도 (Morse)|Morse fall scale|낙상 위험을 점수로 평가하는 도구. 점수가 높을수록 위험이 큼",
+  "care|욕창 단계 (1~4기)|pressure ulcer stages|1기는 눌러도 안 없어지는 붉은 피부, 2기는 물집이나 얕은 상처, 3기는 피부 전층 손상, 4기는 근육이나 뼈까지 손상",
+  "ana|비장|spleen|왼쪽 윗배에 있는 장기. 오래된 적혈구를 거르고 면역에 관여",
+  "ana|충수 (맹장)|appendix|오른쪽 아랫배의 작은 돌기. 염증이 생기면 충수염(맹장염)",
+  "ana|직장 · 항문|rectum, anus|대장의 끝부분. 대변을 모았다가 내보내는 곳",
+  "ana|부신|adrenal gland|신장 위에 있는 호르몬샘. 스트레스 호르몬과 혈압 조절 호르몬을 만듦",
+  "ana|뇌하수체|pituitary gland|뇌 아래쪽의 작은 호르몬샘. 다른 호르몬샘을 조절",
+  "ana|난소 · 자궁|ovary, uterus|여성 생식기관. 난소는 난자와 호르몬, 자궁은 태아가 자라는 곳",
+  "ana|전립선|prostate|남성의 방광 아래에서 요도를 감싸는 기관. 커지면 소변이 잘 안 나옴",
+  "ana|횡격막|diaphragm|가슴과 배 사이의 근육. 숨을 쉴 때 위아래로 움직임",
+  "ana|기관지 · 폐포|bronchus, alveoli|기관지는 공기가 폐로 가는 길, 폐포는 산소와 이산화탄소를 바꾸는 작은 공기주머니",
+  "ana|대동맥 · 대정맥|aorta, vena cava|대동맥은 심장에서 온몸으로 피를 보내는 가장 큰 동맥, 대정맥은 온몸의 피가 심장으로 돌아오는 큰 정맥",
+  "ana|심방 · 심실|atrium, ventricle|심장의 방. 심방은 피를 받고 심실은 피를 내보냄",
+  "ana|판막|valve|심장이나 정맥 안에서 피가 거꾸로 흐르지 않게 막는 문",
+  "ana|림프절|lymph node|면역 세포가 모여 있는 작은 구조. 염증이나 암이 있으면 부을 수 있음",
+  "ana|두개골|skull|머리뼈. 뇌를 보호",
+  "ana|쇄골 · 견갑골|clavicle, scapula|쇄골은 어깨 앞쪽의 뼈, 견갑골은 등 위쪽의 날개 모양 뼈",
+  "ana|흉골|sternum|가슴 한가운데의 뼈. CPR 때 이 부위를 누름",
+  "ana|골반|pelvis|엉덩이와 아랫배를 받치는 큰 뼈. 낙상 때 골절이 흔함",
+  "ana|천골 · 꼬리뼈 (Sacrum)|sacrum, coccyx|엉덩이 위쪽 뼈. 누워 지내는 환자의 욕창이 가장 흔한 부위",
+  "ana|대퇴사두근 · 둔근 · 삼각근|quadriceps, gluteus, deltoid|허벅지 앞, 엉덩이, 어깨의 큰 근육. 근육주사 부위로 쓰이며 주사는 간호사만 시행",
+  "ana|인대 · 힘줄|ligament, tendon|인대는 뼈와 뼈를 잇고, 힘줄은 근육과 뼈를 이음",
+  "ana|교감 · 부교감신경|sympathetic, parasympathetic nerve|교감신경은 긴장 때 심박과 혈압을 올리고, 부교감신경은 휴식 때 안정시킴",
+  "ana|항상성|homeostasis|체온, 혈압, 혈당 등을 일정하게 유지하려는 몸의 능력",
+  "care|하임리히법|Heimlich maneuver|음식물 등으로 기도가 막혔을 때 등을 두드리고 배를 밀어 올려 빼내는 응급처치. 의식을 잃으면 CPR로 전환하고 즉시 도움을 요청",
+  "care|직접 압박 지혈|direct pressure|출혈 부위를 깨끗한 거즈로 직접 누르는 방법. 피가 배어도 거즈를 떼지 말고 위에 덧대며 장갑을 착용",
+  "care|화상 응급처치|burn first aid|흐르는 찬물에 10~20분 식히고 얼음을 직접 대지 않으며 물집은 터뜨리지 않음. 넓거나 깊으면 바로 의료진 호출",
+  "care|경련 대처|seizure first aid|주변 위험물을 치우고 옆으로 눕히며 입에 아무것도 넣지 않음. 시작 시각을 기록하고 바로 의료진 호출",
+  "care|아나필락시스|anaphylaxis|약, 음식, 벌 등에 의한 심한 알레르기 쇼크. 두드러기, 호흡곤란, 혈압 저하. 즉시 의료진 호출",
+  "care|FAST (뇌졸중 징후)|face, arm, speech, time|얼굴 처짐, 팔 힘 빠짐, 말 어눌함이 보이면 즉시 신고하고 증상 시작 시각을 기록",
+  "care|쇼크 자세|shock position|누운 상태에서 다리를 약 30cm 올리는 자세. 머리·목 부상이나 호흡곤란이 있으면 하지 않음",
+  "care|코피 응급처치|nosebleed first aid|앉아서 상체를 앞으로 숙이고 콧방울을 10분 정도 눌러 줌. 고개를 뒤로 젖히지 않음",
+  "care|저혈당 응급처치|hypoglycemia first aid|식은땀, 떨림, 어지러움이 있고 의식이 있으면 당분(주스, 사탕)을 줌. 의식이 없으면 입에 넣지 않고 바로 호출",
+  "care|골절 응급처치|fracture first aid|움직이지 않게 고정하고 억지로 맞추지 않음. 열린 상처는 깨끗한 거즈로 덮음",
+  "care|BLS (기본인명구조술)|basic life support|반응과 호흡 확인, 도움 요청, 가슴압박 30회와 인공호흡 2회. 압박은 깊이 약 5cm, 분당 100~120회, 완전히 이완",
+  "care|119 신고 요령|calling 119|위치, 상황, 환자 수, 의식 여부를 말하고 전화를 먼저 끊지 않음. 병원 안에서는 정해진 응급 호출 번호를 사용",
+  "care|열사병|heat stroke|높은 체온과 의식 이상. 서늘한 곳으로 옮기고 옷을 느슨하게 하며 몸을 식히면서 바로 호출",
+  "care|손위생 5시점|five moments for hand hygiene|환자 접촉 전, 청결 처치 전, 체액 노출 후, 환자 접촉 후, 환자 주변 접촉 후",
+  "care|비누 손씻기 vs 손소독제|soap and water vs hand rub|눈에 보이는 오염이 있거나 C. difficile, 노로바이러스 접촉 후에는 비누와 물로 씻음. 그 외에는 손소독제도 가능",
+  "care|개인보호구 착탈 순서|PPE donning and doffing|착용은 가운, 마스크, 보안경, 장갑 순서. 벗을 때는 장갑, 보안경, 가운, 마스크 순서로 하고 마지막에 손위생",
+  "care|CRE|carbapenem-resistant Enterobacterales|강한 항생제에도 듣지 않는 장내세균. 접촉 격리와 손위생이 중요",
+  "care|노로바이러스|norovirus|구토와 설사를 일으키는 전염력이 강한 바이러스성 장염. 접촉 격리와 비누 손씻기가 중요",
+  "care|멸균 물품 확인|checking sterile supplies|사용 전에 포장 손상, 젖음, 유효기간, 멸균 표시를 확인. 이상이 있으면 쓰지 않음",
+  "care|청결 구역 · 오염 구역|clean and dirty area|깨끗한 물품과 오염된 물품을 섞이지 않게 나누어 두는 원칙. 오물은 오염 구역으로만 이동",
+  "care|격리환자 전용 물품|dedicated equipment|격리 환자에게는 체온계, 청진기, 혈압계 등을 전용으로 쓰거나 사용 뒤 소독. 병실을 나올 때 보호구를 벗고 손위생",
+  "care|고빈도 접촉 표면 소독|high-touch surface disinfection|침대 난간, 호출벨, 문손잡이 등 자주 만지는 곳을 정해진 소독제로 닦음",
+  "care|의료인 예방접종|vaccination for healthcare workers|독감, B형간염 등 의료종사자에게 권장되는 접종. B형간염 항체 여부를 확인",
+  "rec|연식|soft diet|밥과 반찬을 부드럽게 조리한 식사. 소화가 쉬워 수술 뒤나 노인에게 많이 사용",
+  "rec|죽 · 미음|porridge, thin rice gruel|죽은 쌀을 푹 끓인 음식, 미음은 건더기를 걸러 낸 묽은 상태. 삼키기와 소화가 쉬움",
+  "rec|유동식|liquid diet|국물, 주스, 우유 등 액체 위주의 식사. 종류와 허용 범위는 의사 지시에 따름",
+  "rec|당뇨식|diabetic diet|당과 열량을 조절한 식사. 정해진 양과 시간에 먹는 것이 중요",
+  "rec|저염식|low sodium diet|나트륨(소금)을 줄인 식사. 고혈압, 심부전, 신장질환 환자에게 사용",
+  "rec|저단백식|low protein diet|단백질을 제한한 식사. 신부전 환자 등에게 사용",
+  "rec|저지방식|low fat diet|지방을 줄인 식사. 담낭, 췌장, 간 질환에서 사용될 수 있음",
+  "rec|고단백식|high protein diet|단백질을 충분히 늘린 식사. 영양이 부족하거나 욕창, 수술 뒤 회복 때 사용",
+  "rec|연하곤란식|dysphagia diet|삼키기 어려운 환자를 위해 음식의 굳기와 점도를 조절한 식사. 물은 점도를 높여서 주는 경우가 많음",
+  "rec|식사 보조 원칙|feeding assistance|상체를 세우고 천천히 한 입씩 먹이며 삼켰는지 확인. 식후 30분 정도는 상체를 세운 자세 유지. 사레가 들면 멈추고 간호사에게 알림",
+  "rec|수분 제한|fluid restriction|심부전, 신부전 등에서 하루 마시는 물의 양을 제한하는 것. 마신 양을 꼭 기록",
+  "rec|영양보충음료|oral nutritional supplement|식사만으로 영양이 부족할 때 추가로 먹는 음료. 종류는 의사나 영양사가 정함",
+  "obs|BMI (체질량지수)|body mass index|체중(kg)을 키(m)의 제곱으로 나눈 값. 한국 기준 18.5 미만 저체중, 23 이상 과체중, 25 이상 비만",
+  "dis|알츠하이머병|Alzheimer's disease|치매의 가장 흔한 원인. 최근 기억부터 서서히 잃어 감",
+  "dis|혈관성 치매|vascular dementia|뇌졸중 등 뇌혈관 문제로 생기는 치매. 갑자기 나빠지거나 계단식으로 진행하기도 함",
+  "obs|배회|wandering|목적 없이 돌아다니는 행동. 실종 예방을 위해 출입문과 이름표 확인",
+  "obs|일몰증후군|sundowning|해질 무렵 혼란과 불안이 심해지는 현상",
+  "care|현실감각 훈련|reality orientation|날짜, 장소, 사람을 부드럽게 알려 주는 방법. 틀린 것을 따져 묻지 않음",
+  "dis|우울증|depression|지속적인 우울감, 흥미 저하, 수면·식욕 변화. 노인에서는 치매처럼 보일 수 있음",
+  "dis|조현병|schizophrenia|환청, 망상, 사고 혼란이 나타나는 정신질환",
+  "obs|환청 · 망상|hallucination, delusion|환청은 없는 소리가 들리는 것, 망상은 사실이 아닌 믿음을 굳게 가지는 것. 반박하지 말고 안전을 확인하고 보고",
+  "care|치료적 의사소통|therapeutic communication|경청, 공감, 개방형 질문으로 환자의 말을 이끄는 대화법. 판단하거나 훈계하지 않음",
+  "obs|자해·자살 위험 징후|warning signs of self-harm|죽고 싶다는 말, 갑작스러운 정리, 위험한 물건 소지 등. 발견 즉시 혼자 두지 말고 간호사에게 보고",
+  "care|신체 억제|physical restraint|안전 확보를 위한 최후의 수단. 의사 지시, 동의, 주기적 관찰과 기록이 필요하며 실습생이 임의로 하지 않음",
+  "test|MMSE|Mini-Mental State Examination|인지 기능을 보는 선별 검사. 날짜, 장소, 기억, 계산 등을 질문",
+  "eq|보행기|walker|보행을 안정적으로 돕는 4다리 보조기구",
+  "eq|지팡이|cane|한쪽 다리가 약한 경우 건강한 쪽 손에 잡는 보행 보조기구",
+  "eq|목발|crutch|다리에 체중을 싣지 못할 때 쓰는 보조기구. 겨드랑이가 아니라 손으로 체중을 지탱",
+  "eq|보행 벨트|gait belt|환자 허리에 둘러 일으키거나 걸을 때 잡아 주는 벨트. 옷이 아니라 벨트를 잡음",
+  "test|관절가동범위|range of motion, ROM|관절이 움직이는 범위. 능동은 환자가 스스로, 수동은 보조자가 움직임",
+  "dis|구축|contracture|관절이 굳어 펴지지 않는 상태. 오래 누워 있거나 움직이지 않을 때 생기므로 체위변경과 운동이 중요",
+  "dis|근위축|muscle atrophy|쓰지 않아 근육이 줄어드는 것",
+  "dis|하지마비|paraplegia|양쪽 다리가 마비된 상태. 척수 손상 등으로 생김",
+  "dis|기립성 저혈압|orthostatic hypotension|갑자기 일어설 때 혈압이 떨어져 어지러운 것. 천천히 일으키고 앉은 자세에서 잠시 대기",
+  "care|낙상 예방|fall prevention|침대 난간, 미끄럼 방지 신발, 호출벨 위치, 바닥 정리. 고위험 환자는 표식 확인",
+  "care|건강한 쪽 원칙|stronger side rule|일어날 때는 건강한 쪽부터 움직이고, 옷은 마비된 쪽부터 입고 건강한 쪽부터 벗음",
+  "dis|신생아|neonate|생후 28일까지의 아기",
+  "test|아프가 점수|Apgar score|출생 1분, 5분에 심박, 호흡, 근긴장도, 반사, 피부색을 평가. 7점 이상이면 양호",
+  "obs|태변|meconium|신생아가 처음 보는 검고 끈적한 변. 생후 24~48시간 내 나오는지 확인",
+  "dis|신생아 황달|neonatal jaundice|피부와 눈 흰자가 노랗게 되는 것. 생후 며칠에 흔하며 정도에 따라 광선치료",
+  "care|제대 간호|umbilical cord care|탯줄 부위를 깨끗하고 마르게 유지. 붉음, 고름, 냄새가 있으면 보고",
+  "care|모유수유|breastfeeding|아기가 젖을 잘 물었는지, 수유 자세, 트림시키기를 확인",
+  "care|영아 트림 시키기|burping|수유 뒤 아기를 세워 안고 등을 가볍게 쳐서 공기를 빼 줌",
+  "dis|산욕기|puerperium|출산 뒤 몸이 임신 전 상태로 돌아오는 약 6주간",
+  "obs|오로|lochia|출산 뒤 자궁에서 나오는 분비물. 붉은색에서 점차 옅어지며 냄새가 심하거나 양이 많으면 보고",
+  "dis|제왕절개|cesarean section|배를 절개하여 아기를 꺼내는 분만. 수술 후 간호가 필요",
+  "dis|산후출혈|postpartum hemorrhage|출산 뒤 출혈이 많은 응급 상황. 패드가 빠르게 젖으면 즉시 호출",
+  "dis|전자간증|preeclampsia|임신 중 고혈압, 단백뇨, 부종이 나타나는 상태. 두통, 시야 이상이 있으면 보고",
+  "care|영아 안전 수면|safe sleep|아기를 바로 눕혀 단단한 바닥에 재우고 베개, 이불, 인형을 두지 않음. 영아 돌연사 예방",
+  "dis|열성 경련|febrile seizure|소아가 열이 오를 때 생기는 경련. 옆으로 눕히고 시간을 재며 즉시 호출",
+  "obs|성장 곡선|growth chart|키, 체중, 머리둘레를 또래와 비교해 성장을 보는 그래프",
+  "care|예방접종|vaccination|접종 전 아픈 곳이 없는지 확인하고 접종 뒤 이상 반응을 관찰",
+  "obs|기좌호흡|orthopnea|누우면 숨이 차서 앉아야 편한 상태. 심부전에서 흔함",
+  "obs|천명음|wheezing|숨 쉴 때 나는 쌕쌕거리는 소리. 천식이나 기관지 협착에서 들림",
+  "obs|객담 · 가래|sputum|기도에서 뱉는 분비물. 색, 양, 점도, 피 섞임을 관찰",
+  "obs|객혈|hemoptysis|기침과 함께 피를 뱉는 것. 양과 색을 보고 즉시 보고",
+  "dis|심방세동|atrial fibrillation|심방이 불규칙하게 떨리는 부정맥. 뇌졸중 위험이 올라감",
+  "dis|기흉|pneumothorax|폐와 가슴벽 사이에 공기가 차서 폐가 쪼그라드는 상태",
+  "dis|흉수|pleural effusion|폐와 가슴벽 사이에 물이 고인 상태",
+  "dis|폐색전증|pulmonary embolism|혈전이 폐혈관을 막는 응급질환. 갑작스런 호흡곤란과 흉통",
+  "dis|심부정맥혈전증|deep vein thrombosis, DVT|다리 깊은 정맥에 혈전이 생긴 상태. 한쪽 다리가 붓고 아프면 보고",
+  "rec|의무기록|medical record|환자의 진료와 간호 내용을 담은 법적 기록. 임의로 열람하거나 유출하지 않음",
+  "rec|간호기록지|nursing record|간호 내용과 환자 반응을 적는 기록. 실습생은 간호사 확인과 서명 아래 작성",
+  "rec|인수인계|handover|근무 교대 때 환자 상태와 해야 할 일을 전달하는 것",
+  "rec|전원 · 전과|transfer|다른 병원으로 옮기는 것은 전원, 병원 안에서 다른 과로 옮기는 것은 전과",
+  "rec|노인장기요양보험|long-term care insurance|일상생활이 어려운 노인에게 요양 서비스를 지원하는 보험",
+  "rec|외래 · 입원|outpatient, inpatient|외래는 집에서 오가며 진료, 입원은 병원에 머물며 치료",
+  "obs|명료|alert|의식이 또렷하게 깨어 있고 질문에 맞게 답하는 상태",
+  "obs|기면|drowsy, lethargy|자꾸 졸고 부르면 깨어나지만 다시 잠드는 상태",
+  "obs|혼미|stupor|강한 자극을 줘야 겨우 반응하는 상태",
+  "obs|반혼수|semicoma|통증 같은 강한 자극에만 반응하는 상태",
+  "obs|혼수|coma|어떤 자극에도 반응이 없는 상태. 즉시 알림",
+  "obs|NRS (통증 숫자평가척도)|numeric rating scale|통증을 0점(없음)부터 10점(가장 심함)까지 숫자로 말하게 하는 방법",
+  "rec|I/O (섭취량·배설량)|intake and output|들어간 양(물, 식사, 수액)과 나온 양(소변, 대변, 구토, 배액)을 기록하는 것",
+  "rec|V/S 기록|vital signs charting|체온, 맥박, 호흡, 혈압, 산소포화도를 정해진 양식에 시각과 함께 적는 것",
+  "ac|a.c|before meals|식전 (투약 약어)",
+  "ac|p.c|after meals|식후 (투약 약어)",
+  "ac|bid|twice a day|하루 두 번 (투약 약어)",
+  "ac|tid|three a day|하루 세 번 (투약 약어)",
+  "ac|qid|four a day|하루 네 번 (투약 약어)",
+  "ac|prn|whenever necessary|필요할 때마다 (투약 약어)",
+  "ac|q.d|every day|매일 1회 (투약 약어)",
+  "ac|q.h|every hour|매시간 (투약 약어)",
+  "ac|qod|every other day|이틀마다 (격일) (투약 약어)",
+  "ac|h.s|at bedtime|취침 시간에 (투약 약어)",
+  "ac|GS|general surgery|일반외과 (진료과·병원 부서 약어)",
+  "ac|NS|neuro surgery|신경외과 (진료과·병원 부서 약어)",
+  "ac|OS|orthopedic surgery|정형외과 (진료과·병원 부서 약어)",
+  "ac|CS|chest surgery|흉부외과 (진료과·병원 부서 약어)",
+  "ac|ENT|ear, nose, throat|이비인후과 (진료과·병원 부서 약어)",
+  "ac|Uro|urology|비뇨기과 (진료과·병원 부서 약어)",
+  "ac|IM (MED)|internal medicine|내과 (진료과·병원 부서 약어)",
+  "ac|PS|plastic surgery|성형외과 (진료과·병원 부서 약어)",
+  "ac|DT|dentistry|치과 (진료과·병원 부서 약어)",
+  "ac|OPH|ophthalmology|안과 (진료과·병원 부서 약어)",
+  "ac|Ped|pediatrics|소아과 (진료과·병원 부서 약어)",
+  "ac|OBGY|obstetric gynecology|산부인과 (진료과·병원 부서 약어)",
+  "ac|DER|dermatology|피부과 (진료과·병원 부서 약어)",
+  "ac|FM|family medicine|가정의학과 (진료과·병원 부서 약어)",
+  "ac|RM|rehabilitation medicine|재활의학과 (진료과·병원 부서 약어)",
+  "ac|ANE|anesthetics|마취통증의학과 (진료과·병원 부서 약어)",
+  "ac|CSR|central supply room|중앙공급실 (진료과·병원 부서 약어)",
+  "ac|OR|operation room|수술실 (진료과·병원 부서 약어)",
+  "ac|ER|emergency room|응급실 (진료과·병원 부서 약어)",
+  "ac|OPD|out patient department|외래진료실 (진료과·병원 부서 약어)",
+  "ac|CP|clinical pathology|임상병리과 (진료과·병원 부서 약어)",
+  "ac|RR|recovery room|회복실 (진료과·병원 부서 약어)",
+  "ac|ICU|intensive care unit|중환자실 (진료과·병원 부서 약어)",
+  "ac|DR|delivery room|분만실 (진료과·병원 부서 약어)",
+  "ac|전실·전동·전원|transfer|다른 병실·병동·병원으로 옮김 (임상 약어)",
+  "ac|증기흡입|steam inhalation|수증기를 들이마심 (임상 약어)",
+  "ac|Pt|patient|환자 (임상 약어)",
+  "ac|adm.|admission|입원 (임상 약어)",
+  "ac|D/C|discharge|퇴원 (임상 약어)",
+  "ac|D.C (D/C)|discontinue|중단·중지 (임상 약어)",
+  "ac|Tx|treatment|치료 (임상 약어)",
+  "ac|Sx|symptom|증상 (임상 약어)",
+  "ac|Cx|complication|합병증 (임상 약어)",
+  "ac|Dx|diagnosis|진단 (임상 약어)",
+  "ac|Px|prescription|처방전 (임상 약어)",
+  "ac|C.C|chief complaint|주호소 (임상 약어)",
+  "ac|MD|mid day|정오 (임상 약어)",
+  "ac|MN|mid night|자정 (임상 약어)",
+  "ac|POD|post operation day|수술 후 며칠째 (임상 약어)",
+  "ac|Med|medication|투약 (임상 약어)",
+  "ac|inj|injection|주사 (임상 약어)",
+  "ac|D/W|distilled water|증류수 (임상 약어)",
+  "ac|I&O|intake & output|섭취량과 배설량 (임상 약어)",
+  "ac|CXR|chest X-ray|흉부 X선 촬영 (임상 약어)",
+  "ac|c|with|~와 함께 (임상 약어)",
+  "ac|aa|ana, of each|각각 (임상 약어)",
+  "ac|V.O|verbal order|구두 주문 (임상 약어)",
+  "ac|qh / a.h|quaque hor, every hour|매시간 (임상 약어)",
+  "ac|hr|hour|시간 (임상 약어)",
+  "ac|ht|height|신장 (임상 약어)",
+  "ac|Wt|weight|체중 (임상 약어)",
+  "ac|amp|ample|앰플 (임상 약어)",
+  "ac|amt|amount|양 (임상 약어)",
+  "ac|aq|aqua|물 — 라틴어로 물을 뜻함. 압력을 물의 높이로 나타낼 때 기호는 Aq (임상 약어)",
+  "ac|Tab|tablet|정 (둥근 알약) (임상 약어)",
+  "ac|stat|statim, immediately|즉시. statim은 당장이라는 뜻 (오래된 뜻은 움직이지 않다·똑같다·한결같다) (임상 약어)",
+  "ac|cap|capsule|캡슐 (임상 약어)",
+  "ac|IV|intravenous injection|정맥주사 (임상 약어)",
+  "ac|ID|intradermal injection|피내주사 (임상 약어)",
+  "ac|S.C|subcutaneous injection|피하주사 (임상 약어)",
+  "ac|OP|operation|수술 (임상 약어)",
+  "ac|Fx|fracture|골절 (임상 약어)",
+  "ac|N/V|nausea / vomiting|구역·구토 (임상 약어)",
+  "ac|ABR|absolute bed rest|절대안정 (임상 약어)",
+  "ac|NPO|nothing per oral|금식. 구강으로, 경구로 먹지 않음 (임상 약어)",
+  "ac|D.O.A|death on arrival|도착 시 사망 (임상 약어)",
+  "ac|CPR|cardio pulmonary resuscitation|심폐소생술 (임상 약어)",
+  "ac|ROM|range of motion|운동범위 (임상 약어)",
+  "ac|LOM|limitation of motion|제한범위 (임상 약어)",
+  "ac|grav|gravida|임신 (임상 약어)",
+  "ac|para|parere|출산 (임상 약어)",
+  "ac|I&D|incision & drainage|절개와 배액 (임상 약어)",
+  "ac|L-tube|levin tube|레빈 튜브 (위 가스·수분 제거) (임상 약어)",
+  "ac|U/S (sono)|ultrasound|초음파 검사 (임상 약어)",
+  "ac|LUQ|left upper quadrant|좌측 상부 1/4 (임상 약어)",
+  "ac|LLQ|left lower quadrant|좌측 하부 1/4 (임상 약어)",
+  "ac|RUQ|right upper quadrant|우측 상부 1/4 (임상 약어)",
+  "ac|RLQ|right lower quadrant|우측 하부 1/4 (임상 약어)",
+  "ac|BaE|barium enema|바륨 관장 (임상 약어)",
+  "ac|gtt|drop|방울 (임상 약어)",
+  "ac|s.s|soap solution|비누용액 (임상 약어)",
+  "ac|AU|aures unitas|양쪽 귀 (임상 약어)",
+  "ac|AD|auris dextra|오른쪽 귀 (임상 약어)",
+  "ac|AS|auris sinistra|왼쪽 귀 (임상 약어)",
+  "ac|OU|oculus unitas|양쪽 눈 (임상 약어)",
+  "ac|OD|oculus dexter|오른쪽 눈 (임상 약어)",
+  "ac|OS (눈)|oculus sinister|왼쪽 눈 (임상 약어)",
+  "ac|syr.|syrup|시럽 (임상 약어)",
+  "ac|V|vial|바이알 (임상 약어)",
+  "ac|PO|per oral|경구 (입으로) (임상 약어)",
+  "ac|EB|elastic bandage|탄력붕대 (임상 약어)",
+  "ac|H2O2|hydrogen peroxide|과산화수소수 (임상 약어)",
+  "ac|미음|liquid diet|임상에서 쓰는 영어 단어",
+  "ac|죽|soft diet|임상에서 쓰는 영어 단어",
+  "ac|일반식이|regular diet|임상에서 쓰는 영어 단어",
+  "ac|항생제|antibiotics|임상에서 쓰는 영어 단어",
+  "ac|소화제|digestive|임상에서 쓰는 영어 단어",
+  "ac|항암제|chemo drug|임상에서 쓰는 영어 단어",
+  "ac|급성|acute|임상에서 쓰는 영어 단어",
+  "ac|만성|chronic|임상에서 쓰는 영어 단어",
+  "ac|이완|relaxation|임상에서 쓰는 영어 단어",
+  "ac|사망하다|expire|임상에서 쓰는 영어 단어",
+  "ac|높이다·세우다|elevation|임상에서 쓰는 영어 단어",
+  "ac|제거하다|remove|임상에서 쓰는 영어 단어",
+  "ac|연결하다|connect|임상에서 쓰는 영어 단어",
+  "ac|면역|immunity|임상에서 쓰는 영어 단어",
+  "ac|유산|abortion|임상에서 쓰는 영어 단어",
+  "ac|전이|metastasis|임상에서 쓰는 영어 단어",
+  "ac|유지하다|keep|임상에서 쓰는 영어 단어",
+  "ac|바늘|needle|임상에서 쓰는 영어 단어",
+  "ac|주사기|syringe|임상에서 쓰는 영어 단어",
+  "ac|흡인|suction|임상에서 쓰는 영어 단어",
+  "ac|흡입|aspiration|임상에서 쓰는 영어 단어",
+  "ac|변|stool|임상에서 쓰는 영어 단어",
+  "ac|소변|urine|임상에서 쓰는 영어 단어",
+  "ac|장운동|bowel movement|임상에서 쓰는 영어 단어",
+  "ac|윤활제|castor-oil|임상에서 쓰는 영어 단어",
+  "ac|객담|sputum|임상에서 쓰는 영어 단어",
+  "ac|베개|pillow|임상에서 쓰는 영어 단어",
+  "ac|손상|injury|임상에서 쓰는 영어 단어",
+  "ac|격리|isolation|임상에서 쓰는 영어 단어",
+  "ac|세척|irrigation|임상에서 쓰는 영어 단어",
+  "ac|부종|edema|임상에서 쓰는 영어 단어",
+  "ac|지혈대|tourniquet|임상에서 쓰는 영어 단어",
+  "ac|검사물|specimen|임상에서 쓰는 영어 단어",
+  "ac|분비물|secretion|임상에서 쓰는 영어 단어",
+  "ac|심호흡|deep breathing|임상에서 쓰는 영어 단어",
+  "ac|파우더|powder|임상에서 쓰는 영어 단어",
+  "ac|가글|gargle|임상에서 쓰는 영어 단어",
+  "ac|에어로솔|aerosol|임상에서 쓰는 영어 단어",
+  "ac|연고|ointment|임상에서 쓰는 영어 단어",
+  "ac|로션|lotion|임상에서 쓰는 영어 단어",
+  "ac|과립|granule|임상에서 쓰는 영어 단어",
+  "ac|현탁액|suspension|임상에서 쓰는 영어 단어",
+  "ac|병|bottle|임상에서 쓰는 영어 단어",
+  "ac|패취|patch|임상에서 쓰는 영어 단어",
+  "ac|크림|cream|임상에서 쓰는 영어 단어",
+  "ac|좌약|suppository|임상에서 쓰는 영어 단어",
+  "ac|knife / mess||조직을 자르거나 떼어낼 때 쓰는 외과용 칼 (scalpel + blade) (기구)",
+  "ac|Metzenbaum||조직을 박리하는 가위. 가볍고 날이 얇고 끝이 부드러움 (기구)",
+  "ac|cutting scissor||봉합사나 딱딱한 물체를 자르는 가위 (Doctor's or Nurse's scissor) (기구)",
+  "ac|iris scissor||성형외과·안과에서 주로 쓰는 작은 가위 (기구)",
+  "ac|tooth forceps||끝에 이빨이 있어 조직이 빠지지 않게 잡음. 장·혈관은 손상 위험이라 잡으면 안 됨 (기구)",
+  "ac|smooth forceps||이빨 없이 옆에 홈이 있어 부드러운 조직을 잡을 때 사용 (기구)",
+  "ac|sponge-holding forceps||끝이 크고 둥글어 cotton ball이나 거즈를 잡을 때 사용 (기구)",
+  "ac|Mosquito||straight·curved 두 종류. fascia 고정 (기구)",
+  "ac|Kelly||straight·curved 두 종류. 지침기·지혈기·핀셋 등 다용도 (기구)",
+  "ac|Kocher||잡는 힘이 강해 fascia 등을 잡아당길 때 사용 (기구)",
+  "ac|Allis||fascia나 피하지방을 잡아당길 때 사용 (기구)",
+  "ac|tissue forceps||조직을 잡을 때 사용 (기구)",
+  "ac|Towel clamp||수술포 등을 고정할 때 사용 (기구)",
+  "ac|hemostatic forceps||혈관·조직을 잡아 지혈. straight·curved·right angle 등 (기구)",
+  "ac|suction tip||상처나 강(속 빈 곳)에서 분비물을 빨아내는 끝 (기구)",
+  "ac|retractor||상처나 강을 벌려 수술 부위를 넓게 보이게 함. 조직을 들어 올리고 견인 (기구)",
+  "ac|hook||(조직을 당기는 갈고리형 도구 · 자료에 설명 없음) (기구)",
+  "ac|saw||뼈를 자를 때 사용 (기구)",
+  "ac|bovie||전기로 자르고(높은 열) 지혈(응고)하는 수술 도구 (기구)",
+  "ac|drill||뼈·치아처럼 단단한 조직에 구멍을 뚫을 때 사용 (기구)",
+  "ac|곡반 · bowl · tray||오염물이나 도구를 담는 그릇류 (기구)",
+  "ac|Mayo stand||수술 도구를 올려두는 이동식 받침대 (기구)",
+  "ac|dressing cart||드레싱 물품을 싣고 다니는 카트 (기구)",
+  "ac|H2O2 (드레싱카트)||무색. 상처에 닿으면 바로 분해되며 소독. 피부 자극이 적고 균 성장 억제",
+  "ac|Betadine (드레싱카트)||황갈색 액체. 외용 살균소독제",
+  "ac|Alcohol (드레싱카트)||주사 전 피부소독. 휘발성·인화성이라 취급 주의. 70~75%에서 소독력이 가장 강함",
+  "ac|Boric-acid (드레싱카트)||붕산 20g + 멸균증류수 1000ml. 자극 적고 약한 살균·항곰팡이. 화상·습진 등 개방성 상처에 사용",
+  "ac|Povidone (드레싱카트)||기구소독·넓은 피부소독용. 자극성이라 개방성 상처에는 부적합",
+  "ac|long Forcep-Jar (드레싱카트)||드레싱 도구, 멸균된 볼·거즈를 꺼낼 때",
+  "ac|cut scissor (드레싱카트)||hemovac 제거 시 culture tube에 일부 잘라 넣을 때",
+  "ac|Irris scissor (드레싱카트)||cut scissor가 없을 때 쓰는 작은 가위",
+  "ac|Mosquito (드레싱카트)||소독 볼을 잡거나 Forcep 대신 폴리줄을 잡을 때",
+  "ac|Kelly (드레싱카트)||Mosquito보다 입꼬리가 긴 것",
+  "ac|Gauze (드레싱카트)||2x2, 2x2 Y, 4x4, 4x8 (1 inch = 2.5cm)",
+  "ac|Pus pan (드레싱카트)||곡반. 드레싱할 때 오염물을 모음",
+  "ac|Elastic Bandage (드레싱카트)||EB. 탄력붕대",
+  "ac|Plaster (드레싱카트)||반창고. EB 고정할 때",
+  "ac|Stapler (드레싱카트)||hemovac 제거 시 구멍 메울 때 (hemo=혈액, vac=진공)",
+  "ac|Remover (드레싱카트)||stapler 제거할 때",
+  "ac|mess (드레싱카트)||조직 절개·절제용 외과용 칼 (필요시 실밥 제거)",
+  "ac|Steri-Strip (드레싱카트)||살이 벌어지지 않게 붙여주는 것",
+  "ac|Fix roll (드레싱카트)||고정 테이프 (드레싱 시 거즈 고정)",
+  "ac|culture tube (드레싱카트)||검체를 담아 세균 배양에 보내는 튜브",
+  "ac|OLM|Open Lumbar Microsurgery Discectomy|미세현미경 디스크 제거술 — 튀어나온 디스크를 제거하는 가장 흔한 수술. 피부를 조금만 절개해 현미경으로 신경을 누르는 디스크·인대를 제거. 전신마취 (수술명)",
+  "ac|IDET|Intra Discal Electrothermal Therapy|고주파 열 치료술 — 국소마취 후 고주파 바늘을 디스크 안에 넣어 열로 통증 신경을 끊고 디스크를 수축시킴 (수술명)",
+  "ac|VP|Vertebro Plasty|척추성형술 — 바늘 들어갈 피부만 국소마취. 척추 속에 골시멘트를 넣어 부러진 척추뼈를 지지 (수술명)",
+  "ac|Kypho|Kypho Plasty|풍선척추성형술 — 국소마취 상태에서 주저앉은 척추뼈에 풍선을 넣고 부풀려 공간을 만든 뒤 시멘트로 지지 (수술명)",
+  "ac|NP|Neuro Plasty|신경(수핵) 성형술 — 척추뼈 사이 구멍으로 경막외강에 가는 카테터를 넣어 통증 부위에 특수 약물을 주입 (수술명)",
+  "ac|PENP|Percutaneous Epidural Neuro Plasty|경피적 경막외강 신경성형술 — 자료 설명은 압박골절에 시멘트를 넣는 내용으로 적혀 있어 VP와 비슷함 (선생님께 확인) (수술명)",
+  "ac|PLIF|Posterior Lumbar Interbody Fusion|후요부 체내 융합 — 척추 중심선을 따라 크게 절개, 나사못으로 고정하고 디스크 제거 후 인공디스크를 삽입 (수술명)",
+  "ac|TDR|Total Disc Replacement|인공디스크 치환술 — 기능을 못 하는 디스크를 빼고 움직임이 비슷한 인공디스크로 교체. 경추는 Cervical-TDR (수술명)",
+  "ac|NS|Normal saline|생리식염수 (염화나트륨). 0.9%·0.45%. 수분·전해질 보충, 주사약 희석. 당이 없어 당뇨 환자에게 많이 씀 (수액)",
+  "ac|DS|Dextrose saline|포도당 + 염화나트륨. 입으로 못 먹을 때 수분·전해질·영양 보충 (수액)",
+  "ac|DW|Dextrose water|포도당 수액 (5%·10%·50%). 5%는 가장 흔한 기본 수액, 10%는 저혈당 시 에너지 보충 등 (수액)",
+  "ac|HS|Hartmann solution|염화나트륨·염화칼륨·염화칼슘·락트산나트륨. 포도당 없음. 수술(surgery)에서 주로 사용 (수액)",
+  "ac|HD (H/D)|Hartmann Dextrose|HS + 포도당 (수액)",
+  "ac|FS|Patimasol (파티마솔)|염화나트륨·염화칼륨·락트산나트륨 + 포도당 (수액)",
+  "ac|Ringer's Lactated|Ringer's Lactated solution|Hartmann + lactate. 세포외액 보충, 대사성 산증 교정 (수액)",
+  "ac|큐프론|Cupron|살균성 항균제 200ml (원본 표기 그대로) (수액)",
+  "ac|Mannitol|Mannitol|삼투성 이뇨제. 두개내압·안압을 낮춤 (수액)",
+  "ac|Albumin|Albumin|저알부민혈증, 출혈성 쇼크에 사용 (수액)",
+  "ac|헤파비아·새로나민|분지 아미노산 영양수액|장기간 못 먹는 환자의 영양수액 (250ml) (수액)",
+  "ac|S/A|Spinal Anesthesia|척추마취. 바늘로 하반신만 마취 (마취)",
+  "ac|G/A|General Anesthesia|전신마취. 중추신경을 일시적으로 억제해 감각·의식을 없앰 (마취)",
+  "ac|L/A|Local Anesthesia|국소마취. 의식이 깬 상태에서 원하는 부위 통증만 없앰 (자료엔 G/A로 오기된 듯 보임) (마취)",
+  "ac|세척||눈에 보이는 먼지·얼룩 등 이물질을 제거하는 것 (소독·멸균)",
+  "ac|소독 (disinfection)||병을 일으키는 균을 파괴하는 비교적 약한 과정. 아포는 제외 (소독·멸균)",
+  "ac|멸균 (sterilization)||병원성·비병원성 균을 아포까지 완전히 파괴하는 과정 (소독·멸균)",
+  "ac|오염 (contamination)||멸균된 상태가 깨져 더러워진 상태. 균이 증식한 상태는 아님 (소독·멸균)",
+  "ac|감염 (infection)||숙주 안에 균이 침입해 증식한 상태 (소독·멸균)",
+  "ac|고압증기멸균 (Autoclaving)||물리적 멸균. 가장 효과적이고 독성이 없고 경제적. 120~130℃에서 15분 소독 후 15분 건조. 열에 약한 플라스틱·고무·내시경은 부적합, 칼날은 무뎌짐. 표시 테이프(indicator tape)는 겉포에 붙이고 유효기간은 대개 2주 (소독·멸균)",
+  "ac|EO 가스멸균||화학적 멸균. 45~55℃에서 1시간 30분~2시간 소독, 12시간 상온에 둠. 열에 약한 물품(플라스틱·고무·카테터·내시경)에 사용. 기계와 가스가 비싸고 인체에 유해 (소독·멸균)",
+  "ac|자비소독||끓는 물에 넣어 소독. 100℃ 이상 안 올라가 균을 전부 없애지는 못함 (소독·멸균)",
+  "ac|고혈압 HT·HTN|hypertension|자료 기준: 수축기 140 이상 또는 이완기 90 이상 (성인). 기록 HT(+), HTN(+)",
+  "ac|저혈압|hypotension|자료에 90 이하 또는 100/60 이하로 둘 다 나옴. 증상 있을 때 의사·선생님 확인",
+  "ac|기립성 저혈압|orthostatic hypotension|누웠다 갑자기 일어날 때 어지럽고 눈앞이 캄캄해지는 저혈압. 옆으로 누워 안정",
+  "ac|빈맥|tachycardia|맥박 100회/분 이상",
+  "ac|서맥|bradycardia|맥박 60회/분 이하",
+  "ac|부정맥|arrhythmia|맥박의 리듬·강도가 불규칙",
+  "ac|빈호흡|tachypnea|호흡 24회/분 이상",
+  "ac|서호흡|bradypnea|호흡 느림 (자료: 10~12회 이하)",
+  "ac|BST|Blood Sugar Test|혈당 측정. 진단은 혈액검사로 함",
+  "ac|FBS|fasting blood sugar|공복 혈당",
+  "ac|저혈당|hypoglycemia|자료 60 이하 (건강칼럼은 70 미만). 식은땀·졸림·배고픔 등",
+  "ac|고혈당|hyperglycemia|자료 130 이상. 갈증·잦은 소변·과호흡 등"
+  ];
+var CATS=[["all","전체"],["star","★ 별표"],["my","내 용어"],["dir","방향·자세"],["obs","관찰·증상"],["rx","처방 약어"],["care","간호·처치"],["rec","병원·기록"],["eq","도구·물품·시설"],["dis","질환"],["test","검사"],["ana","해부"]];
+var CATNAME={dir:"방향·자세",obs:"관찰·증상",rx:"처방 약어",care:"간호·처치",rec:"병원·기록",eq:"도구·물품·시설",dis:"질환",test:"검사",ana:"해부",ac:"학원 자료"};
+var ORGNAME={hosp:"병원급",clinic:"의원급·보건소",train:"훈련기관"};
+var STATUSNAME={late:"지각",early:"조퇴",lateearly:"지각·조퇴",absent:"결석"};
+var MARKTXT=["실습 출석","결석","지각","조퇴","지각·조퇴","실습 시간","실습 시간 조정"];
+var KIND={log:"✏️ 한 일",learn:"💡 배운 점",warn:"⚠️ 주의",ask:"❓ 질문",todo:"✅ 할 일",free:"🫧 자유",know:"지식",rule:"규칙",mentor:"선생님"};
+var KTONE={log:"",learn:"ok",warn:"wn",ask:"pu",todo:"er",free:"n",know:"ok",rule:"wn",mentor:"pu"};
+var COMPOSE=["log","learn","warn","ask","todo","free"];
+var PH={log:"예: 활력징후 12명 측정, 드레싱 세트 세척 보조",learn:"예: 혈압은 5분 쉰 뒤에 재야 값이 안정된다",warn:"예: 란셋은 쓰자마자 바늘 폐기통에 버리기",ask:"예: 실습생이 혈당 측정까지 해도 되는지 확인",todo:"예: 내일까지 서류 제출",free:"자유롭게 적어 두세요"};
+var TERMS=TERMS_RAW.map(function(s){var p=s.split("|");return {cat:p[0],ko:p[1],en:p[2],ds:p.slice(3).join("|"),key:p[0]+":"+p[1]}});
+var ACT=TERMS.filter(function(t){return t.cat==="ac"});TERMS=TERMS.filter(function(t){return t.cat!=="ac"});
+
+/* ===== 날짜 ===== */
+function pad(n){return ("0"+n).slice(-2)}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function today(){return ymd(new Date())}
+function parseD(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=parseD(s);d.setDate(d.getDate()+n);return ymd(d)}
+function isDate(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)}
+var DAYN=["일","월","화","수","목","금","토"];
+function fh(n){return String(Math.round(n*10)/10)}
+function dlabel(s){var d=parseD(s);return (d.getMonth()+1)+"월 "+d.getDate()+"일 ("+DAYN[d.getDay()]+")"}
+function ddayRaw(end){
+  if(!end)return null;
+  var e=parseD(end),t=parseD(today()),n=Math.round((e-t)/864e5);
+  return {n:n,label:n>0?"D-"+n:n===0?"D-day":"종료"};
+}
+
+/* ===== 기록 저장 ===== */
+var MKEY="pm-memo-v1";
+var memo=(function(){
+  var d=store.get(MKEY,{items:[]}),a=d&&Array.isArray(d.items)?d.items:[];
+  return a.filter(function(m){return m&&typeof m==="object"&&typeof m.id==="string"&&typeof m.kind==="string"}).map(function(m){
+    if(!m.del&&m.kind!=="place"&&m.kind!=="term"&&!isDate(m.date))m.date=today();
+    if(typeof m.ts!=="number")m.ts=0;
+    return m;
+  });
+})();
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function live(){return memo.filter(function(m){return !m.del})}
+function save(){if(!store.set(MKEY,{items:memo}))toast("저장에 실패했어요. 더보기에서 백업 파일을 먼저 받아 두세요")}
+function commit(){save();render()}
+function isMark(m){return !!m&&m.kind==="log"&&(m.hours||m.status)&&MARKTXT.indexOf(m.text)>=0}
+function realItems(){return live().filter(function(m){return m.kind!=="place"&&m.kind!=="term"&&!isMark(m)})}
+
+/* ===== 설정 ===== */
+function getDays(){var v=store.get("pm-days",[1,2,3,4,5]);if(!Array.isArray(v)||!v.length)v=[1,2,3,4,5];return v.filter(function(x){return x>=0&&x<=6})}
+function isWk(s){return getDays().indexOf(parseD(s).getDay())>=0}
+function dayHours(){var v=parseFloat(store.get("pm-dayh",7));return (!isNaN(v)&&v>0)?Math.min(12,v):7}
+function wkCount(a,b){var n=0,d=a,g=0;while(d<=b&&g<1500){if(isWk(d))n++;d=addDays(d,1);g++}return n}
+
+/* ===== 실습장소 ===== */
+function hospitals(){return live().filter(function(m){return m.kind==="place"&&!m.archived})}
+function archived(){return live().filter(function(m){return m.kind==="place"&&m.archived})}
+function inRange(k){return hospitals().some(function(h){return h.date&&h.end&&k>=h.date&&k<=h.end})}
+function orgFor(m){
+  if(m.org)return m.org;
+  var hs=hospitals(),h=hs.filter(function(x){return x.name===m.place})[0];
+  if(!h)h=hs.filter(function(x){return x.date&&x.end&&m.date>=x.date&&m.date<=x.end})[0];
+  return h&&h.org?h.org:"";
+}
+function curPlace(){
+  var hs=hospitals();if(hs.length===1)return hs[0].name;
+  var p=store.get("pm-place","");return hs.some(function(h){return h.name===p})?p:"";
+}
+
+/* ===== 출석 ===== */
+function hourLogs(){return live().filter(function(m){return m.kind==="log"&&isDate(m.date)&&m.hours>0})}
+function markedDay(){var mk={};live().forEach(function(m){if(m.kind==="log"&&(m.hours||m.status))mk[m.date]=1});return mk}
+function dayInfo(){
+  var ex={};
+  live().forEach(function(m){
+    if(m.kind!=="log")return;
+    var e=ex[m.date]||(ex[m.date]={h:0,st:"",any:false});
+    if(m.hours){e.h+=m.hours;e.any=true}
+    if(m.status&&!e.st){e.st=m.status;e.any=true}
+  });
+  return ex;
+}
+function unmarkedDays(){
+  var t=today(),mk=markedDay(),out=[],seen={};
+  hospitals().forEach(function(h){
+    if(!h.date||!h.end)return;
+    var last=h.end<addDays(t,-1)?h.end:addDays(t,-1),d=h.date,g=0;
+    while(d<=last&&g<800){if(isWk(d)&&!mk[d]&&!seen[d]){seen[d]=1;out.push({date:d,place:h.name})}d=addDays(d,1);g++}
+  });
+  return out.sort(function(a,b){return a.date<b.date?-1:1});
+}
+function placeFor(d){
+  var ex=live().filter(function(m){return m.kind==="log"&&m.date===d&&m.place})[0];if(ex)return ex.place;
+  var h=hospitals().filter(function(x){return x.date&&x.end&&d>=x.date&&d<=x.end})[0];if(h)return h.name;
+  return curPlace();
+}
+function attApply(d,st,v,quiet){
+  if(st!=="absent"&&(isNaN(v)||v<=0))v=dayHours();
+  var logs=live().filter(function(m){return m.kind==="log"&&m.date===d}).sort(function(a,b){return a.ts-b.ts}),pl=placeFor(d);
+  if(!logs.length){
+    var it={id:uid(),kind:"log",text:st?STATUSNAME[st]:"실습 출석",date:d,ts:Date.now()};
+    if(st!=="absent")it.hours=Math.min(24,v);
+    if(st)it.status=st;
+    if(pl){it.place=pl;var h=hospitals().filter(function(x){return x.name===pl})[0];if(h&&h.org)it.org=h.org}
+    memo.push(it);
+  }else{
+    logs.forEach(function(m,i){
+      if(st==="absent")delete m.hours;else if(i===0)m.hours=Math.min(24,v);else delete m.hours;
+      if(i===0&&st)m.status=st;else delete m.status;
+      m.ts=Date.now()+i;
+    });
+  }
+  if(!quiet)commit();
+}
+function attClear(d,quiet){
+  memo=memo.map(function(m){
+    if(m.kind!=="log"||m.date!==d||!(m.hours||m.status))return m;
+    if(MARKTXT.indexOf(m.text)>=0)return {id:m.id,kind:m.kind,del:1,ts:Date.now()};
+    var c={};for(var k in m)c[k]=m[k];delete c.hours;delete c.status;c.ts=Date.now();return c;
+  });
+  if(!quiet)commit();
+}
+
+/* ===== 공통 UI ===== */
+var toastT=0,toastU=null;
+function toast(msg,undo,ms){
+  var t=$("#toast");$("#toast-t").textContent=msg;toastU=undo||null;
+  $("#toast-u").style.display=undo?"":"none";
+  t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},ms||(undo?9000:2600));
+}
+$("#toast-u").addEventListener("click",function(){var f=toastU;toastU=null;$("#toast").classList.remove("on");if(f)f()});
+var sheetOpen=false,sheetPushed=false;
+function openSheet(title,html,bind){
+  var s=$("#sheet");s.innerHTML='<div class="grab"></div>'+(title?'<h2>'+esc(title)+'</h2>':"")+html;
+  s.classList.add("on");$("#scrim").classList.add("on");sheetOpen=true;document.body.style.overflow="hidden";
+  if(!sheetPushed){try{history.pushState({sh:1},"");sheetPushed=true}catch(e){}}
+  s.scrollTop=0;if(bind)bind(s);
+}
+function closeSheet(fromPop){
+  if(!sheetOpen)return;
+  $("#sheet").classList.remove("on");$("#scrim").classList.remove("on");sheetOpen=false;document.body.style.overflow="";
+  if(sheetPushed){sheetPushed=false;if(!fromPop&&history.state&&history.state.sh){try{history.back()}catch(e){}}}
+}
+$("#scrim").addEventListener("click",function(){closeSheet()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+
+/* ===== 라우팅 ===== */
+var routes=["home","rec","terms","tasks","acad","more"],route="home";
+function show(){
+  var h=location.hash.replace("#","");if(routes.indexOf(h)<0)h="home";
+  route=h;
+  routes.forEach(function(r){$("#v-"+r).classList.toggle("on",r===h)});
+  $$(".tabbar a").forEach(function(a){if(a.getAttribute("data-r")===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  closeSheet(true);selMode=false;sel={};
+  render();window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);
+function go(r){if(location.hash==="#"+r)show();else location.hash="#"+r}
+function render(){
+  if(route==="home")renderHome();
+  else if(route==="rec")renderRec();
+  else if(route==="terms")renderTerms();
+  else if(route==="acad")renderAcad();
+  else if(route==="more")renderMore();
+}
+
+
+var PALS=[["pink","딸기우유","linear-gradient(135deg,#ff86a6,#c58bf2)","🌷"],["blue","블루","linear-gradient(135deg,#4f86f7,#7a6cf0)","💙"],["mint","민트","linear-gradient(135deg,#38c9a0,#6aa9f0)","🍀"],["lav","라벤더","linear-gradient(135deg,#9d84f5,#f08fd0)","💜"]];//["blue","블루","linear-gradient(135deg,#4f86f7,#7a6cf0)","💙"]];
+function curPal(){var p=store.get("pm-pal","pink");return PALS.filter(function(x){return x[0]===p})[0]||PALS[0]}
+function palSticker(){return curPal()[3]}
+var LEVELS=[[0,"🐣","새내기 실습생"],[50,"🌱","새싹 실습생"],[200,"🌷","꽃봉오리 실습생"],[400,"🌸","활짝 핀 실습생"],[600,"🌟","반짝 실습생"],[780,"🎓","실습 완주!"]];
+function levelOf(t){var r=LEVELS[0];LEVELS.forEach(function(l){if(t>=l[0])r={e:l[1],n:l[2]}});return r.e?r:{e:r[1],n:r[2]}}
+function totalHours(){var t=0;hourLogs().forEach(function(m){t+=m.hours});return t}
+function streak(){
+  var ex=dayInfo(),d=today(),n=0,g=0;
+  if(!(ex[d]&&ex[d].any))d=addDays(d,-1);
+  while(g<400){
+    var e=ex[d];
+    if(e&&e.any){if(e.st==="absent")break;n++}
+    else if(isWk(d)){break}
+    d=addDays(d,-1);g++;
+  }
+  return n;
+}
+function greet(){var h=new Date().getHours();return h<11?"좋은 아침이에요":h<18?"오늘도 힘내요":"오늘도 수고했어요"}
+function homeTitle(){var n=store.get("pm-nick","");return n?n+"님의 실습 "+palSticker():"실습 현황 "+palSticker()}
+var CHEERS=["오늘도 한 걸음씩 ✨","모르는 건 부끄러운 게 아니라 배울 거리예요","인사 잘하는 실습생은 어디서든 예뻐요 🌷","물 한 모금 마시고 허리 한 번 펴요 🫧","메모 한 줄이 내일의 자신감이 돼요 ✏️","천천히 해도 괜찮아요, 끝까지 가면 돼요","오늘 배운 한 가지만 적어 봐요","손 위생은 언제나 정답이에요 🧼","질문하는 사람이 가장 빨리 늘어요","오늘의 나에게 칭찬 한 스푼 🍯","편한 신발이 실습의 절반이에요 👟","환자분 이름 불러 드리면 마음이 놓여요","힘들면 잠깐 숨 고르기, 괜찮아요 🌿","오늘 실습한 나, 정말 멋져요 💪","작은 도움도 큰 도움이에요"];
+function dayNum(){return Math.floor(parseD(today()).getTime()/864e5)}
+function dailyHtml(){
+  var n=dayNum(),ts=TERMS,t=ts[(n*7)%ts.length],c=CHEERS[n%CHEERS.length];
+  return '<section class="card daily"><p class="cheer">'+esc(c)+'</p><div class="dt2"><div><small>오늘의 용어 💡</small><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p></div><button class="star'+(star[t.key]?" on":"")+'" data-act="star" data-key="'+esc(t.key)+'" aria-label="별표">★</button></div></section>';
+}
+function burst(){
+  var em=[palSticker(),"✨","💖","⭐","🎀"];
+  for(var i=0;i<16;i++){(function(i){
+    var s=document.createElement("span");s.className="burst";s.textContent=em[i%em.length];
+    s.style.setProperty("--dx",(Math.random()*280-140)+"px");s.style.setProperty("--dy",(-80-Math.random()*220)+"px");s.style.setProperty("--r",(Math.random()*80-40)+"deg");
+    s.style.animationDelay=(i*25)+"ms";document.body.appendChild(s);setTimeout(function(){s.remove()},1700);
+  })(i)}
+}
+function cheerAfter(b,a){
+  var mb=Math.floor(b/100),ma=Math.floor(a/100);
+  if(ma>mb&&a>0)return "🎉 "+(ma*100)+"시간 돌파! 정말 대단해요";
+  var lb=levelOf(b).n,la=levelOf(a).n;if(lb!==la)return la+" 등급이 됐어요 ✨";
+  return "오늘도 수고했어요 ✨ "+fh(dayHours())+"시간 기록!";
+}
+
+/* ===== 홈 ===== */
+var attM=today().slice(0,7),selMode=false,sel={},aMulti=null;
+function monthTitle(m){return m.slice(0,4)+"년 "+(+m.slice(5,7))+"월"}
+function backupNeed(){
+  var n=realItems().length+live().filter(function(m){return isMark(m)}).length;
+  var last=store.get("pm-lastbackup",0);if(!n)return null;
+  var days=last?Math.floor((Date.now()-last)/864e5):null;
+  return (!last||days>=2)?{days:days}:null;
+}
+function selUi(){
+  if(!selMode)return '<button class="link" data-act="sel-start" style="margin-top:6px">여러 날 한꺼번에 기록</button>';
+  var n=Object.keys(sel).length;
+  return '<div class="chips" style="margin:10px 0 0;padding:0;flex-wrap:wrap;overflow:visible"><button class="chip" data-act="sel-unmarked">기록 안 한 날 모두</button><button class="chip" data-act="sel-weekdays">이번 달 실습 요일</button><button class="chip" data-act="sel-clear">선택 해제</button></div><div class="selrow"><span class="cnt">'+(n?n+"일 선택됨":"날짜를 누르거나 밀어서 고르세요")+'</span><button class="btn sm" data-act="sel-cancel">취소</button><button class="btn pri sm" data-act="sel-apply"'+(n?"":" disabled")+'>기록하기</button></div>';
+}
+function renderHome(){
+  var t=today(),hs=hospitals(),tot=0,hp=0;
+  hourLogs().forEach(function(m){tot+=m.hours;if(orgFor(m)==="hosp")hp+=m.hours});
+  var left=Math.max(0,GOAL-tot),pct=Math.min(1,tot/GOAL),hpct=Math.min(1,hp/HGOAL);
+  var ends=hs.filter(function(h){return h.end}).map(function(h){return h.end}).sort(),fe=ends.length?ends[ends.length-1]:"",dd=fe?ddayRaw(fe):null;
+  var mk=markedDay(),ex=dayInfo(),un=unmarkedDays(),C=2*Math.PI*52,lv=levelOf(tot),stk=streak();
+  var d0=new Date(),eyebrow=greet()+" · "+(d0.getMonth()+1)+"/"+d0.getDate()+" "+DAYN[d0.getDay()];
+  var h='<header class="top"><div><p class="eyebrow">'+eyebrow+'</p><h1>'+esc(homeTitle())+'</h1></div>'+(dd?'<span class="pill'+(dd.n<0?" n":dd.n<=7?" er":"")+'">'+dd.label+'</span>':"")+'</header>';
+  /* 안내 */
+  if(!hs.length)h+='<div class="hint ac"><p>실습장소를 등록하면 병원급 시간까지 계산해요</p><button class="btn pri sm" data-act="place-new">등록</button></div>';
+  else if(!hs.some(function(x){return x.date&&x.end})){
+    var np=hs.filter(function(x){return !x.date||!x.end})[0];
+    h+='<div class="hint ac"><p>시작일·종료일을 넣으면 놓친 날을 찾아 줘요</p><button class="btn pri sm" data-act="place-edit" data-id="'+esc(np.id)+'">입력</button></div>';
+  }
+  if(un.length)h+='<div class="hint wn"><p>기록 안 한 실습일이 '+un.length+'일 있어요</p><button class="btn sm" data-act="fill-missed">한 번에 기록</button></div>';
+  var bk=backupNeed();
+  if(bk)h+='<div class="hint"><p>'+(bk.days==null?"아직 백업한 적이 없어요":"마지막 백업 "+bk.days+"일 전")+'</p><button class="btn sm" data-act="backup">지금 백업</button></div>';
+  /* 히어로 */
+  h+='<section class="hero"><div class="badges"><span class="bd">'+lv.e+' '+lv.n+'</span>'+(stk>=2?'<span class="bd">🔥 연속 '+stk+'일</span>':"")+'</div><div class="row"><div class="ring"><svg width="124" height="124" viewBox="0 0 124 124"><circle cx="62" cy="62" r="52" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="12"/><circle cx="62" cy="62" r="52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct)).toFixed(1)+'"/></svg><div class="c"><b id="at-tot">'+fh(tot)+'</b><span>/ '+GOAL+'시간</span></div></div>'+
+    '<div class="stats"><div class="stat"><small>병원급</small><b id="at-hosp">'+fh(hp)+'</b> <i>/ '+HGOAL+'시간</i><div class="bar"><i style="width:'+Math.round(hpct*100)+'%"></i></div></div><div class="stat"><small>남은 시간</small><b id="at-left">'+fh(left)+'</b> <i>시간</i></div></div></div>';
+  if(mk[t])h+='<button class="cta done" data-act="att-open" data-d="'+t+'" id="att-today">오늘 '+fh(ex[t]&&ex[t].st==="absent"?0:(ex[t]?ex[t].h:0))+'시간 기록됨 · 수정</button>';
+  else if(isWk(t)||inRange(t))h+='<button class="cta" data-act="att-today" id="att-today">오늘 실습 마침 · 출석 '+fh(dayHours())+'시간 기록</button>';
+  else h+='<button class="cta done" data-act="att-open" data-d="'+t+'" id="att-today">오늘은 쉬는 날 · 실습했다면 기록</button>';
+  h+='</section>';
+  h+=dailyHtml();
+  /* 달력 */
+  var y=+attM.slice(0,4),mo=+attM.slice(5,7),first=new Date(y,mo-1,1).getDay(),nd=new Date(y,mo,0).getDate();
+  h+='<section class="card"><div class="calhead"><button class="mv" data-act="cal-prev" aria-label="이전 달">‹</button><h2>'+monthTitle(attM)+'</h2><button class="mv" data-act="cal-next" aria-label="다음 달">›</button></div><div class="dow">'+DAYN.map(function(x){return "<span>"+x+"</span>"}).join("")+'</div><div class="grid'+(selMode?" ms":"")+'" id="att-grid">';
+  var unm={};un.forEach(function(u){unm[u.date]=1});
+  for(var i=0;i<first;i++)h+='<button class="e" disabled></button>';
+  for(var n=1;n<=nd;n++){
+    var key=y+"-"+pad(mo)+"-"+pad(n),e=ex[key],cls="",sub="";
+    if(e&&e.any){
+      if(e.st==="absent"){cls="er";sub="결석"}
+      else{cls=e.st?"wn":"ok";sub=(e.st?"":palSticker())+fh(e.h)}
+      if(e.h>12){cls="wn";sub="확인"}
+    }else if(unm[key]){cls="un";sub="미기록"}
+    else if(key<t)cls="off";
+    if(key===t)cls+=" td";
+    h+='<button class="'+cls+(sel[key]?" sel":"")+'" data-act="'+(selMode?"sel-toggle":"att-open")+'" data-d="'+key+'" aria-label="'+mo+'월 '+n+'일 '+(sub||"기록 없음")+'">'+n+(sub?'<small>'+sub+'</small>':"")+'</button>';
+  }
+  h+='</div>'+selUi()+'<div class="legend"><span><i style="background:var(--ok)"></i>출석</span><span><i style="background:var(--wn)"></i>지각·조퇴</span><span><i style="background:var(--er)"></i>결석</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--mu)"></i>미기록</span></div>';
+  /* 계획 */
+  if(fe&&left>0){
+    var from=mk[t]||t>fe?addDays(t,1):t,nn=from<=fe?wkCount(from,fe):0,pl="",cl="plan";
+    if(fe<t){pl="종료일이 지났어요. 남은 "+fh(left)+"시간은 연장이나 보강을 학원에 문의하세요."}
+    else if(nn===0){pl="종료일까지 남은 실습 요일이 없어요. 연장이나 보강을 학원에 문의하세요.";cl+=" wn"}
+    else{var per=Math.ceil(left/nn*10)/10;pl="종료일까지 실습 "+nn+"일 · 하루 평균 "+fh(per)+"시간이면 채울 수 있어요.";if(per>dayHours()){cl+=" wn";pl="종료일까지 실습 "+nn+"일 · 하루 "+fh(per)+"시간씩 필요해요. 기준("+fh(dayHours())+"시간)보다 많아요."}}
+    h+='<p class="'+cl+'">'+pl+'</p>';
+  }
+  h+='</section>';
+  $("#v-home").innerHTML=h;
+}
+
+/* 출석 시트 */
+var aD="",aS="",aH=7;
+function openAtt(d,multi){
+  var ex=multi?{h:0,st:"",any:true}:(dayInfo()[d]||{h:0,st:"",any:false});
+  aMulti=multi||null;aD=d;aS=ex.st||"";aH=(aS==="absent"||!ex.h)?dayHours():ex.h;
+  var btns=[["","정상 출석"],["late","지각"],["early","조퇴"],["lateearly","지각·조퇴"],["absent","결석"]].map(function(x){return '<button data-act="a-st" data-v="'+x[0]+'" class="'+(x[0]===aS?"on":"")+'">'+x[1]+'</button>'}).join("");
+  openSheet(multi?multi.length+"일 한꺼번에 기록":dlabel(d),'<div class="stat-row" id="a-st">'+btns+'</div><div class="step" id="a-h"><button data-act="a-minus" aria-label="줄이기">−</button><b><span id="a-hv"></span><small>시간</small></b><button data-act="a-plus" aria-label="늘리기">+</button></div><p class="sub small" id="a-note" style="margin:-4px 0 14px"></p><div class="two"><button class="btn pri" data-act="a-save">저장</button>'+(ex.any?'<button class="btn dng" data-act="a-clear">'+(multi?"선택한 날 지우기":"출석 지우기")+'</button>':"")+'</div>'+(multi?"":'<button class="link" data-act="a-memo" style="margin-top:10px">이 날 기록 보기</button>'));
+  aRefresh();
+}
+function aRefresh(){
+  $("#a-hv").textContent=fh(aH);
+  $("#a-h").style.display=aS==="absent"?"none":"";
+  $$("#a-st button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===aS)});
+  var n="";
+  if(aS==="late"||aS==="early"||aS==="lateearly")n="늦거나 일찍 끝난 만큼 줄어든 시간으로 바꿔 주세요.";
+  else if(aS==="absent")n="실제로 빠진 날만 결석으로 기록해요. 쉬는 날은 기록하지 않으면 돼요.";
+  else if(aH>12)n="하루 시간이 너무 길어요. 다시 확인해 주세요.";
+  $("#a-note").textContent=n;
+}
+
+/* ===== 기록 ===== */
+var recDate=today(),recMode="day",recKind="log",recFilter="all",recQ="";
+function renderRec(){
+  var h='<header class="top"><div><p class="eyebrow">기록</p><h1>'+(recMode==="day"?"오늘 한 일":"전체 기록")+'</h1></div></header>';
+  h+='<div class="seg"><button data-act="r-mode" data-v="day" class="'+(recMode==="day"?"on":"")+'">날짜별</button><button data-act="r-mode" data-v="all" class="'+(recMode==="all"?"on":"")+'">전체·검색</button></div>';
+  if(recMode==="day"){
+    var hs=hospitals(),pl=curPlace();
+    h+='<div class="dnav"><button class="mv" data-act="r-prev" aria-label="전날">‹</button><button class="dt" data-act="r-pick"><span id="r-dl">'+dlabel(recDate)+'</span><small>'+(recDate===today()?"오늘":"눌러서 날짜 고르기")+'</small></button><button class="mv" data-act="r-next" aria-label="다음날">›</button></div>';
+    h+='<section class="card"><div class="kinds" id="r-kinds">'+COMPOSE.map(function(k){return '<button data-act="r-kind" data-v="'+k+'" class="'+(k===recKind?"on":"")+'">'+KIND[k]+'</button>'}).join("")+'</div><textarea class="ta" id="r-text" rows="3" placeholder="'+esc(PH[recKind])+'"></textarea><div class="two" style="margin-top:10px;align-items:center">'+(hs.length>1?'<button class="btn sm" data-act="r-place" style="flex:none">'+esc(pl||"실습장소 고르기")+' ▾</button>':'<span></span>')+'<button class="btn pri" data-act="r-add" style="flex:none;min-width:110px">입력</button></div></section>';
+  }else{
+    h+='<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="in" id="r-q" placeholder="기록 검색" autocomplete="off" value="'+esc(recQ)+'"></div><div class="chips" id="r-fil"></div>';
+  }
+  h+='<div id="r-list"></div>';
+  $("#v-rec").innerHTML=h;
+  renderRecList();
+}
+function recItems(){
+  var it=realItems();
+  if(recMode==="day")return it.filter(function(m){return m.date===recDate}).sort(function(a,b){var la=a.kind==="log"?0:1,lb=b.kind==="log"?0:1;return la!==lb?la-lb:a.ts-b.ts});
+  var q=recQ.trim().toLowerCase();
+  return it.filter(function(m){
+    if(recFilter!=="all"&&m.kind!==recFilter)return false;
+    return !q||((m.text||"")+" "+(m.place||"")).toLowerCase().indexOf(q)>=0;
+  }).sort(function(a,b){return a.date!==b.date?(a.date<b.date?1:-1):b.ts-a.ts});
+}
+function rowHtml(m,showDate){
+  var tone=KTONE[m.kind]||"n";
+  var ck=m.kind==="todo"?'<button class="ck'+(m.done?" on":"")+'" data-act="r-done" data-id="'+esc(m.id)+'" aria-label="완료">✓</button>':'<span class="pill kind '+tone+'">'+esc(KIND[m.kind]||"메모")+'</span>';
+  return '<div class="item'+(m.done?" done":"")+'">'+ck+'<button class="tx" data-act="r-edit" data-id="'+esc(m.id)+'" style="text-align:left">'+esc(m.text||"(내용 없음)")+'<div class="meta">'+(showDate?dlabel(m.date)+" · ":"")+(m.kind==="todo"?"할 일":"")+(m.place?(m.kind==="todo"?" · ":"")+esc(m.place):"")+'</div></button></div>';
+}
+function renderRecList(){
+  var box=$("#r-list");if(!box)return;
+  var items=recItems(),h="";
+  if(recMode==="all"){
+    var kinds={};realItems().forEach(function(m){kinds[m.kind]=1});
+    var fil=$("#r-fil");
+    if(fil)fil.innerHTML=['all'].concat(Object.keys(kinds)).map(function(k){return '<button class="chip'+(k===recFilter?" on":"")+'" data-act="r-filter" data-v="'+k+'">'+(k==="all"?"전체":esc(KIND[k]||"메모"))+'</button>'}).join("");
+  }
+  if(!items.length){
+    box.innerHTML='<p class="empty">'+(recMode==="day"?"아직 적은 게 없어요 ☁️<br>한 가지씩 가볍게 적어 보세요":"기록이 없어요.")+'</p>';return;
+  }
+  if(recMode==="day"){
+    h='<section class="card">'+items.map(function(m){return rowHtml(m,false)}).join("")+'</section><button class="link" data-act="r-copy" style="width:100%;text-align:center">일지 쓸 때 복사하기</button>';
+  }else{
+    var last="",shown=items.slice(0,200);
+    shown.forEach(function(m){
+      if(m.date!==last){if(last)h+='</section>';h+='<p class="gh">'+dlabel(m.date)+'</p><section class="card">';last=m.date}
+      h+=rowHtml(m,false);
+    });
+    h+='</section>';if(items.length>200)h+='<p class="empty">최근 200개만 보여요. 검색으로 좁혀 보세요.</p>';
+  }
+  box.innerHTML=h;
+}
+function openEdit(id){
+  var m=memo.filter(function(x){return x.id===id})[0];if(!m)return;
+  openSheet(KIND[m.kind]||"메모",'<div class="field"><span>내용</span><textarea class="ta" id="e-text" rows="4">'+esc(m.text||"")+'</textarea></div><div class="field"><span>날짜</span><input class="in" type="date" id="e-date" value="'+esc(m.date)+'"></div><div class="two"><button class="btn pri" data-act="e-save" data-id="'+esc(id)+'">저장</button><button class="btn dng" data-act="e-del" data-id="'+esc(id)+'">삭제</button></div>');
+}
+function copyText(t,done){
+  function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();done(ok)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},fb);else fb();
+}
+
+/* ===== 용어 ===== */
+var tMode="dict",tCat="all",tQ="";
+var star=store.get("pm-star",{}),known3=store.get("pm-known3",{}),cDeck="core",cOnly=false,cIdx=0,cFlip=false,cOrder=null;
+function allTerms(){
+  var my=live().filter(function(m){return m.kind==="term"&&m.ko}).map(function(m){return {cat:m.cat||"rec",ko:m.ko,en:m.en||"",ds:m.ds||"",key:"my:"+m.id,my:true,id:m.id}});
+  return my.concat(TERMS);
+}
+function renderTerms(){
+  var h='<header class="top"><div><p class="eyebrow">현장 용어</p><h1>용어 <span class="em">📖</span></h1></div>'+(tMode==="dict"?'<button class="btn sm" data-act="term-new">+ 내 용어</button>':"")+'</header>';
+  h+='<div class="seg"><button data-act="t-mode" data-v="dict" class="'+(tMode==="dict"?"on":"")+'">사전</button><button data-act="t-mode" data-v="cards" class="'+(tMode==="cards"?"on":"")+'">암기</button></div>';
+  if(tMode==="dict"){
+    h+='<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="in" id="t-q" placeholder="한글, 영어, 약어, 뜻으로 검색" autocomplete="off" value="'+esc(tQ)+'"></div><div class="chips" id="t-chips"></div><p class="sub small" id="t-count" style="margin:0 2px 8px"></p><section class="card" id="t-list" style="padding:4px 18px"></section>';
+  }else{
+    h+='<div class="chips" id="c-decks"></div><div id="c-box"></div>';
+  }
+  $("#v-terms").innerHTML=h;
+  if(tMode==="dict"){renderTermChips();renderTermList()}else renderCards();
+}
+function renderTermChips(){
+  $("#t-chips").innerHTML=CATS.map(function(c){return '<button class="chip'+(c[0]===tCat?" on":"")+'" data-act="t-cat" data-v="'+c[0]+'">'+c[1]+'</button>'}).join("");
+}
+function termHtml(t){
+  return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p>'+(t.my?'<button class="link" data-act="term-edit" data-id="'+esc(t.id)+'">수정</button>':"")+'</div><button class="star'+(star[t.key]?" on":"")+'" data-act="star" data-key="'+esc(t.key)+'" aria-label="별표">★</button></div>';
+}
+function termList(){
+  var q=tQ.trim().toLowerCase().replace(/\s+/g,"");
+  return allTerms().filter(function(t){
+    if(tCat==="star"&&!star[t.key])return false;
+    if(tCat==="my"&&!t.my)return false;
+    if(tCat!=="all"&&tCat!=="star"&&tCat!=="my"&&t.cat!==tCat)return false;
+    if(!q)return true;
+    return (t.ko+" "+t.en+" "+t.ds).toLowerCase().replace(/\s+/g,"").indexOf(q)>=0;
+  });
+}
+function renderTermList(){
+  var list=termList(),ns=Object.keys(star).filter(function(k){return star[k]}).length;
+  $("#t-count").textContent=list.length+"개 · 별표 "+ns+"개";
+  $("#t-list").innerHTML=list.length?list.map(termHtml).join(""):'<p class="empty">찾는 용어가 없어요.<br>위의 "+ 내 용어"로 직접 넣어 둘 수 있어요.</p>';
+}
+function openTerm(id){
+  var m=id?memo.filter(function(x){return x.id===id})[0]:null;
+  var cat=m?(m.cat||"rec"):"rec";
+  openSheet(m?"내 용어 수정":"내 용어 추가",'<div class="field"><span>용어 (한글)</span><input class="in" id="tm-ko" placeholder="예: 인계" value="'+esc(m?m.ko:"")+'"></div><div class="field"><span>영어·약어 (선택)</span><input class="in" id="tm-en" placeholder="예: handover" value="'+esc(m?m.en:"")+'"></div><div class="field"><span>뜻·메모</span><textarea class="ta" id="tm-ds" rows="3" placeholder="예: 근무 교대 때 환자 상태를 넘기는 것">'+esc(m?m.ds:"")+'</textarea></div><div class="field"><span>분류</span><select class="sel" id="tm-cat">'+Object.keys(CATNAME).map(function(k){return '<option value="'+k+'"'+(k===cat?" selected":"")+'>'+CATNAME[k]+'</option>'}).join("")+'</select></div><div class="two"><button class="btn pri" data-act="term-save" data-id="'+esc(id||"")+'">저장</button>'+(m?'<button class="btn dng" data-act="term-del" data-id="'+esc(id)+'">삭제</button>':"")+'</div>');
+}
+function cardPool(){
+  var p;
+  if(cDeck==="core")p=DECK.map(function(x,i){return {id:"core:"+i,f:x[0],b:x[1]}});
+  else if(cDeck==="acad")p=ACAD.map(function(x,i){return {id:"acad:"+i,f:x[0],b:x[1]+"\n"+x[2]}});
+  else if(cDeck==="abbr")p=ABBR.map(function(x,i){return {id:"abbr:"+i,f:x[0],b:x[1]+"\n"+x[2]}});
+  else{
+    var ts=allTerms();if(cDeck==="star")ts=ts.filter(function(t){return star[t.key]});
+    p=ts.map(function(t){return {id:"term:"+t.key,f:t.ko,b:(t.en?t.en+"\n":"")+t.ds}});
+  }
+  if(cOnly)p=p.filter(function(c){return !known3[c.id]});
+  if(cOrder){var rank={};cOrder.forEach(function(id,i){rank[id]=i});p.sort(function(a,b){return (rank[a.id]==null?1e9:rank[a.id])-(rank[b.id]==null?1e9:rank[b.id])})}
+  return p;
+}
+function renderCards(){
+  var decks=[["core","핵심 수치·순서"],["abbr","현장 약자"],["all","용어 전체"],["star","★ 별표"]];
+  $("#c-decks").innerHTML=decks.map(function(d){return '<button class="chip'+(d[0]===cDeck?" on":"")+'" data-act="c-deck" data-v="'+d[0]+'">'+d[1]+'</button>'}).join("")+'<button class="chip'+(cOnly?" on":"")+'" data-act="c-only">모르는 것만</button><button class="chip" data-act="c-shuffle">섞기</button>';
+  var pool=cardPool(),box=$("#c-box");
+  if(!pool.length){box.innerHTML='<p class="empty">'+(cOnly?"모르는 카드가 없어요. 대단해요 🎉":cDeck==="star"?"별표한 용어가 아직 없어요.":"카드가 없어요.")+'</p>';return}
+  if(cIdx>=pool.length)cIdx=0;
+  var c=pool[cIdx],nk=pool.filter(function(x){return known3[x.id]}).length;
+  box.innerHTML='<p class="sub small" style="margin:0 2px 8px">'+(cIdx+1)+' / '+pool.length+' · 알아요 '+nk+'</p><button class="cardbox'+(cFlip?" back":"")+'" id="flash" data-act="c-flip"><small>'+(cFlip?"답":"질문 · 눌러서 뒤집기")+'</small><b>'+esc(cFlip?c.b:c.f)+'</b></button><div class="two"><button class="btn" data-act="c-again">다시 볼래요</button><button class="btn pri" data-act="c-know">알아요</button></div><div class="two" style="margin-top:10px"><button class="btn sm" data-act="c-prev">이전</button><button class="btn sm" data-act="c-next">다음</button></div>';
+}
+function cMove(d){var n=cardPool().length;if(!n)return;cIdx=(cIdx+d+n)%n;cFlip=false;renderCards()}
+
+/* ===== 업무 ===== */
+var VREF={
+  rows:[["체온","BT","36~37.5℃ (부위·병원마다 다름)"],["맥박","P · PR","60~100회/분"],["호흡","R · RR","12~20회/분"],["혈압","BP","120/80 미만 (수축기 90~120, 이완기 60~80)"],["산소포화도","SpO2","95% 이상"],["혈당","BST","공복 100 미만 mg/dL (99 이하)"]],
+  note:"성인 참고 기준이에요. 소아·노인·만성질환 환자는 목표가 달라요. 병원·교재 기준이 먼저예요.",
+  rec:"V/S  BP 120/80 · P 76 · R 18 · BT 36.7 · SpO2 98%",
+  recnote:"순서와 단위 표기는 병원마다 달라요. 병동 기록지 양식을 따라 적어요.",
+  loc:[["명료","Alert","깨어 있고 질문에 맞게 답함"],["기면","Drowsy","자꾸 졸고 부르면 깨어남"],["혼미","Stupor","강한 자극에만 반응"],["반혼수","Semicoma","통증에만 반응"],["혼수","Coma","자극에 반응 없음"]],
+  locnote:"병원에 따라 AVPU(A·V·P·U)로 적기도 해요. 이상하면 바로 알려요.",
+  nrs:[["0","통증 없음"],["1~3","경미"],["4~6","중등도"],["7~10","심한 통증"]],
+  tips:["커프가 느슨하거나 팔이 심장보다 아래에 있으면 혈압이 높게 나와요.","측정 전 5분 안정. 말하거나 다리를 꼬면 오차가 나요.","호흡은 환자가 모르게, 맥박 재던 손을 그대로 두고 세요.","매니큐어나 차가운 손은 산소포화도가 낮게 나올 수 있어요.","이상한 수치는 혼자 판단하지 말고 다시 재거나 간호사에게 보고해요."],
+  abbr:[["V/S","활력징후"],["BP","혈압"],["P · PR","맥박"],["R · RR","호흡"],["BT","체온"],["SpO2","산소포화도"],["BST","혈당 검사"],["I/O","섭취량·배설량"],["NRS","통증 점수"],["LOC","의식수준"],["TPR","체온·맥박·호흡"]]
+};
+var ACAD=[["a.c", "식전", "before meals"],["p.c", "식후", "after meals"],["bid", "하루 두 번", "twice a day"],["tid", "하루 세 번", "three a day"],["qid", "하루 네 번", "four a day"],["prn", "필요할 때마다", "whenever necessary"],["q.d", "매일 1회", "every day"],["q.h", "매시간", "every hour"],["qod", "이틀마다 (격일)", "every other day"],["h.s", "취침 시간에", "at bedtime"],["GS", "일반외과", "general surgery"],["NS", "신경외과", "neuro surgery"],["OS", "정형외과", "orthopedic surgery"],["CS", "흉부외과", "chest surgery"],["ENT", "이비인후과", "ear, nose, throat"],["Uro", "비뇨기과", "urology"],["IM (MED)", "내과", "internal medicine"],["PS", "성형외과", "plastic surgery"],["DT", "치과", "dentistry"],["OPH", "안과", "ophthalmology"],["Ped", "소아과", "pediatrics"],["OBGY", "산부인과", "obstetric gynecology"],["DER", "피부과", "dermatology"],["FM", "가정의학과", "family medicine"],["RM", "재활의학과", "rehabilitation medicine"],["ANE", "마취통증의학과", "anesthetics"],["CSR", "중앙공급실", "central supply room"],["OR", "수술실", "operation room"],["ER", "응급실", "emergency room"],["OPD", "외래진료실", "out patient department"],["CP", "임상병리과", "clinical pathology"],["RR", "회복실", "recovery room"],["ICU", "중환자실", "intensive care unit"],["DR", "분만실", "delivery room"],["Pt", "환자", "patient"],["adm.", "입원", "admission"],["D/C", "퇴원", "discharge"],["D.C (D/C)", "중단·중지", "discontinue"],["Tx", "치료", "treatment"],["Sx", "증상", "symptom"],["Cx", "합병증", "complication"],["Dx", "진단", "diagnosis"],["Px", "처방전", "prescription"],["C.C", "주호소", "chief complaint"],["MD", "정오", "mid day"],["MN", "자정", "mid night"],["POD", "수술 후 며칠째", "post operation day"],["Med", "투약", "medication"],["inj", "주사", "injection"],["D/W", "증류수", "distilled water"],["I&O", "섭취량과 배설량", "intake & output"],["CXR", "흉부 X선 촬영", "chest X-ray"],["c", "~와 함께", "with"],["aa", "각각", "ana, of each"],["V.O", "구두 주문", "verbal order"],["qh / a.h", "매시간", "quaque hor, every hour"],["hr", "시간", "hour"],["ht", "신장", "height"],["Wt", "체중", "weight"],["amp", "앰플", "ample"],["amt", "양", "amount"],["aq", "물", "aqua"],["Tab", "정 (둥근 알약)", "tablet"],["stat", "즉시", "statim, immediately"],["cap", "캡슐", "capsule"],["IV", "정맥주사", "intravenous injection"],["ID", "피내주사", "intradermal injection"],["S.C", "피하주사", "subcutaneous injection"],["OP", "수술", "operation"],["Fx", "골절", "fracture"],["N/V", "구역·구토", "nausea / vomiting"],["ABR", "절대안정", "absolute bed rest"],["NPO", "금식", "nothing per oral"],["D.O.A", "도착 시 사망", "death on arrival"],["CPR", "심폐소생술", "cardio pulmonary resuscitation"],["ROM", "운동범위", "range of motion"],["LOM", "제한범위", "limitation of motion"],["grav", "임신", "gravida"],["para", "출산", "parere"],["I&D", "절개와 배액", "incision & drainage"],["L-tube", "레빈 튜브 (위 가스·수분 제거)", "levin tube"],["U/S (sono)", "초음파 검사", "ultrasound"],["LUQ", "좌측 상부 1/4", "left upper quadrant"],["LLQ", "좌측 하부 1/4", "left lower quadrant"],["RUQ", "우측 상부 1/4", "right upper quadrant"],["RLQ", "우측 하부 1/4", "right lower quadrant"],["BaE", "바륨 관장", "barium enema"],["gtt", "방울", "drop"],["s.s", "비누용액", "soap solution"],["AU", "양쪽 귀", "aures unitas"],["AD", "오른쪽 귀", "auris dextra"],["AS", "왼쪽 귀", "auris sinistra"],["OU", "양쪽 눈", "oculus unitas"],["OD", "오른쪽 눈", "oculus dexter"],["OS (눈)", "왼쪽 눈", "oculus sinister"],["syr.", "시럽", "syrup"],["V", "바이알", "vial"],["PO", "경구 (입으로)", "per oral"],["EB", "탄력붕대", "elastic bandage"],["H2O2", "과산화수소수", "hydrogen peroxide"]];
+var ABBR=[["V/S","활력징후","vital signs"],
+  ["BP","혈압","blood pressure"],
+  ["SBP · DBP","수축기 혈압 · 이완기 혈압","systolic · diastolic BP"],
+  ["P · PR","맥박","pulse rate"],
+  ["R · RR","호흡 (호흡수)","respiratory rate"],
+  ["BT","체온","body temperature"],
+  ["TPR","체온 · 맥박 · 호흡","temperature, pulse, respiration"],
+  ["SpO2","산소포화도 ('새츄')","oxygen saturation"],
+  ["BST","혈당 검사","blood sugar test"],
+  ["FBS","공복 혈당","fasting blood sugar"],
+  ["PP2","식후 2시간 혈당","2-hour postprandial glucose"],
+  ["I/O","섭취량 · 배설량","intake and output"],
+  ["NRS","통증 숫자평가척도 (0~10점)","numeric rating scale"],
+  ["LOC","의식수준","level of consciousness"],
+  ["AVPU","의식 간이평가 (깸·목소리·통증·무반응)","alert, voice, pain, unresponsive"],
+  ["GCS","글래스고 혼수척도","Glasgow Coma Scale"],
+  ["BMI","체질량지수","body mass index"],
+  ["PO","경구 (먹는 약)","per os"],
+  ["IV","정맥주사","intravenous"],
+  ["IM","근육주사","intramuscular"],
+  ["SC · SQ","피하주사","subcutaneous"],
+  ["ID","피내주사","intradermal"],
+  ["qd","하루 1회","once daily"],
+  ["bid","하루 2회","twice daily"],
+  ["tid","하루 3회","three times daily"],
+  ["qid","하루 4회","four times daily"],
+  ["hs","취침 전","hour of sleep"],
+  ["ac","식전","ante cibum"],
+  ["pc","식후","post cibum"],
+  ["PRN","필요할 때","pro re nata"],
+  ["STAT","즉시","statim"],
+  ["NPO","금식","nil per os"],
+  ["DC","중단 (병원에 따라 퇴원 뜻으로도 씀)","discontinue"],
+  ["Rx","처방","prescription"],
+  ["IVF","수액","intravenous fluid"],
+  ["NS","생리식염수","normal saline"],
+  ["Adm","입원","admission"],
+  ["D/C","퇴원","discharge"],
+  ["OPD","외래","outpatient department"],
+  ["ER","응급실","emergency room"],
+  ["ICU","중환자실","intensive care unit"],
+  ["OR","수술실","operating room"],
+  ["Pre-op · Post-op","수술 전 · 수술 후","pre-operative, post-operative"],
+  ["C/C","주호소 (환자가 말하는 가장 불편한 것)","chief complaint"],
+  ["Dx","진단","diagnosis"],
+  ["Hx","병력","history"],
+  ["Sx","증상","symptom"],
+  ["Tx","치료","treatment"],
+  ["Fx","골절","fracture"],
+  ["N/V","오심 · 구토 (메스꺼움 · 구토)","nausea, vomiting"],
+  ["SOB","숨참 (호흡곤란)","shortness of breath"],
+  ["CPR","심폐소생술","cardiopulmonary resuscitation"],
+  ["BLS","기본인명구조술","basic life support"],
+  ["AED","자동심장충격기","automated external defibrillator"],
+  ["L-tube","비위관 (코로 위까지 넣은 관)","Levin tube"],
+  ["Foley","유치도뇨관 (소변줄)","Foley catheter"],
+  ["O2","산소","oxygen"],
+  ["RA","실내공기 (산소 없이)","room air"],
+  ["ROM","관절가동범위","range of motion"],
+  ["ADL","일상생활 동작","activities of daily living"],
+  ["DNR","심폐소생술 시행 안 함","do not resuscitate"],
+  ["CBC","일반혈액검사","complete blood count"],
+  ["EKG · ECG","심전도","electrocardiogram"],
+  ["CXR","흉부 X선","chest X-ray"],
+  ["CT","컴퓨터단층촬영","computed tomography"],
+  ["MRI","자기공명영상","magnetic resonance imaging"],
+  ["U/A","소변검사","urinalysis"],
+  ["ABGA","동맥혈가스분석","arterial blood gas analysis"],
+  ["CRP","염증 수치 (C-반응단백)","C-reactive protein"],
+  ["AST · ALT","간 수치","aspartate / alanine aminotransferase"],
+  ["BUN · Cr","신장 수치 (요소질소·크레아티닌)","blood urea nitrogen, creatinine"],
+  ["Hb","혈색소","hemoglobin"],
+  ["WBC","백혈구","white blood cell"],
+  ["HH","손위생","hand hygiene"],
+  ["PPE","개인보호구","personal protective equipment"],
+  ["MRSA","메티실린 내성 황색포도알균","methicillin-resistant Staphylococcus aureus"],
+  ["VRE","반코마이신 내성 장알균","vancomycin-resistant enterococci"],
+  ["CRE","카바페넴 내성 장내세균","carbapenem-resistant Enterobacterales"],
+  ["HTN","고혈압","hypertension"],
+  ["DM","당뇨병","diabetes mellitus"],
+  ["CVA","뇌졸중","cerebrovascular accident"],
+  ["MI","심근경색","myocardial infarction"],
+  ["CHF","울혈성 심부전","congestive heart failure"],
+  ["COPD","만성폐쇄성폐질환","chronic obstructive pulmonary disease"],
+  ["UTI","요로감염","urinary tract infection"],
+  ["GERD","위식도역류질환","gastroesophageal reflux disease"],
+  ["CKD","만성콩팥병","chronic kidney disease"]];
+/* ===== 활력징후 한눈에 ===== */
+function refHtml(){
+  var R=VREF,h='<details class="tk"><summary><b>활력징후 한눈에 보기</b><span class="pill n">기준 · 약자</span></summary><div class="tkb">';
+  h+='<h4>기준 (성인 참고)</h4>'+R.rows.map(function(r){return '<div class="std"><b>'+esc(r[0])+' <i style="font-style:normal;color:var(--ac);font-size:.78rem;margin-left:4px">'+esc(r[1])+'</i></b><span>'+esc(r[2])+'</span></div>'}).join("")+'<p class="sub small" style="margin:6px 2px 0">'+esc(R.note)+'</p>';
+  h+='<h4>현장 기록 예</h4><div class="say">'+esc(R.rec)+'</div><p class="sub small" style="margin:6px 2px 0">'+esc(R.recnote)+'</p>';
+  h+='<h4>의식 단계</h4>'+R.loc.map(function(r){return '<div class="std"><b>'+esc(r[0])+' <i style="font-style:normal;color:var(--ac);font-size:.78rem;margin-left:4px">'+esc(r[1])+'</i></b><span>'+esc(r[2])+'</span></div>'}).join("")+'<p class="sub small" style="margin:6px 2px 0">'+esc(R.locnote)+'</p>';
+  h+='<h4>통증 점수 (NRS 0~10)</h4>'+R.nrs.map(function(r){return '<div class="std"><b>'+esc(r[0])+'점</b><span>'+esc(r[1])+'</span></div>'}).join("");
+  h+='<h4>측정 실수 줄이기</h4><ul>'+R.tips.map(function(t){return "<li>"+esc(t)+"</li>"}).join("")+'</ul>';
+  h+='<h4>현장 약자</h4><div class="jar">'+R.abbr.map(function(a){return '<span class="pill"><b>'+esc(a[0])+'</b>&nbsp;'+esc(a[1])+'</span>'}).join("")+'</div>';
+  return h+'</div></details>';
+}
+
+/* ===== 학원 자료 요약 (학원 기준) ===== */
+function hl(t){return esc(t).replace(/⟦/g,'<mark class="hl">').replace(/⟧/g,'</mark>')}
+var ACARD=[
+ {t:"활력징후 (V/S) — 정의·측정·기록",tag:"V/S",svg:"bp",secs:[
+  {h:"뜻",ul:["Vital = ⟦필수적인, 생명 유지와 관련된⟧ / Sign = ⟦징후, 조짐, 신호, 표시⟧","일명 Vital-sign check (⟦바이탈 싸인 체크⟧)","⟦신체상태를 평가하는 건강지표 4가지⟧ — 혈압(BP)·체온(T)·맥박(P)·호흡(R). ⟦건강상태⟧ 변화를 나타냄","목적: 신체기능의 이상 상태를 파악해 질병의 진단과 치료에 도움을 주기 위함","간호학대사전 설명: 사망의 직접 원인은 심장과 대뇌의 기능 정지. 사람이 살아 있는 한 체온을 유지하고 호흡하고 심장이 뛰며 의식상태에 맞는 뇌파 패턴을 보이는데, 이 특징을 활력징후라 함"]},
+  {h:"4가지",rows:[["BP","Blood Pressure 혈압"],["BT or T","temperature 체온"],["P","Pulse 맥박"],["R","Respiration 호흡"]]},
+  {h:"측정이 필요한 경우 (7가지)",ul:["의료기관에 입원했을 때","의사의 지시에 의한 정규적인 절차로 되어 있을 때","외래 진료소나 건강관리 진료소를 방문했을 때","⟦모든 수술의 전과 후⟧","위험한 진단적 검사 전과 후","심맥관 및 호흡기능에 영향을 주는 약물 투여 전과 후","⟦전신적 신체 상태가 갑자기 나빠질 때⟧ (예: '느낌이 이상하다', '전과는 다르다')"]},
+  {h:"기록의 예",say:"V/S (BP-P-R-T) : 120/80-88-20-36.5℃\n또는\nBP : 120/80\nTPR : 36.5℃-88-20"}]},
+ {t:"혈압 BP — 개념과 정상·비정상",tag:"BP",secs:[
+  {h:"뜻",ul:["심장에서의 압력으로 혈액이 박동되어 ⟦혈관벽에 미치는 힘⟧ (혈관 속을 흐르는 혈액의 압력)","⟦압력단위: mmHg⟧ (⟦밀리미터 머큐리⟧). 1mmHg = 수은기둥을 1mm 밀어 올릴 수 있는 압력","보통 동맥, 특히 상완동맥의 혈압을 가리킴. 맥박의 변동이 있어 심장 수축기에 가장 높고(최고혈압) 이완기에 가장 낮음","혈압은 심신상태(운동·수면·식사·호흡 등)와 체위에 따라 변화함","청년 남자의 최고혈압은 120mmHg 전후, 연령과 함께 다소 높아짐. 여자는 남자보다 약간 낮음. 본인 연령에 90 또는 100을 더한 것이 대략의 최고혈압"]},
+  {h:"정상·비정상 (자료)",rows:[["normal-range","120/80 (±20) = 140/60 mmHg 사이"],["수축기 N","⟦140~100⟧ mmHg"],["이완기 N","⟦100~60⟧ mmHg"],["abnormal 고혈압","⟦140 이상⟧ hypertension · 표기 HT(+), HTN(+)"],["abnormal 저혈압","⟦90 이하⟧ low blood pressure = hypotension"]],note:"⚠ 자료 내 불일치: 같은 자료에서 정상 120/80, 전단계 120/80~139/89, 저혈압 90 이하(앞쪽)와 100/60 이하(저혈압 쪽)가 섞여 있어요. 선생님께 어느 기준인지 확인하세요."},
+  {h:"수축기 혈압 (systolic pressure) = 최대혈압 = 최고혈압",ul:["심장이 수축해서 강한 힘으로 혈액을 동맥에 보낼 때의 혈관 내압","측진법보다 청진법이 일반적. 만세트(커프)를 감은 팔의 상완동맥에서, 압을 충분히 올려 소리가 없는 상태에서 압을 내리기 시작해 ⟦날카로운 소리가 들리기 시작할 때⟧ 혈압계가 가리키는 숫자가 수축기 혈압 (스완 Swan의 제1점)","수축기 혈압은 나이가 많을수록 증가하는 경향"]},
+  {h:"확장기(이완기) 혈압 (diastolic pressure) = 최소혈압 = 최저혈압",ul:["확장기의 동맥 혈압. 보통 그 최소치","좌심실이 수축할 때 높아지고 이완할 때 낮아지며 파동 모양을 그림. 좌심실 수축으로 가장 높아진 순간의 압력이 수축기, 이완으로 가장 낮아진 순간의 압력이 이완기","말초저항이 증대하면 이완기 혈압도 수축기와 함께 상승하지만, 동맥경화에서는 수축기는 상승하고 이완기는 오히려 하강"]},
+  {h:"맥박 P · 호흡 R",rows:[["맥박","말초동맥에서 촉지되는 혈관의 박동. 정상 60~100회/분"],["빈맥","100회 이상 tachycardia"],["서맥","60회 이하 bradycardia"],["부정맥","리듬과 강도가 불규칙할 때 arrhythmia"],["호흡","대기와 혈액, 혈액과 세포 사이에 가스를 교환하는 기전. 정상 12~20회/분"],["빈호흡","24회 이상 tachypnea"],["서호흡","10~12회 이하 bradypnea"]],note:"호흡곤란(dyspnea): 힘을 쓰지 않아도 숨쉬기가 어렵거나 숨쉬는 데 고통을 느끼는 상태. 일반인구의 약 20%가 호소하며, 환자가 '숨쉬기 어렵다·불편하다·숨이 차다'로 표현하는 주관적 증상이고, 객관적 소견인 빈호흡·과호흡(hyperpnea)과는 구분됨."}]},
+ {t:"체온 BT — 표·측정법·주의",tag:"BT",svg:"bt",secs:[
+  {h:"뜻",ul:["인체에서 생산되는 열과 외부환경으로 소실되는 열 사이의 차이"]},
+  {h:"종류별 (표)",rows:[["구강 체온","36.6~37.5℃ · 3~5분"],["직장 체온","37.6℃ · 2~3분"],["액와 체온","36.4℃ · 8~10분"],["고막 체온","37℃"]],note:"표에는 측정시간 칸이 3개만 있어 어느 체온에 해당하는지 줄이 어긋나 보여요. 위 시간은 표의 위쪽부터 순서대로 옮긴 것이니 선생님께 확인하세요."},
+  {h:"측정법",ul:["기본적으로 전자체온계로 액와(겨드랑이)에서 측정. 기타 고막체온계, 이마체온계 사용 가능","기기별 정상: 액와 체온계 36.0~37.0℃ / 고막 체온계 35.8~38.0℃ / 이마 체온계 36.0~37.0℃","(자료의 기기 예: 액와 Welch Allyn Suretemp plus, 한우리상사 IVAC2080 / 고막 BRAUN IRT 4520·4020 / 이마 HuBDIC ThermoFinder)","준비물: 전자체온계, 알코올솜, 휴지나 타월"]},
+  {h:"체온 측정 시 주의할 점",ul:["액와 체온은 휴지나 타월로 겨드랑이를 두드려서 건조시킨다","이마체온은 이마에서 2~3cm 떨어져서 start 버튼을 누른다","이마에서 측정이 불가할 경우 귀 뒤에서 측정한다","고막체온계에서 error 메시지가 뜨는 경우: 렌즈에 필터가 부착되어 있음 / 외부온도가 적정 온도(10~40℃) 밖에 있음 (HI=매우 높음, LO=매우 낮음) / 건전지 수명이 다한 경우"]}]},
+ {t:"고혈압 (hypertension)",tag:"BP",secs:[
+  {h:"정의·특징",ul:["18세 이상 성인에서 ⟦수축기 혈압 140mmHg 이상⟧ 이거나 ⟦이완기 혈압 90mmHg 이상⟧","혈압은 혈관 속을 흐르는 혈액의 압력. 일반적으로 말하는 혈압은 ⟦팔의 동맥에서 잰 동맥압⟧","우리나라 성인의 약 30% 이상에서 발견되는 아주 흔한 병","관상동맥질환, 뇌졸중, 신부전 등 전신에 다양한 합병증","대개 증상이 없어 재 보기 전까지 진단이 안 되고, 진단되어도 치료 필요성을 못 느끼는 경우가 많아 '침묵의 살인자'라고 부름 (2009 국민건강영양조사: 30세 이상 유병률 30.3%, 인지율 58.8%, 치료율 53.0%, 조절률 30.1%)"]},
+  {h:"원인",ul:["1차성(본태성): 뚜렷한 외부 원인 없이 발생. 전체의 90~95% 이상, 대개 나이 들면서 증가, 유전 경향 강함, 소금 섭취가 많은 지역에서 증가","2차성: 다른 병이 원인. 신장질환·부신 종양·일부 선천성 심장질환 등. 일부 약물(피임약·항울혈제·진통제·코카인·암페타민)도 원인. 전체의 5~10%, 갑자기 나타나고 혈압도 더 높은 경향"]},
+  {h:"위험인자",ul:["조절할 수 없는 것: 나이(많을수록 위험↑), 가족력","조절할 수 있는 것:","· 비만: 체중이 늘수록 고혈압 가능성↑","· 활동 감소: 활동이 적을수록 가능성↑","· 흡연: 혈관을 수축시키고 혈전(핏덩어리) 위험↑ → 고혈압 환자는 절대 금연","· 염분 섭취: 삼투압 작용으로 혈액량↑ → 혈압↑","· 스트레스: 일시적으로 혈압↑. 과식·흡연·음주로 풀면 오히려 혈압↑"]},
+  {h:"약물치료 — 항고혈압 약 9가지",rows:[["1) 이뇨제 (Thiazide diuretics)","신장에서 나트륨·수분을 빼 혈액량 감소. 1차약제이자 심부전 예방에도 중요"],["2) 베타 차단제","심박동을 느리게 해 심장 부하 감소. 이뇨제와 함께 쓰면 더 효과적"],["3) ACE 억제제 (안지오텐신 전환효소)","혈관 수축 물질 형성을 차단해 혈관 이완. 관상동맥질환·심부전·신부전 환자에 유용"],["4) ARB (안지오텐신 II 수용체 차단제)","혈관 수축 물질의 작용을 차단해 혈관 이완. 관상동맥질환·심부전·신부전에 유용"],["5) 칼슘 채널 차단제","혈관벽 평활근을 이완하고 일부는 심박수도 느리게 함. ⟦자몽 주스와 같이 먹지 않기⟧ (혈중 농도↑로 부작용 위험)"],["6) 레닌 억제제","레닌(신장에서 만드는 효소, 혈압 상승 기전의 시작)의 능력을 약화"],["7) 알파 차단제","혈관에 작용하는 신경 자극을 줄여 혈관 수축물질의 작용을 낮춤"],["8) 알파-베타 차단제","신경 자극 감소 + 심박수 감소로 수축 시 혈관을 통과하는 혈액량 감소"],["9) 혈관 확장제","동맥벽 근육에 직접 작용해 혈관의 수축을 방지"]],note:"혈압이 잘 조절되면 심혈관계 질환 위험을 줄이려고 아스피린을 처방하기도 함. 앞의 약 조합으로도 목표치까지 안 내려가면 다른 약도 처방할 수 있음. 항고혈압 약은 오랜 기간 효능과 안전성이 입증되어, 부작용 위험보다 사용 이익이 훨씬 크고 실제로 부작용을 호소하는 환자는 매우 적음.\n1기 이상(140/90 이상)은 생활습관 교정과 약물치료를 동시에 시작. 2기(160/100 이상)는 2가지 이상 약물을 같이 쓰기도 함. 약 반응은 사람마다 달라 맞는 처방을 찾는 데 여러 번 시도가 필요할 수 있음."},
+  {h:"항고혈압 약 부작용",ul:["이뇨제: 칼륨 감소로 무기력·다리경련·피로. 칼륨이 든 음식이 도움. 드물게 통풍, 당뇨 환자 혈당 상승(약·식사·인슐린 조절로 교정), 발기부전","베타 차단제: 불면, 수족냉증, 피곤, 우울, 서맥, 천식 증상, 발기부전. 당뇨로 인슐린 치료 중이면 반응을 잘 살필 것","ACE 억제제: 만성적인 마른기침, 피부 발진, 미각소실","ARB: 어지럼증","칼슘 채널 차단제: 가슴 두근거림(심계항진), 발목 부종, 변비, 두통, 어지럼증"]},
+  {h:"단계별 치료",rows:[["고혈압 전단계","120/80~139/89. 약물은 보통 불필요, 생활습관 교정. 당뇨·신장질환·심장질환이 있으면 이뇨제 등 필요"],["1단계","140/90~159/99. 이 단계부터 약물요법 + 생활습관 교정"],["2단계","160/100 이상 (두 수치 중 하나만 넘어도). 합병증을 막기 위해 즉시 약물 치료"],["고립성 수축기 고혈압","수축기만 높은 경우. 특히 60세 이상 노인에서 흔함. 약물복용 권장"]]},
+  {h:"전단계 생활습관 5가지",ul:["금연","건강한 식습관: 과일·야채, 저지방 유제품, 저염분 식사","적정 체중 유지","매일 중등도 강도로 30분 정도 운동","날마다의 음주는 삼가기"]},
+  {h:"다른 질환이 동반된 고혈압 (더 엄격한 혈압조절)",ul:["⟦대표적인 질환들⟧: 심부전 · 심장발작(협심증·심근경색) 과거력 · 관상동맥질환 고위험군 · 좌심실 비대 · 당뇨 · 만성 신질환 · 뇌졸중 과거력","고혈압 자체도 위 질환들의 위험인자라, 한 가지 이상 있으면서 혈압도 높으면 치명적 합병증 위험이 더 높아짐"]}]},
+ {t:"저혈압 (low blood pressure)",tag:"BP",secs:[
+  {h:"정의",ul:["혈압계로 전완동맥 혈압을 쟀을 때 ⟦정상(수축기 120, 이완기 80)보다 낮게 나오는 것⟧","⟦수축기 100mmHg 이하, 이완기 60mmHg 이하⟧ 범위여도 별다른 이상이 없는 경우가 대부분","정도가 심하면 실신을 일으키기도 함. 어지럽거나 기운이 없고 쉽게 피곤하면 빈혈·저혈압을 의심하나, 검사해 보면 정상인 경우도 있음"]},
+  {h:"증상",ul:["가장 흔한 증상: 현기증, 두통. 전신 무기력을 호소하는 경우 많음","불면증, 서맥(맥박이 서서히 뜀), 변비를 수반하기도","심하면 시력장애, 구역질, 실신"]},
+  {h:"3가지 분류",rows:[["증후성(속발성)","심장 질환·내분비질환 등 기저 원인 질환이 있을 때"],["본태성","심혈관계에 병적 증상 없고 뚜렷한 원인 없음. 일반적으로 '저혈압'이라고 하면 이 형태"],["⟦기립성⟧","누웠다 일어날 때, 오래 서 있을 때 혈액이 중력에 의해 하반신에 모여 심장으로 들어가는 혈액이 줄어듦. 이때 신경반사 기구에 장애가 있으면 발생"]]},
+  {h:"기립성 저혈압",ul:["⟦대표적인 예⟧: 아침에 잠자리에서 갑자기 일어날 때, 장시간 서 있을 때, 화장실에서 소변·대변을 보다가 갑자기 속이 메스껍고 어지럽고 온몸에 힘이 빠지면서 앞이 캄캄해 쓰러짐","의식을 잃는 기간은 대개 수 초 ~ 수 분, 의식이 돌아오면 다른 증상도 사라짐","증상이 나타나면 옆으로 누워 안정을 취하면 대부분 간단히 회복"]},
+  {h:"치료",ul:["속발성·쇼크와 관련된 저혈압은 ⟦원인을 찾아 치료⟧하는 것이 가장 중요. 심하면 수액 요법으로 체액 보충, 혈압을 높이는 약물(교감신경 자극제), 순환 호르몬제, 혈압 조절제 사용","본태성 저혈압은 고혈압과 달리 시간이 지나도 나쁜 영향이나 합병증이 거의 없음 → 특별한 불편이 없으면 일부러 혈압을 높일 필요 없음","생활이 어려울 정도로 기운이 없으면 고칼로리·고단백 식이 권장. 적당한 운동, 충분한 수면, 규칙적 식사, 원활한 통변"]},
+  {h:"기립성 저혈압 예방 10가지",ul:["식사 시 위장 장애가 없는 범위에서 염분과 수분(하루 2~2.5리터) 충분히 섭취","식사를 규칙적으로, 칼로리가 부족하지 않게, 3대 영양소와 비타민·미네랄도 충분히","저혈압을 일으킬 수 있는 이뇨제·혈관확장제·안정제 복용은 가능한 한 금함","술은 혈관을 확장시키므로 금주","취침 시 머리를 15~20도 이상 올린 상태로 잔다","아침에 갑작스럽게 일어나지 말고, 깬 뒤 수 분간 침대에 걸터앉았다가 서서히 일어남","뜨거운 물로 오랫동안 샤워하거나 장시간 서 있는 것은 좋지 않음","장시간 서 있을 때는 다리에 정맥혈이 모이는 것을 막기 위해 탄력 스타킹 착용","규칙적이고 꾸준한 운동. 과격하거나 심한 운동은 피함","쓰러질 것 같은 증상이 있으면 그 자리에서 앉거나 눕기. 증상이 없어져도 바로 일어나지 말고 충분히 안정 후 서서히 일어남. 재발이 계속되면 담당 의사와 상의"]},
+  {h:"저혈압 관련 질병 요약",ul:["심장 기능·혈관 이상: 혈류장애, 심장근육 질환, 부정맥, 전도 장애, 판막증, 좌심실 기능장애, 심근염, 심낭염, 심막염, 대동맥 협착, 정맥 폐색","대사성·내분비 질환: 당뇨, 애디슨병, 점액수종, 전해질 이상, 염분 소실 신변증, 요붕증, 부신피질 부전, 저알도스테론 혈증, 크롬친화세포증, 심한 칼륨 소실","혈관 및 신경계 질환: 다발성 경화증, 근위축성 측색경화증, 당뇨병성 신경증, 자율신경계 이상 파킨슨 병","혈관 내 용적 부족: 출혈, 화상, 구토·설사, 패혈증, 감염증, 독극물 중독, 신경성 식욕부진에 의한 영양 실조","정맥 내 저류: 알코올 섭취, 내장 혈관의 식후 혈관 확장, 골격근 혈관의 확장과 동반된 왕성한 운동, 고온 환경, 뜨거운 물 샤워나 목욕, 장시간 옆으로 누워있거나 서 있는 경우"]}]},
+ {t:"소독 · 멸균",tag:"감염관리",secs:[
+  {h:"용어 구분",rows:[["세척","눈에 보이는 모든 먼지·얼룩 등 이물질을 제거"],["소독 disinfection","병을 유발하는 병원성균을 파괴하는 비교적 약한 살균과정 (⟦아포 제외⟧)"],["멸균 sterilization","병원성균 및 비병원성균을 완전히 파괴 (⟦아포 포함⟧)"],["오염 contamination","멸균된 상태가 파괴되어 더러워진 상태. 균이 증식된 상태는 아님"],["감염 infection","⟦숙주⟧ 내에 균이 침입하여 증식한 상태"]]},
+  {h:"고압증기멸균법 (Autoclaving) — 물리적 멸균",ul:["증기를 압축하여 그 습열로 기재를 멸균","⟦가장 효과적이며⟧, 독성이 없고, 경제적","일반적으로 ⟦120~130℃에서 15분간 소독하고, 15분간 건조⟧","⟦열에 약한 플라스틱, 고무제품, 내시경⟧ 등은 부적합. 부식되기 쉬운 제품이나 예리한 칼날 등은 무뎌짐","내부에 넣을 때 너무 차곡차곡 쌓지 않기. 건조 물품이 든 통은 뚜껑을 열어 증기투과 용이하게","멸균 여부 확인: 표시 테이프(Indicator tape)를 소독 물품의 겉포에 부착, 유효기간은 대개 2주"]},
+  {h:"E.O. 가스 멸균법 (Ethylene Oxide) — 화학적",ul:["45~55℃에서 1시간 30분~2시간 소독하고, 12시간 동안 상온에 둠","열에 약한 물품 멸균 (플라스틱, 고무, 각종 카테터, 내시경)","구멍이 있는 모든 물질을 완전히 투과","특수하고 비싼 기계 필요","가스 값이 비싸고 인체에 유해"]},
+  {h:"자비소독 (boiling disinfection)",ul:["끓는 물속에 넣어 소독하는 것. 100℃ 이상으로는 올라가지 않으므로 균 전부를 사멸시키는 것은 불가능"]}]},
+ {t:"드레싱 카트 (Dressing-cart)",tag:"드레싱",secs:[
+  {h:"정의·목적",ul:["정의: 상처를 깨끗하게 하고 소독, 약물처치 후 거즈·붕대로 상처를 보호하는 것 → 상처 치유 촉진","목적: 감염 & 출혈 방지, 습도 제공, 분비물 흡수, 상처 보호"]},
+  {h:"소독약",rows:[["H2O2 (과산화수소수)","무색. 상처에 접촉하면 즉시 분해되며 소독작용. 피부를 자극하지 않음. 균 성장 억제"],["Betadine","황갈색 액체. 외용 살균소독제"],["Alcohol","주사 시 피부소독. 휘발성·인화성이 있어 취급 주의. 70~75%에서 소독력이 가장 강함"],["Boric-acid","붕산 20g + 멸균증류수 1000ml. 자극성이 적고 약한 살균력·항곰팡이 작용. 건강한 피부에서는 거의 흡수되지 않으나 화상피부·습진 등 개방성 상처에 용이"],["Povidone","기구소독 및 광범위 피부소독에 이용. 자극성으로 개방성 상처에는 부적합"]]},
+  {h:"도구·재료",rows:[["long Forcep-Jar","드레싱 도구, 멸균된 볼·거즈를 꺼낼 때"],["cut scissor","hemovac 제거 시 culture tube에 일부 잘라 넣을 때"],["Irris scissor","안과나 성형외과에서 사용하는 가위(일반 scissor보다 작음) — cut scissor 없을 때"],["Mosquito","소독볼을 잡을 때, Forcep 대신 폴리줄 잡을 때"],["Kelly","Mosquito보다 입꼬리가 긴 것"],["Gauze","2x2, 2x2 Y, 4x4, 4x8 (⟦1 inch => 2.5cm⟧)"],["Pus pan","곡반. 드레싱할 때 오염물 모으는 것"],["Elastic Bandage","EB. 탄력붕대"],["Plaster","반창고. EB 고정 시 사용"],["Stapler","hemovac 제거 시 구멍 메울 때 (hemo=혈액, vac=vacuum 진공)"],["Remover","Stapler 제거 시 사용"],["mess","조직을 절개하거나 절제하기 위해 사용하는 외과용 칼 (필요시 실밥 제거 시 사용)"],["Roll Cotton","(원본 설명 없음)"],["Steri-Strip","살이 벌어지지 않게 붙여주는 것"],["Fix roll","고정시키는 테이프 (드레싱 시 거즈 고정에 사용)"],["culture tube","상처부위 및 수술 후 필요시 검체물 세균 배양을 위해 검체물을 담는 튜브"]]}]},
+ {t:"기구 (수술·처치 도구)",tag:"기구",secs:[
+  {h:"칼·가위",rows:[["knife or mess","조직을 절개하거나 절제. scalpel과 blade로 구성"],["Metzenbaum","조직을 박리하는 가위. 가볍고 가위날이 얇으며 날 끝이 부드러움"],["cutting","Doctor's or Nurse's scissor. 봉합사나 딱딱한 물체를 자름"],["iris","성형외과나 안과에서 주로 사용"]]},
+  {h:"집게 (forceps)",rows:[["tooth","끝에 이빨이 있어 조직이 빠지는 것을 막음. 조직 손상 위험이 있어 장이나 혈관 등을 잡으면 안 됨"],["smooth","이빨 없이 옆으로 홈이 있어 조직이 빠지는 것을 막음. 부드러운 조직을 잡을 때"],["sponge-holding","끝이 큰 둥근 모양. cotton ball이나 거즈를 잡을 때"],["Mosquito","straight·curved 두 종류. fascia를 고정"],["kelly","straight·curved 두 종류. 지침기·지혈기·핀셋 등 다양한 용도"],["Kocher","straight·curved 두 종류. 잡는 힘이 강해 fascia 등을 잡아당길 때"],["allis","fascia를 잡거나 피하지방을 잡아서 당길 때"],["tissue","조직을 잡을 때"],["spring","(원본 설명 없음)"],["Towel clamp","수술포 등을 고정할 때"],["hemostatic","혈관을 잡거나 조직을 잡아서 지혈할 때. 크기와 끝 모양이 여러 가지 (straight, curved, right angle 등)"]]},
+  {h:"그 밖의 도구",rows:[["suction tip","상처나 강에서 분비물을 흡입해내기 위해"],["retractor (self / retractor)","상처 또는 강을 벌리거나 수술부위에 넓게 노출. 조직을 지지하거나 들어 올리고 견인"],["hook","(원본 설명 없음)"],["saw","뼈를 자를 때"],["bovie","전기적으로 cutting, coagulation 하는 수술도구. 지혈이나 조직을 자를 때 사용, 수술에 따라 수치는 다르게 조절. 절개: 높은 열로 표피 수분을 흡수해 절개 / 응고(지혈): 낮은 저진동 출력으로 불꽃을 발생시켜 출혈부위를 태움"],["drill","드릴·천공기. 뼈조직·치아조직 같은 단단한 조직에 구멍을 뚫음"],["곡반 · bowl · tray","그릇류"],["Mayo stand · table · dressing cart","받침대·카트류"]]}]},
+ {t:"수술명 8가지",tag:"수술",secs:[{h:"원본 설명",rows:[["OLM","Open Lumbar Microsurgery Discectomy — 미세현미경 디스크 제거술. 튀어나온 디스크(추간판)를 제거하는 가장 보편적인 수술. 피부를 최소한으로 절개, 현미경으로 수술부위를 확대해 신경을 압박하는 탈출된 디스크·인대를 제거. 전신마취"],["IDET","Intra Discal Electrothermal Therapy — 고주파 열 치료술. 국소마취 후 절개 없이 고주파 바늘을 병든 디스크 내부에 삽입, 균열 부위를 감싼 후 90℃ 정도의 고주파열을 5~10분 가량 가해 이상 신경을 끊어 통증을 없애고 디스크를 수축시켜 일부 복원"],["VP","Vertebro Plasty — 척추성형술. 바늘이 들어갈 피부 부위만 국소마취. 바늘을 척추 속으로 삽입하고 골시멘트를 주입, 수분 이내 딱딱하게 굳어져 부러진 척추뼈를 지탱"],["Kypho","Kypho Plasty — 풍선척추성형술. 국소마취 상태에서 주저앉은 척추뼈에 가는 바늘로 풍선을 넣고 부풀려 공기주머니를 만듦. 풍선은 타이어의 10배 이상 압력으로 주저앉은 척추뼈를 효과적으로 폄"],["NP","Neuro Plasty — 신경/수핵 성형술. 척추뼈 사이 구멍을 통해 경막외강에 1mm 초소형 카테터를 삽입, 통증의 원인 부위를 찾아 특수약물을 주입하는 시술"],["PENP","Percutaneous Epidural Neuro Plasty — 경피적 경막외강 신경성형술. 원본 설명: 척추압박골절 치료. 국소마취 후 압박골절 뼈에 가는 바늘을 삽입해 인공 뼈시멘트를 주입, 뼈를 단단히 굳혀 안정성 보강"],["PLIF","Posterior Lumbar Interbody Fusion — 후요부 체내 융합. 척추 중심선을 따라 크게 절개, 근육을 박리해 척추체 노출, 나사못을 고정하면서 후방 척추뼈를 제거하고 디스크 제거 후 인공디스크 삽입"],["TDR","Total Disc Replacement — 인공디스크치환술. 기능 못 하는 디스크를 제거하고 인체 디스크 움직임과 유사한 인공디스크로 대체·고정해 척추의 원래 기능 수행. Cervical-TDR: 경추부 인공디스크 치환술"]],note:"⚠ PENP 설명은 VP·Kypho와 같은 압박골절 시멘트 내용이라 PENP 본래 설명(경막외강 신경성형술)과 다를 수 있어요. 선생님께 확인하세요."}]},
+ {t:"마취 종류와 간호",tag:"S/A·G/A·L/A",secs:[
+  {h:"① 척추마취 S/A (Spinal Anesthesia)",ul:["척추에 바늘을 이용해 하반신만 마취하는 경우","자세: ⟦배게 없이 평평하게 눕는 자세⟧ (두통예방). 마취 후 두통은 뇌척수액이 빠져나와 생긴 증상. 보통 8~12시간 유지, 24시간 안정하면 더 안전. 두통이 발생하면 평평한 자세 유지, 적당한 수분공급, 조용한 환경 유지","금식: 위장관 연동운동이 정상으로 돌아오지 않으면 음식을 통과하지 못함 → 가스배출 여부 확인 후 의사 보고 후 물·음식 섭취 가능","심호흡: 과·소 호흡을 예방 (폐렴 및 합병증 예방)","배뇨: 수술 후 8시간 이내에 배뇨를 못하면 간호사에게 바로 알림. 못할 시 단순도뇨 및 필요시 장기도뇨로 배뇨를 도와줌 (수술환자는 수술실에서 소변줄 Foley catheter를 끼고 병실로 온다)"]},
+  {h:"② 전신마취 G/A (General Anesthesia)",ul:["일시적으로 중추신경을 억제하여 온몸의 감각이나 의식을 마비","금식: 위장관 연동운동이 정상으로 돌아오지 않으면 음식물이 통과하지 못하므로 금식 (구토, 복통). 연동운동은 가스배출로 확인","심호흡과 기침: 심호흡=폐를 최대한 확장시키기 위함 / 기침=분비물을 폐로부터 제거하기 위함 (가래는 다 뱉기). 폐렴과 과소호흡 예방","배뇨: 수술 후 8시간 이내에 배뇨를 못하면 간호사에게 바로 알림 (단순도뇨·장기도뇨, 소변줄 Foley)"]},
+  {h:"③ 국소마취 L/A (Local Anesthesia)",ul:["환자의 의식이 깨어 있는 상태에서 원하는 신체 부위의 통증만을 없애는 마취 방법","종류: ⟦표면 마취⟧, 침윤 마취, 팽창 마취, 주위 마취, ⟦말초신경 차단, 신경총 차단, 정맥 마취⟧","소요시간: 대부분 30분 정도 (마취별로 다름)","⟦주의사항: 시술 시 움직이지 않도록 주의할 것⟧"],note:"⚠ 원본에는 국소마취가 'G/A (Local/Anesthesia)'로 적혀 있어요. G/A는 전신마취라 L/A의 오타로 보여요 (선생님께 확인)."}]},
+ {t:"수액 (Fluid) — 구분·성분",tag:"수액",svg:"fl",secs:[
+  {h:"수액이란",ul:["환자에게 비경구적으로 수분과 포도당, 아미노산 등 인체에 영양소를 위를 거치지 않고 우리 몸에 필요한 영양을 정맥 내에 점적하거나 피하주사하는 치료법, 또는 그 인공용액","유통기한이 하루라도 지난 수액은 변질되었을 가능성이 있고 혈관을 통해 주입되므로 알레르기 반응 및 쇼크 등 부작용이 생길 수 있으니 필히 폐기"]},
+  {h:"3가지",rows:[["기초수액","활동하기 위한 최소한의 영양분인 수분, 전해질, 당을 보급. 대표: ⟦생리식염수와 포도당 수액⟧"],["영양수액","장기간 드시지 못한 환자에게 아미노산·지질·단백질·비타민·무기질 등을 공급. 대표: ⟦분지 아미노산 수액 (헤파비아, 새로나민, 뉴트리헥스 등)⟧"],["특수수액","수술 등 특수한 상황에 사용. 대표: ⟦혈관을 씻고 소독해주는 관류액과 혈액양을 유지시켜주는 혈장증량제⟧"]]},
+  {h:"종류·성분 (약자 표)",rows:[["NS","Normal saline — 염화나트륨"],["DS","Dextrose saline — 포도당 + 염화나트륨"],["DW","Dextrose water — 포도당 (5% 10% 50%)"],["HS","Hartmann solution (하트만 솔루션/핫솔) — 염화나트륨 + 염화칼륨 + 염화칼슘 + 락트산나트륨"],["HD","Hartmann Dextrose (하트만 덱스/핫덱) — HS용액 + 포도당"],["FS","Patimasol (파티마솔) — 염화나트륨 + 염화칼륨 + 락트산나트륨 + 포도당"],["헤파비아 · 새로나민","분지 아미노산 영양수액 250ml"],["큐프론","살균성 항균제 200ml (원본 표기 그대로)"],["Mannitol","osmotic diuretics. 두개내압 강하, 안내압 강하"],["Albumin","저알부민혈증, 출혈성 쇼크"]]},
+  {h:"식염수 약자의 원어",rows:[["D","dextrose 포도당"],["S","saline 염분을 함유"],["H","hartman or half 나트륨 염을 물에 녹인 용액"],["W","water 증류수"],["N","normal 일반적인"],["Na","sodium 나트륨"],["K","potassium 포타슘·칼륨"]]}]},
+ {t:"수액 종류별 상세 (원본 요약)",tag:"수액",secs:[
+  {h:"1. Normal Saline (N/S) 0.9%, 0.45%",ul:["1L에 염화나트륨 9g이 든 등장성 용액 → ⟦당뇨환자, 응급실⟧에서 잘 사용","성분: Sodium Chloride 9mg (원본 표기)","효능: 수분전해질 결핍 시 보충(나트륨·염소 결핍), 주사제 용액의 희석, 특히 DM 환자에게 많이 사용(당 포함 안 됨)","용량·용법(원본): 20~1000ml를 피하주사, 정맥주사, 점적정주 또는 직장에 주입","부작용: 고나트륨혈증, 울혈성 심부전, 부종 등"]},
+  {h:"2. Dextrose water (D/W)",ul:["성분: Dextrose 용액(포도당)","효능 5% D/W: 탈수증(특히 수분결핍 시 수분공급), 주사제 용액의 희석","효능 10% D/W: 고칼륨혈증, 순환허탈, 저혈당 시 에너지 보급, 심질환, 그 외 수분·에너지 보급, 약·독물 중독 시, 뇌부종, Shock","용법(원본): 5%는 성인 1회 500~1000ml IV / 10%는 성인 1회 20~500ml IV. 점적정맥주사 속도는 포도당으로서 시간당 0.5g/kg 이하","금기: 저장성 탈수증, 고혈당, 산증, 저칼륨혈증, 고삼투압성 혼수, 내당불내증(고혈당·신장 손상 가능), 무뇨증, 간성혼수 환자","부작용: 대량급속 투여 시 전해질 상실, 신중히 투여. 권장용량 초과 시 bilirubin·lactate 수치↑. 저칼륨혈증, 고장성혼수, 산증, 탈수, 고삼투압증, 포도당 검출 다뇨증, 열·정맥염·혈전증, 주사부위 증, 요독증","5% DW: 1L에 포도당 50g. 포도당 공급용. 일반적으로 가장 흔히 쓰는 수액, 응급실에서 가장 편하게 달 수 있음. 내과에서도 많이 사용. 싱글 또는 필요한 전해질을 추가 mix","10% DW: 1L에 포도당 100g. 당뇨환자가 저혈당증에 빠지면 10% 수액에 인슐린을 mix하여 사용"]},
+  {h:"3. Hartmann's solution (H/S)",ul:["포도당이 없고 염화나트륨·염화칼슘·염화칼륨 등이 있는 전해질. 응급 시 혈압을 상승시키는 데 도움. 포도당이 없는 것이 H/D와 구분점. 주로 surgery에서 사용","성분: NaCl, CaCl, KCl","효능: 순환혈액량 및 조직액 감소 시 세포외액 보충, 대사성 산증 보정","용법(원본): 보통 성인 1회 500~1000ml 점적 정맥주사. 투여속도는 시간당 300~500ml (분당 75~120방울). 연령·체중·증상에 따라 적절히 증감","금기: 젖산혈증 환자, 수분과다상태 환자, 고나트륨혈증 환자","부작용: 여러 타 약제를 혼합·처방·사용할 때 부작용 가능 → 타약제와의 부작용을 숙지한 후 신중히 투여"]},
+  {h:"4. Dextrose & sodium chloride (D/S)",ul:["성분: 1리터에 포도당 50g, 염화나트륨","효능: 경구투여 불능 및 불충분 시 수분·전해질 보충과 영양공급","부작용: 대량 급속 투여 시 뇌부종, 폐수종, 말초부종, 산혈증","용법(원본): 보통 성인 1회 500~1000ml 점적 정맥주사. 투여속도는 포도당으로서 매시간 체중 kg당 0.5g 이하. 연령·증상에 따라 증감","금기: 과칼륨혈증, 핍뇨, 아디슨병, 중증 열상, 고질소혈증 환자"]},
+  {h:"5. Ringer's Lactated solution",ul:["성분: Hartmann's solution + lactate","효능: 순환 혈액 및 조직간액 감소 시 세포외액 보충, 대사성 산혈증 교정","부작용: 환자의 티아민 소모율이 증가하여 순간적으로 치명적인 결핍을 초래할 수 있음"]},
+  {h:"6. Mannitol",ul:["효능: 수술 중·후, 외상 후의 급성 신부전 예방 및 치료, 약물 중독 시 배설 촉진, 두개내압 강하 및 뇌 용적 축소가 필요한 경우, 안내압 강하가 필요한 경우","용법(원본): 1회 체중 kg당 1~3g을 15%, 20%, 25%액으로 점적 정주 (1일 최대량 200g). 투여속도 100ml/3~10분","금기: 급성 두개 내 혈종 환자, 심한 울혈성 심부전 환자, 심한 탈수 환자, 폐부종, 폐울혈 환자, 대사성 부종 환자, 무뇨 환자","부작용: 흉부압박감, 협심증, 빈맥, 고혈압, 저혈압, 두통, 구역, 구토, 어지러움"]},
+  {h:"7. Dextrose & Hartmann's solution (H/D)",ul:["효능: 순환 혈액량 및 조직간액 감소 시 세포외액 보급, 대사성 산증 보정, 에너지 보급","용법(원본): 1회 500~1000ml 점적 정맥주사. 투여속도는 포도당으로서 0.5g/kg/hr 이하","금기: 젖산혈증 환자","부작용: 대량 급속투여 시 뇌부종, 폐부종, 말초부종 등"]}],note:"⚠ 용량·속도는 자료에 적힌 공부용 숫자예요. 실제 투여는 반드시 처방과 담당 선생님 지시를 따르세요."},
+ {t:"혈당 측정 BST (Blood Sugar Test)",tag:"혈당",secs:[
+  {h:"뜻",ul:["BST 혈당측정 · FBS 공복시 혈당 (fasting blood sugar) → ⟦진단은 혈액검사로 한다⟧","혈당측정기로 공복시와 ⟦식후 2시간을 기준⟧으로 간단하게 잴 수 있음"]},
+  {h:"자료 기준 (본문)",rows:[["공복 정상","⟦109 이하⟧"],["공복 당뇨","⟦126 이상⟧ 이면 당뇨병으로 진단"],["식후 2시간 정상","⟦139 이하⟧"],["식후 2시간 당뇨","⟦200 이상⟧"],["정상수치 (다른 박스)","공복시 80~120mg/dl 사이, 식후 2시간 160~180mg/dl 미만"]],note:"⚠ 자료 내 불일치: 같은 자료에 공복 109 이하 / 80~120 / (건강칼럼) 100 미만이 모두 나와요. 병원은 병원 기준을 따르세요."},
+  {h:"① 저혈당 hypoglycemia : 60mg/dl 이하",ul:["증상: 식은땀, 졸리고 집중력이 떨어지고, 두통, 안절부절, 불면증, 분노, 배고픔, 실신. 혼수상태에 빠질 수도 있음","처치: 빨리 단 것을 섭취하여 당을 보충. 그렇지 않으면 실신하거나 혼수상태, 뇌손상에 사망까지 이를 수 있음. 의식이 없는 경우 응급실로 옮겨 수액으로 포도당 공급"]},
+  {h:"② 고혈당 hyperglycemia : 130mg/dl 이상",ul:["증상: 얼굴이 붉어지고 과호흡 현상, 호흡 시 달콤하고 향긋한 냄새나 아세톤 냄새가 나기 시작, 잦은 소변, 심한 갈증, 구토","처치: 식이요법을 통한 식단 칼로리 조절, 규칙적인 식사, 인스턴트·설탕·과자·술 섭취 자제, 체중조절, 식이섬유 많이 먹기"]},
+  {h:"서울대병원 건강칼럼 요약 (원본에 붙어 있음)",ul:["⟦8시간 동안 금식한 후 채혈⟧해서 정상은 일반적으로 100mg/dL 미만. ⟦126mg/dL 이상으로 상승⟧되어 있으면 당뇨병으로 진단, 그 사이 값은 공복혈당 장애","소변량 많아지고 물을 많이 마시는 등 당뇨병 증상이 있으면 식사 시간과 상관없이 측정한 혈당이 200mg/dL 이상이어도 당뇨병 진단","⟦8시간 이상 금식 후 75g 포도당 용액을 마신 뒤 2시간째 혈당이 200mg/dL 이상⟧이면 당뇨병. 당화혈색소 6.5% 이상도 당뇨병","당뇨병 진단은 한 번의 피검사로 이루어지지 않으며 2회 반복 측정으로 기준을 만족해야 함","⟦정상인의 공복 혈당은 대개 70mg/dL 이하로 떨어지지 않음⟧ (신경·내분비계가 지속적으로 조절). 증상이 있으면서 ⟦혈당 70mg/dL 미만⟧이고 포도당 섭취로 호전되면 저혈당","⟦저혈당 증상: 허기, 식은땀, 불안, 피로, 의식저하⟧ 등. 가끔 전조증상 없이 바로 의식저하가 오기도 함"],note:"⚠ 저혈당 기준이 본문 60 이하 / 칼럼 70 미만으로 달라요."}]}
+];
+var HARD=[
+ [["징후","겉으로 드러나는 몸의 신호"],["건강지표","건강 상태를 숫자로 보는 기준"],["정규적인 절차","늘 정해진 순서대로 하는 일"],["심맥관","심장과 혈관"],["진단적 검사","병명을 알아내려고 하는 검사"],["투여","약을 몸에 넣어 주는 것"],["ex-1 / ex-2","예시 1 / 예시 2"]],
+ [["상완동맥","위팔(어깨~팔꿈치)에 있는 동맥. 혈압 잴 때 여기를 짚음"],["청진법","청진기로 소리를 들어 재는 방법"],["촉진법","손으로 맥을 짚어 재는 방법"],["커프 (만세트)","팔에 감는 혈압계 띠"],["스완 제1점","커프를 풀 때 '톡톡' 소리가 처음 들리는 지점 = 수축기 혈압"],["무음","소리가 안 나는 상태"],["말초저항","몸 끝쪽 혈관이 피 흐름을 막는 정도"],["동맥경화","동맥이 굳고 좁아진 상태"],["체위","몸의 자세 (누움·앉음·섬)"],["촉지","손으로 짚어서 느끼는 것"],["dyspnea","호흡곤란. 숨쉬기 힘들다고 느끼는 것"],["hyperpnea","과호흡. 깊고 빠르게 쉬는 숨"],["arrhythmia","부정맥. 맥이 불규칙하게 뜀"]],
+ [["액와","겨드랑이"],["직장","항문 쪽 장 (직장 체온은 여기서 잼)"],["고막","귀 속의 얇은 막"],["start 버튼","측정 시작 버튼"],["error 메시지","기계가 오류라고 알려 주는 표시"]],
+ [["본태성 (1차성)","특별한 원인 없이 생긴 것"],["2차성","다른 병 때문에 생긴 것"],["유병률","그 병을 가진 사람의 비율"],["심박출량","심장이 1분 동안 내보내는 피의 양"],["관상동맥","심장 근육에 피를 보내는 혈관"],["뇌졸중","뇌혈관이 막히거나 터진 병 (중풍)"],["신부전","콩팥 기능이 떨어진 상태"],["합병증","병 때문에 이어서 생기는 다른 병"],["부신","콩팥 위에 있는 작은 호르몬 기관"],["협심증","가슴이 조이듯 아픈 병"],["심근경색","심장 근육에 피가 안 가서 근육이 상한 병"],["좌심실 비대","심장 왼쪽 방의 근육이 두꺼워짐"],["이뇨제","소변을 많이 나오게 하는 약"],["삼투압","소금이 물을 끌어당기는 힘"],["혈전","혈관 속에서 굳은 피덩어리"],["심계항진","가슴이 두근거림"],["통풍","발가락 등 관절이 붓고 아픈 병"],["발기부전","발기가 잘 안 되는 증상"],["서맥","맥박이 느림 (60회 이하)"],["고립성 수축기 고혈압","아래 혈압은 정상인데 위 혈압만 높은 것"]],
+ [["실신","잠깐 의식을 잃고 쓰러짐"],["현기증","어지러움"],["빈혈","피 속 적혈구가 부족한 상태"],["속발성","다른 병 때문에 생김 (= 증후성)"],["기립성","서거나 일어설 때 생김"],["쇼크","혈압이 크게 떨어져 위험한 상태"],["교감신경 자극제","혈압·맥박을 올려 주는 약"],["탄력 스타킹","다리에 피가 고이지 않게 조여 주는 양말"],["판막증","심장 판막(문)이 잘 안 열리고 닫히는 병"],["심근염 · 심낭염","심장 근육 · 심장 바깥 막의 염증"],["패혈증","균이 피로 퍼져 온몸에 생긴 염증"],["독극물 중독","독성 물질에 의한 중독"]],
+ [["아포","균이 열·소독약을 견디려고 만든 단단한 껍질. 소독으로는 못 없애고 멸균으로 없앰"],["병원성균","병을 일으키는 균"],["숙주","균이 들어와 사는 몸 (사람)"],["유효기간","멸균 상태가 믿을 수 있는 기간"],["내시경","몸속을 보는 가는 카메라 관"],["투과","속까지 통과함"],["상온","실내 온도 정도"],["습열","젖은(수증기) 열"],["기재","도구·물품"],["indicator tape","멸균이 됐는지 색 변화로 알려 주는 표시 테이프"]],
+ [["분비물","상처에서 나오는 진물 등"],["개방성 상처","피부가 열려 있는 상처"],["인화성","불이 붙기 쉬운 성질"],["휘발성","쉽게 날아가는 성질"],["항곰팡이","곰팡이를 막는 작용"],["습진","피부가 붉고 가려운 염증"],["hemovac","수술 후 피·진물을 빼는 배액 장치 (hemo 혈액 + vac 진공)"],["culture tube","세균을 키워 확인하려고 검체를 담는 튜브"],["Forcep-Jar","멸균된 집게(포셉)를 담아 두는 통"],["Pus pan","고름·오염물을 받는 곡반"],["Steri-Strip","봉합 대신 붙이는 가는 테이프"],["Fix roll","거즈를 붙여 고정하는 테이프"],["Plaster","반창고"],["Stapler","피부를 찝어 붙이는 의료용 스테이플러"],["Remover","stapler를 뽑는 도구"]],
+ [["scalpel","메스 (수술칼 손잡이)"],["blade","메스에 끼우는 칼날"],["박리","조직을 떼어 갈라냄"],["절제","잘라 냄"],["봉합사","꿰매는 실"],["fascia","근막. 근육을 감싼 질긴 막"],["지혈","피를 멈추게 함"],["견인","잡아당겨 벌려 둠"],["강","몸속의 비어 있는 공간"],["bovie","전기로 자르고 지지는 수술 기계 (전기 소작기)"],["coagulation","응고. 피를 굳혀 멈춤"],["drill","뼈에 구멍 내는 전동 드릴"],["suction","빨아들여 제거"],["Mayo stand","수술 도구를 올려 두는 이동식 받침대"]],
+ [["디스크 (추간판)","척추뼈 사이 쿠션 역할을 하는 물렁한 판"],["탈출","디스크가 밖으로 튀어나옴"],["인대","뼈와 뼈를 이어 주는 질긴 끈"],["섬유륜","디스크 바깥쪽의 단단한 막"],["경막외강","척추 신경을 싼 막 바깥쪽 공간"],["카테터","몸에 넣는 가는 관"],["골시멘트","뼈를 굳히는 의료용 시멘트"],["압박골절","척추뼈가 눌려 주저앉는 골절"],["경피적","피부를 통해서 (크게 열지 않고)"],["융합","뼈를 붙여 하나로 고정"],["고주파","전기 열을 내는 파장"],["나사못 고정","척추뼈를 금속 나사로 고정"]],
+ [["연동운동","장이 꿈틀거리며 내용물을 내려보내는 움직임"],["가스배출","방귀가 나옴 = 장이 움직인다는 신호"],["도뇨","소변을 관으로 빼냄"],["Foley catheter","소변줄 (방광에 넣어 두는 관)"],["뇌척수액","뇌와 척수를 감싼 맑은 액체"],["중추신경","뇌와 척수"],["침윤","마취약을 조직에 스며들게 주사"],["말초신경","팔다리 등 몸 끝쪽 신경"],["신경총","신경이 모여 있는 덩어리"],["폐렴","폐에 생긴 염증"],["배뇨","소변을 봄"]],
+ [["비경구","입으로 먹지 않고 혈관 등으로"],["점적","한 방울씩 떨어뜨려 넣음"],["전해질","나트륨·칼륨 같은 몸속 염분 성분"],["희석","묽게 함"],["영양수액","못 먹는 환자에게 영양을 주는 수액"],["관류액","혈관·조직을 씻어 내는 액"],["혈장증량제","혈액량을 늘려 주는 액"],["락트산나트륨 (lactate)","몸의 산성도를 맞추는 성분"],["osmotic diuretics","삼투성 이뇨제. 물을 끌어 소변으로 빼는 약"],["두개내압","머리뼈 안의 압력"],["안내압","눈 속 압력"],["저알부민혈증","혈액 속 단백질(알부민)이 부족"],["출혈성 쇼크","피를 많이 흘려 생긴 위험한 상태"]],
+ [["등장성","몸 체액과 농도가 같음"],["울혈성 심부전","심장이 약해 피가 고이는 병"],["핍뇨","소변이 적게 나옴"],["무뇨","소변이 거의 안 나옴"],["산증","몸이 산성 쪽으로 기운 상태"],["젖산혈증","피에 젖산이 많이 쌓임"],["고/저/과 칼륨·나트륨혈증","피 속 칼륨·나트륨이 많거나 적음"],["내당불내증","포도당을 잘 처리하지 못함"],["간성혼수","간 기능 저하로 의식이 흐려짐"],["티아민","비타민 B1"],["아디슨병","부신 기능이 떨어진 병"],["고질소혈증","피에 노폐물이 쌓임"],["순환허탈","혈액순환이 갑자기 무너짐"],["뇌부종 · 폐수종 · 말초부종","뇌 · 폐 · 손발에 물이 참"],["정맥염","정맥에 생긴 염증"],["요독증","콩팥 노폐물이 몸에 쌓임"],["울혈 · 폐울혈","피가 고여 막힘 · 폐에 피가 고임"]],
+ [["공복","굶은 상태"],["당화혈색소","최근 약 3개월 평균 혈당을 보여 주는 검사"],["공복혈당장애","정상보다 높지만 당뇨까진 아닌 상태"],["포도당","혈액 속 당 (몸의 에너지)"],["인슐린","혈당을 낮추는 호르몬"],["내분비계","호르몬을 만드는 기관들"],["아세톤 냄새","혈당이 너무 높을 때 숨에서 나는 시큼·달콤한 냄새"],["과호흡","깊고 빠르게 쉬는 숨"],["혼수","의식이 없어 깨워도 반응 없음"]]
+];
+HARD.forEach(function(l){l.forEach(function(x){ACT.push({cat:"ac",ko:x[0],en:"",ds:""+x[1]+" (어려운 말)",key:"ac:h:"+x[0]})})});
+
+var CORE=[
+ {l:["V/S는 BP·P·R·BT 4가지 — 건강 상태 변화를 보는 지표","측정이 필요한 때 7가지: 입원, 수술 전후, 약물 투여 전후, 몸 상태가 갑자기 나빠질 때 등","기록 순서 BP-P-R-T → 120/80-88-20-36.5℃"],t:"기록은 '혈압-맥박-호흡-체온' 순서로 외우면 쉬워요."},
+ {l:["정상 120/80(±20) = 140/60 사이 / 고혈압 140 이상(HT) / 저혈압 90 이하 ⚠","수축기 = 위 숫자 = 최고혈압 (심장이 수축할 때), 이완기 = 아래 숫자 = 최소혈압","맥박 60~100 · 호흡 12~20 (맥박 100↑ 빈맥, 60↓ 서맥 / 호흡 24↑ 빈호흡)"],t:"'수축=위=최고, 이완=아래=최소'"},
+ {l:["기본은 전자체온계로 액와(겨드랑이)","기기별 정상: 액와 36.0~37.0 · 고막 35.8~38.0 · 이마 36.0~37.0℃","액와는 땀 닦기, 이마는 2~3cm 띄우기, 고막 error면 필터·온도(10~40℃)·건전지 확인"],t:"구강 3~5분 · 직장 2~3분 · 액와 8~10분 (표 순서대로 옮긴 값)"},
+ {l:["수축기 140 이상 또는 이완기 90 이상 (성인)","본태성(1차성) 90~95% / 2차성 5~10%","단계: 전단계 120/80~139/89 · 1단계 140/90~ · 2단계 160/100~","칼슘 채널 차단제는 자몽 주스와 같이 먹지 않기"],t:"증상이 없어서 '침묵의 살인자'"},
+ {l:["수축기 100 이하 · 이완기 60 이하 (저혈압 쪽 기준) ⚠","3가지: 증후성 · 본태성 · 기립성","기립성 = 갑자기 일어날 때 어지러움 → 옆으로 눕거나 앉아 안정"],t:"기립(일어섬) 저혈압 = 일어설 때 어지러운 저혈압"},
+ {l:["소독 = 아포 제외 / 멸균 = 아포까지 완전히","고압증기멸균: 120~130℃ 15분 소독 + 15분 건조 (플라스틱·고무·내시경 부적합)","EO 가스: 45~55℃, 열에 약한 물품, 인체에 유해 / 자비소독은 100℃라 완전 멸균 불가"],t:"소독 < 멸균 (멸균이 더 강함)"},
+ {l:["알코올은 70~75%에서 소독력이 가장 강함","Gauze 규격 2x2 · 2x2 Y · 4x4 · 4x8 (1 inch = 2.5cm)","hemovac 제거에 cut scissor · stapler · remover · culture tube"],t:"hemo = 혈액, vac = 진공"},
+ {l:["tooth 집게는 장·혈관을 잡으면 안 됨 (조직 손상)","Kocher = 잡는 힘 강함, Allis = fascia·피하지방, Kelly · Mosquito = 지혈·고정","bovie = 전기로 절개(높은 열) + 응고(지혈)"],t:"집게 이름은 용도 한 줄과 같이 외우세요."},
+ {l:["OLM = 전신마취, IDET · VP · Kypho = 국소마취","시멘트를 넣는 것: VP · Kypho (Kypho는 풍선 먼저)","TDR = 인공디스크로 교체, PLIF = 나사못 고정 + 융합"],t:"Kypho는 '풍선(공기주머니)'이 키워드"},
+ {l:["S/A(척추마취) 후 평평하게 눕기 — 두통 예방, 8~12시간","G/A(전신마취) 후 심호흡·기침 — 폐렴 예방","마취 후 8시간 안에 소변을 못 보면 간호사에게 바로 알림","L/A(국소마취)는 의식이 깬 상태 — 움직이지 않기 ⚠ 자료엔 G/A로 오기"],t:"S/A = 하반신 / G/A = 전신 / L/A = 부분"},
+ {l:["기초수액 = 생리식염수 · 포도당","영양수액 = 분지 아미노산 (헤파비아 등) / 특수수액 = 관류액 · 혈장증량제","유통기한 지난 수액은 폐기","약자: D 포도당 · S 염분 · W 증류수 · H 하트만 · N 일반"],t:"DS = 포도당 + 식염수, DW = 포도당만"},
+ {l:["NS는 당이 없어서 당뇨 환자에게 많이 씀","HS는 포도당 없음, HD = HS + 포도당","Mannitol = 두개내압 · 안압을 낮춤"],t:""},
+ {l:["본문: 공복 109 이하 정상 · 126 이상 당뇨 / 식후 2시간 139 이하 · 200 이상 당뇨","저혈당 60 이하 → 빨리 단 것 / 고혈당 130 이상 → 식이 조절","진단은 혈액검사로, 2회 반복 확인 ⚠ 기준이 자료 안에서 다름"],t:"저혈당 증상: 식은땀 · 졸림 · 배고픔 · 안절부절"}
+];
+var CMP=[
+ ["소독 vs 멸균","소독: 병원성균 파괴, 아포 제외 / 멸균: 병원성+비병원성, 아포 포함 (완전)"],
+ ["오염 vs 감염","오염: 멸균 상태가 깨져 더러워짐 (증식 아님) / 감염: 숙주 안에서 균이 증식"],
+ ["수축기 vs 이완기","수축기: 위 숫자, 최고혈압, 좌심실 수축 / 이완기: 아래 숫자, 최소혈압, 좌심실 이완"],
+ ["고혈압 vs 저혈압","고혈압: 140 이상 (이완기 90 이상) / 저혈압: 90 이하 또는 100/60 이하 ⚠"],
+ ["빈맥 · 서맥","맥박 100 이상 tachycardia / 60 이하 bradycardia"],
+ ["빈호흡 · 서호흡","호흡 24 이상 tachypnea / 10~12 이하 bradypnea"],
+ ["본태성 vs 2차성","본태성(1차성): 원인 불명, 90~95% / 2차성: 다른 병·약물이 원인, 5~10%"],
+ ["저혈당 vs 고혈당","저혈당: 60 이하, 식은땀·졸림 → 단 것 / 고혈당: 130 이상, 갈증·잦은 소변·아세톤 냄새 → 식이조절"],
+ ["S/A · G/A · L/A","척추마취=하반신 / 전신마취=전신, 의식 없음 / 국소마취=의식 깨어 있음"],
+ ["고압증기 · EO · 자비","고압증기: 120~130℃ 15분, 가장 효과적 / EO: 45~55℃, 열에 약한 물품, 유해 / 자비: 100℃, 완전 멸균 불가"],
+ ["tooth vs smooth","tooth: 이빨 있음, 장·혈관 금지 / smooth: 이빨 없음, 부드러운 조직"],
+ ["Mosquito vs Kelly","둘 다 straight·curved. Mosquito: fascia 고정 / Kelly: 입꼬리가 더 길고 지혈·지침기 등 다용도"],
+ ["Metzenbaum · cutting · iris","Metzenbaum: 조직 박리, 얇고 부드러움 / cutting: 봉합사·딱딱한 것 / iris: 성형외과·안과용 작은 가위"],
+ ["Betadine · Povidone · Alcohol","Betadine: 황갈색 외용 소독 / Povidone: 기구·넓은 피부, 개방성 상처 부적합 / Alcohol: 주사 전 피부, 70~75%"],
+ ["DS · DW · NS","DS: 포도당+염화나트륨 / DW: 포도당 / NS: 염화나트륨 (당 없음)"],
+ ["HS vs HD","HS: 하트만 (포도당 없음, 수술에서 주로) / HD: HS + 포도당"],
+ ["a.c vs p.c","a.c 식전 / p.c 식후"],
+ ["bid · tid · qid · q.d · qod","하루 2번 · 3번 · 4번 · 매일 1회 · 이틀마다(격일)"],
+ ["IV · ID · S.C","정맥주사 · 피내주사 · 피하주사"],
+ ["OS vs OS · OD · OU","OS: 정형외과(진료과) 또는 왼쪽 눈(눈 약어) / OD 오른쪽 눈 / OU 양쪽 눈"],
+ ["D/C vs D.C","D/C 퇴원 (discharge) / D.C 중단·중지 (discontinue)"],
+ ["I&D vs I&O","I&D 절개와 배액 / I&O 섭취량과 배설량"],
+ ["AU · AD · AS","양쪽 귀 · 오른쪽 귀 · 왼쪽 귀"]
+];
+function acadHtml(){
+  var SV={bp:'<div class="fig"><svg viewBox="0 0 320 120" role="img" aria-label="혈압 파형 그림"><path d="M10 95 C30 95 40 20 60 20 C80 20 85 80 105 88 C120 92 130 92 140 92 C160 92 170 20 190 20 C210 20 215 80 235 88 C250 92 270 92 310 92" fill="none" stroke="var(--ac)" stroke-width="3"/><line x1="10" y1="20" x2="310" y2="20" stroke="var(--er)" stroke-dasharray="4 4"/><line x1="10" y1="92" x2="310" y2="92" stroke="var(--ok)" stroke-dasharray="4 4"/><text x="14" y="14" font-size="11" fill="var(--er)">수축기 (가장 높을 때 · 좌심실 수축)</text><text x="14" y="112" font-size="11" fill="var(--ok)">이완기 (가장 낮을 때 · 좌심실 이완)</text></svg><small>혈압 파형 모식도 (직접 그린 단순 그림)</small></div>',bt:'<div class="fig"><svg viewBox="0 0 320 130" role="img" aria-label="체온계 종류별 범위"><g font-size="11" fill="var(--tx)"><text x="8" y="22">액와 체온계</text><text x="8" y="68">고막 체온계</text><text x="8" y="114">이마 체온계</text></g><line x1="105" y1="28" x2="310" y2="28" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="105" y1="74" x2="310" y2="74" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="105" y1="120" x2="310" y2="120" stroke="var(--fill)" stroke-width="10" stroke-linecap="round"/><line x1="145" y1="28" x2="215" y2="28" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><line x1="135" y1="74" x2="245" y2="74" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><line x1="145" y1="120" x2="215" y2="120" stroke="var(--ac)" stroke-width="10" stroke-linecap="round"/><g font-size="10" fill="var(--mu)"><text x="145" y="14">36.0~37.0</text><text x="135" y="60">35.8~38.0</text><text x="145" y="106">36.0~37.0</text></g></svg><small>학원 자료의 기기별 정상 범위 (℃) · 직접 그린 그림</small></div>',fl:'<div class="fig"><svg viewBox="0 0 320 90" role="img" aria-label="수액 세 가지 구분"><g font-size="11" text-anchor="middle"><rect x="6" y="8" width="96" height="62" rx="12" fill="var(--acs)"/><text x="54" y="30" fill="var(--ac)" font-weight="700">기초수액</text><text x="54" y="48" fill="var(--tx)">생리식염수</text><text x="54" y="62" fill="var(--tx)">포도당</text><rect x="112" y="8" width="96" height="62" rx="12" fill="var(--oks)"/><text x="160" y="30" fill="var(--ok)" font-weight="700">영양수액</text><text x="160" y="48" fill="var(--tx)">분지 아미노산</text><text x="160" y="62" fill="var(--tx)">(헤파비아 등)</text><rect x="218" y="8" width="96" height="62" rx="12" fill="var(--wns)"/><text x="266" y="30" fill="var(--wn)" font-weight="700">특수수액</text><text x="266" y="48" fill="var(--tx)">관류액</text><text x="266" y="62" fill="var(--tx)">혈장증량제</text></g></svg><small>수액 3가지 (학원 자료) · 직접 그린 그림</small></div>'};
+  var h='<p class="gh">🏫 학원 자료 요약 (학원 기준)</p><div class="acs"><b>학원에서 받은 실습 자료</b>를 일반 내용과 따로 모았어요. <mark class="hl">빨간 밑줄</mark> = 학원 자료에서 강조된 부분 · <b>⚠</b> = 자료 안에서 숫자가 서로 달라 선생님께 확인이 필요한 곳. 병원 지침이 항상 먼저예요. (사진 옮기는 과정에서 오타가 있을 수 있어요)</div>';
+  h+='<details class="tk"><summary><b>헷갈리는 것 비교</b><span class="pill n">비교표</span></summary><div class="tkb">'+CMP.map(function(r){return '<div class="std" style="flex-direction:column;gap:3px"><b>'+esc(r[0])+'</b><span style="text-align:left">'+esc(r[1])+'</span></div>'}).join("")+'</div></details>';
+  ACARD.forEach(function(c,ci){
+    h+='<details class="tk"><summary><b>'+esc(c.t)+'</b><span class="pill n">'+esc(c.tag)+'</span></summary><div class="tkb">';
+    if(CORE[ci])h+='<div class="core"><b>핵심 먼저</b><ul>'+CORE[ci].l.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+(CORE[ci].t?'<p>💡 '+esc(CORE[ci].t)+'</p>':'')+'</div>';
+    if(c.svg)h+=SV[c.svg];
+    c.secs.forEach(function(x){
+      h+='<h4>'+esc(x.h)+'</h4>';
+      if(x.rows)h+=x.rows.map(function(r){return '<div class="std"><b>'+hl(r[0])+'</b><span>'+hl(r[1])+'</span></div>'}).join("");
+      if(x.ul)h+='<ul>'+x.ul.map(function(p){return "<li>"+hl(p)+"</li>"}).join("")+'</ul>';
+      if(x.say)h+='<div class="say">'+esc(x.say)+'</div>';
+      if(x.svg)h+=SV[x.svg];
+      if(x.note)h+='<div class="'+(x.note.indexOf("⚠")===0?"warnx":"sub small")+'" style="'+(x.note.indexOf("⚠")===0?"":"margin:6px 2px")+'">'+esc(x.note)+'</div>';
+    });
+    if(HARD[ci])h+='<h4>어려운 말 · 영어 쉬운 풀이</h4>'+HARD[ci].map(function(r){return '<div class="std"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>'}).join("");
+    h+='</div></details>';
+  });
+  var hh='';
+  ACARD.forEach(function(c){var m=[];JSON.stringify(c.secs).replace(/⟦([^⟧]+)⟧/g,function(a,b){m.push(b)});if(m.length)hh+='<h4>'+esc(c.t)+'</h4><ul>'+m.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'});
+  h+='<details class="tk"><summary><b>빨간 밑줄 모아보기</b><span class="pill n">복습</span></summary><div class="tkb"><p class="sub small" style="margin:0 2px 6px">자료에서 강조된 부분만 모았어요.</p>'+hh+'</div></details>';
+  return h;
+}
+
+var aMode="sum",aQ="",aIdx=0,aFlip=false,aCat="all";
+var ACATS=[["all","전체"],["rx","투약 약어"],["dept","진료과·부서"],["clin","임상 약어"],["word","임상 단어"],["eq","기구"],["dress","드레싱카트"],["surg","수술명"],["fluid","수액"],["anes","마취"],["disinf","소독·멸균"],["etc","혈압·혈당 등"],["hard","어려운 말 풀이"]];
+function acat(t){var d=t.ds;
+  if(d.indexOf("(투약 약어)")>=0)return "rx";if(d.indexOf("(진료과·병원 부서 약어)")>=0)return "dept";if(d.indexOf("(임상 약어)")>=0)return "clin";
+  if(d.indexOf("임상에서 쓰는 영어 단어")>=0)return "word";if(d.indexOf("(기구)")>=0)return "eq";if(t.ko.indexOf("(드레싱카트)")>=0)return "dress";
+  if(d.indexOf("(수술명)")>=0)return "surg";if(d.indexOf("(수액)")>=0)return "fluid";if(d.indexOf("(마취)")>=0)return "anes";if(d.indexOf("(소독·멸균)")>=0)return "disinf";if(d.indexOf("(어려운 말)")>=0)return "hard";return "etc"}
+function renderAcad(){
+  var h='<header class="top"><div><p class="eyebrow">학원에서 받은 자료</p><h1>학원 <span class="em">🏫</span></h1></div></header>';
+  h+='<div class="seg"><button data-act="a-mode" data-v="sum" class="'+(aMode==="sum"?"on":"")+'">요약</button><button data-act="a-mode" data-v="dict" class="'+(aMode==="dict"?"on":"")+'">용어</button><button data-act="a-mode" data-v="cards" class="'+(aMode==="cards"?"on":"")+'">약어 암기</button></div>';
+  if(aMode==="sum")h+=acadHtml().replace('<p class="gh">🏫 학원 자료 요약 (학원 기준)</p>','');
+  else if(aMode==="dict")h+='<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="in" id="a-q" placeholder="약어, 한글, 영어, 기구 이름으로 검색" autocomplete="off" value="'+esc(aQ)+'"></div><div class="chips" id="a-chips"></div><p class="sub small" id="a-count" style="margin:0 2px 8px"></p><section class="card" id="a-list" style="padding:4px 18px"></section>';
+  else h+='<div id="a-box"></div>';
+  $("#v-acad").innerHTML=h;
+  if(aMode==="dict"){renderAcadChips();renderAcadList()}else if(aMode==="cards")renderAcadCards();
+}
+function renderAcadChips(){$("#a-chips").innerHTML=ACATS.map(function(c){return '<button class="chip'+(c[0]===aCat?" on":"")+'" data-act="a-cat" data-v="'+c[0]+'">'+c[1]+'</button>'}).join("")}
+function renderAcadList(){
+  var q=aQ.trim().toLowerCase().replace(/\s+/g,"");
+  var l=ACT.filter(function(t){if(aCat!=="all"&&acat(t)!==aCat)return false;return !q||(t.ko+" "+t.en+" "+t.ds).toLowerCase().replace(/\s+/g,"").indexOf(q)>=0});
+  $("#a-count").textContent=l.length+"개";
+  $("#a-list").innerHTML=l.length?l.map(function(t){return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p></div></div>'}).join(""):'<p class="empty">찾는 용어가 없어요.</p>';
+}
+function renderAcadCards(){
+  var n=ACAD.length;aIdx=(aIdx+n)%n;var x=ACAD[aIdx];
+  $("#a-box").innerHTML='<p class="sub small" style="text-align:center;margin:0 0 8px">'+(aIdx+1)+' / '+n+' · 카드를 누르면 뒤집혀요</p><div class="cardbox'+(aFlip?" back":"")+'" data-act="a-flip" role="button" tabindex="0">'+(aFlip?'<b>'+esc(x[1]+"\n"+x[2])+'</b>':'<small>약어</small><b>'+esc(x[0])+'</b>')+'</div><div class="row" style="display:flex;gap:10px;margin-top:12px"><button class="btn" style="flex:1" data-act="a-move" data-v="-1">← 이전</button><button class="btn" style="flex:1" data-act="a-move" data-v="1">다음 →</button></div>';
+}
+function renderTasks(){
+  var h='<header class="top"><div><p class="eyebrow">현장 가이드</p><h1>업무 <span class="em">🩺</span></h1></div></header><p class="sub" style="margin:-6px 2px 4px">병원 지침과 담당 선생님 설명이 항상 먼저예요.</p>';
+  var used={};
+  h+=refHtml();
+  TGROUPS.forEach(function(g){
+    h+='<p class="gh">'+esc(g[0])+'</p>';
+    g[1].forEach(function(name){
+      TASKS.forEach(function(x,i){if(x.t===name){used[i]=1;h+=taskHtml(x)}});
+    });
+  });
+  TASKS.forEach(function(x,i){if(!used[i])h+=taskHtml(x)});
+  $("#v-tasks").innerHTML=h;
+}
+function taskHtml(x){
+  var h='<details class="tk"><summary><b>'+esc(x.t)+'</b>'+(x.tag?'<span class="pill n">'+esc(x.tag)+'</span>':"")+'</summary><div class="tkb">';
+  if(x.jar&&x.jar.length)h+='<h4>자주 듣는 말</h4><div class="jar">'+x.jar.map(function(j){return '<span class="pill"><b>'+esc(j[0])+'</b>&nbsp;'+esc(j[1])+'</span>'}).join("")+'</div>';
+  if(x.prep&&x.prep.length)h+='<h4>준비물</h4><ul>'+x.prep.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ul>';
+  if(x.steps&&x.steps.length)h+='<h4>순서</h4><ol>'+x.steps.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ol>';
+  if(x.std&&x.std.length)h+='<h4>기준</h4>'+x.std.map(function(s){return '<div class="std"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join("");
+  if(x.warn&&x.warn.length)h+='<h4>주의</h4><ul>'+x.warn.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ul>';
+  if(x.say)h+='<h4>이렇게 보고해요</h4><div class="say">'+esc(x.say)+'</div>';
+  return h+'</div></details>';
+}
+
+/* ===== 더보기 ===== */
+var checkS=store.get("pm-check3",{});
+function renderMore(){
+  var hs=hospitals(),ar=archived(),dayOpts="";
+  for(var x=5;x<=10;x+=0.5)dayOpts+='<option value="'+x+'"'+(x===dayHours()?" selected":"")+'>'+x+'시간</option>';
+  if(dayHours()%0.5!==0||dayHours()<5||dayHours()>10)dayOpts+='<option value="'+dayHours()+'" selected>'+dayHours()+'시간</option>';
+  var done=0,total=0;CHECK.forEach(function(g,gi){g.items.forEach(function(it,ii){total++;if(checkS[gi+"-"+ii])done++})});
+  var fs=store.get("pm-fs",100),th=store.get("pm-theme","auto"),last=store.get("pm-lastbackup",0);
+  var h='<header class="top"><div><p class="eyebrow">설정·준비</p><h1>더보기 <span class="em">🎀</span></h1></div></header>';
+  var cp=curPal();h+='<p class="sect">나만의 스타일 🎨</p><section class="card"><div class="field"><span>내 이름 (홈 화면에서 불러 드려요)</span><input class="in" id="s-nick" maxlength="8" placeholder="예: 민지" value="'+esc(store.get("pm-nick",""))+'"></div><div class="field" style="margin-bottom:0"><span>테마 색</span><div class="pals">'+PALS.map(function(p){return '<button class="pal'+(p[0]===cp[0]?" on":"")+'" data-act="pal" data-v="'+p[0]+'"><i style="background:'+p[2]+'"></i>'+p[1]+' '+p[3]+'</button>'}).join("")+'</div></div></section>';
+  h+='<p class="sect">실습장소</p><div class="menu">';
+  h+=hs.map(function(p){var d=ddayRaw(p.end);return '<button data-act="place-edit" data-id="'+esc(p.id)+'"><span><b>'+esc(p.name)+'</b><br><span class="sub small">'+esc(ORGNAME[p.org]||"유형 미정")+' · '+(p.date||"?")+' ~ '+(p.end||"종료일 없음")+'</span></span>'+(d?'<span class="pill'+(d.n<0?" n":"")+'">'+d.label+'</span>':'<span class="sub">›</span>')+'</button>'}).join("");
+  h+='<button data-act="place-new"><b style="color:var(--ac)">+ 실습장소 추가</b></button></div>';
+  if(ar.length)h+='<details class="fold"><summary>삭제한 실습장소 '+ar.length+'</summary><div class="fb">'+ar.map(function(p){return '<div class="item"><div class="tx"><b>'+esc(p.name)+'</b></div><button class="btn sm" data-act="place-restore" data-id="'+esc(p.id)+'">복원</button></div>'}).join("")+'</div></details>';
+  h+='<p class="sect">실습 설정</p><section class="card"><div class="field"><span>하루 실습 시간 (점심·식사 뺀 시간)</span><select class="sel" id="s-dayh">'+dayOpts+'</select></div><p class="sub small" style="margin:-4px 0 14px">학원이 인정하는 하루 시간이에요. 예: 9시~17시에 점심 1시간이면 7시간.</p><div class="field" style="margin-bottom:0"><span>실습 요일</span><div class="dchips" id="s-days">'+[1,2,3,4,5,6,0].map(function(d){return '<button data-act="day" data-v="'+d+'" class="'+(getDays().indexOf(d)>=0?"on":"")+'">'+DAYN[d]+'</button>'}).join("")+'</div></div></section>';
+  h+='<p class="sect">준비 체크리스트 · '+done+' / '+total+'</p><section class="card"><div class="prog"><i style="width:'+(total?Math.round(done/total*100):0)+'%"></i></div>';
+  CHECK.forEach(function(g,gi){
+    h+='<h3 style="margin:16px 0 4px">'+esc(g.g)+'</h3>';
+    g.items.forEach(function(it,ii){var on=checkS[gi+"-"+ii];h+='<button class="chk" data-act="chk" data-k="'+gi+"-"+ii+'"><span class="ck'+(on?" on":"")+'">✓</span><span style="flex:1'+(on?";color:var(--mu);text-decoration:line-through":"")+'">'+esc(it)+'</span></button>'});
+  });
+  h+='</section>';
+  h+=guideHtml();
+  h+='<p class="sect">화면</p><section class="card"><div class="field"><span>글자 크기</span><div class="seg" style="margin:0">'+[[100,"보통"],[115,"크게"],[130,"아주 크게"]].map(function(x){return '<button data-act="fs" data-v="'+x[0]+'" class="'+(fs===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div></div><div class="field" style="margin-bottom:0"><span>화면 색</span><div class="seg" style="margin:0">'+[["auto","자동"],["light","밝게"],["dark","어둡게"]].map(function(x){return '<button data-act="theme" data-v="'+x[0]+'" class="'+(th===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div></div></section>';
+  h+='<p class="sect">백업·복원</p><section class="card"><p class="sub small" style="margin-bottom:12px">'+(last?"마지막 백업: "+Math.floor((Date.now()-last)/864e5)+"일 전":"아직 백업한 적이 없어요.")+' 기록은 이 폰의 브라우저 안에만 저장돼요. 가끔 백업 파일을 받아 두면 폰을 바꿔도 되살릴 수 있어요.</p><div class="two"><button class="btn pri" data-act="backup">백업 파일 저장</button><button class="btn" data-act="restore">불러오기</button></div><input type="file" id="b-file" accept=".json,application/json,text/plain" style="display:none"></section>';
+  h+='<p class="sect">기타</p><div class="menu"><button data-act="reset"><b style="color:var(--er)">기록 모두 지우기</b><span class="sub">›</span></button></div>';
+  h+='<p class="sub small" style="text-align:center;margin:18px 0 6px">실습 노트 · 버전 '+VERSION+'<br>인터넷 없이 이 기기에서만 동작해요. 기록은 참고용이며 공식 기록이 아니에요.<br>내용은 교과 수준의 일반 정리이고, 병원 지침과 학원 교재가 우선이에요.</p>';
+  $("#v-more").innerHTML=h;
+}
+function guideHtml(){
+  return '<p class="sect">실습 기준·주의</p>'+
+  '<details class="fold"><summary>시간 기준</summary><div class="fb"><ul><li>실습은 780시간 이상이며, 병원급 의료기관에서 400시간 이상 채워야 해요.</li><li>병원급 400시간 + 의원급·보건소 380시간으로 채우거나, 병원급에서 780시간 모두 채워도 돼요. 이름이 ㅇㅇ병원이면 병원급, ㅇㅇ의원이면 의원급이에요.</li><li>훈련기관 실습은 최대 234시간(30%)까지 인정되고 나머지 546시간은 의료기관에서 해야 해요. 인정되는 훈련기관은 요건이 있으니 학원에 확인하세요.</li><li>실습장소 목록은 이론 과정이 끝나기 약 한 달 전에 학원이 줘요.</li></ul></div></details>'+
+  '<details class="fold"><summary>실습장소 유형별</summary><div class="fb"><table><tr><th>유형</th><th>많이 접하는 일</th><th>알아 둘 점</th></tr><tr><td>요양병원</td><td>활력징후, 혈당, 욕창, 기저귀, 치매 케어, 낙상</td><td>병원급이라 400시간 요건에 해당</td></tr><tr><td>요양원</td><td>식사·배설 보조, 체위변경, 치매 케어</td><td>의료기관 실습으로 인정되는지 학원에 먼저 확인</td></tr><tr><td>종합병원 병동</td><td>입퇴원 절차, 수술 전후 간호, 격리실 출입</td><td>감염관리와 병동 체계를 배우기 좋음</td></tr><tr><td>의원</td><td>접수·수납, 진료 보조, 예방접종 준비, 외래 응대</td><td>병원급 400시간은 별도로 채워야 함</td></tr></table><p style="margin-top:10px">통근 거리, 근무 시간대(주말·야간), 점심·휴게 방식을 먼저 확인하세요. 실습장소는 중간에 바뀌기도 해요.</p></div></details>'+
+  '<details class="fold"><summary>할 수 있는 일, 없는 일</summary><div class="fb"><p>간호조무사는 의료인이 아니며 원칙적으로 간호사를 보조하는 간호보조행위만 해요. 예외적으로 의원급에서만 진료보조행위가 허용돼요. 실습생은 이보다 훨씬 좁게 봐야 해요.</p><ul><li>지시받지 않았거나 자신 없는 침습적 처치(주사, 투약 등)는 하지 않아요.</li><li>모르면 "해 본 적 없습니다. 보고 배우겠습니다"라고 말해요.</li><li>환자 정보를 카톡, SNS, 실습 후기에 올리지 않고 복도나 엘리베이터에서도 말하지 않아요.</li><li>환자 사진·영상은 찍지 않고, 병실이나 처치 중에는 휴대폰을 쓰지 않아요. 병원 규칙이 우선이에요.</li><li>치매·섬망 환자가 화를 내면 반박하지 않고 안정시키며 간호사를 불러요.</li><li>환자를 일으키거나 옮길 때 혼자 무리하지 않고 도움을 불러요. 환자 낙상과 내 허리 부상을 함께 막아요.</li><li>출석, 실습 시간, 서명은 사실대로 적어요. 대리 서명이나 시간을 늘려 적는 일은 이수 인정에 문제가 될 수 있어요.</li><li>요양병원 등에서는 임종 환자를 만날 수 있어 마음의 준비가 필요해요.</li></ul></div></details>'+
+  '<details class="fold"><summary>이수증명서 확인</summary><div class="fb"><ul><li>병원장 또는 의원장의 직인(도장)이 찍혔는가</li><li>생년월일이 주민번호 앞자리와 일치하는가</li><li>발급일자가 실습 만료일보다 늦거나 같은가 (더 빠르면 인정 안 됨)</li><li>총 780시간 이상이고 병원급이 400시간 이상인가</li></ul><p>매일 출결을 확인하고 누적 시간을 본인도 기록해 두세요.</p></div></details>'+
+  '<details class="fold"><summary>현실적인 주의점</summary><div class="fb"><ul><li>실습생 업무가 배움보다 보조 노동에 치우칠 수 있어요. 간호사가 처치할 때 옆에서 보고, 이유를 묻고, 퇴근 후 메모를 정리하며 스스로 배울 기회를 찾아요.</li><li>교육 내용이 현저히 부실하거나 부당한 일을 시키면 혼자 삭이지 말고 학원 실습 담당자에게 먼저 알려요.</li><li>폭언, 성희롱, 부당한 대우를 겪으면 날짜와 상황을 메모해 두고 학원 실습 담당자에게 알려요.</li><li>열, 설사, 기침, 발진이 있으면 출근 전에 학원과 실습장소에 먼저 연락해요. 환자와 다른 사람에게 옮길 수 있어요.</li><li>임종이나 사고를 겪은 뒤 마음이 힘들면 혼자 참지 말고 담당자나 학원에 이야기해요.</li></ul></div></details>';
+}
+
+/* ===== 장소 시트 ===== */
+function openPlace(id){
+  var m=id?memo.filter(function(x){return x.id===id})[0]:null;
+  openSheet(m?"실습장소 수정":"실습장소 추가",'<div class="field"><span>병원 이름</span><input class="in" id="p-name" placeholder="예: 서울대정병원" value="'+esc(m?m.name:"")+'"></div><div class="field"><span>유형</span><select class="sel" id="p-org">'+Object.keys(ORGNAME).map(function(k){return '<option value="'+k+'"'+((m?m.org:"hosp")===k?" selected":"")+'>'+ORGNAME[k]+'</option>'}).join("")+'</select></div><div class="two"><div class="field"><span>시작일</span><input class="in" type="date" id="p-start" value="'+esc(m?(m.date||""):today())+'"></div><div class="field"><span>종료일</span><input class="in" type="date" id="p-end" value="'+esc(m&&m.end?m.end:"")+'"></div></div><div class="two"><button class="btn pri" data-act="place-save" data-id="'+esc(id||"")+'">저장</button>'+(m?'<button class="btn dng" data-act="place-del" data-id="'+esc(id)+'">삭제</button>':"")+'</div>');
+}
+
+/* ===== 백업 ===== */
+function buildBackup(){
+  return JSON.stringify({app:"pm",v:1,at:Date.now(),memo:memo,star:store.get("pm-star",{}),known:store.get("pm-known2",{}),srs:store.get("pm-srs",{}),check:store.get("pm-check",{}),
+    set:{days:getDays(),dayh:dayHours(),dday:1,fs:store.get("pm-fs",100),theme:store.get("pm-theme","auto"),pal:store.get("pm-pal","pink"),nick:store.get("pm-nick","")},
+    v2:{known3:known3,check3:checkS}});
+}
+function manualBackup(){
+  var text=buildBackup();
+  try{
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+    a.download="병원실습백업_"+today()+".json";document.body.appendChild(a);a.click();a.remove();
+    store.set("pm-lastbackup",Date.now());toast("백업 파일을 저장했어요");render();
+  }catch(e){toast("파일 저장이 막혔어요. 다른 브라우저(크롬)에서 열어 주세요")}
+}
+function importBackup(text){
+  try{
+    var b=JSON.parse(text);if(!b||b.app!=="pm"||!Array.isArray(b.memo))throw new Error("bad");
+    var map={};memo.forEach(function(m){map[m.id]=m});
+    b.memo.forEach(function(r){if(r&&typeof r.id==="string"&&typeof r.kind==="string"){if(!isDate(r.date)&&!r.del&&r.kind!=="place"&&r.kind!=="term")r.date=today();var l=map[r.id];if(!l||(r.ts||0)>(l.ts||0))map[r.id]=r}});
+    memo=Object.keys(map).map(function(k){return map[k]});
+    function mergeObj(key,src){if(src&&typeof src==="object"){var cur=store.get(key,{}),k;for(k in src)if(src[k])cur[k]=true;store.set(key,cur);return cur}return store.get(key,{})}
+    star=mergeObj("pm-star",b.star);mergeObj("pm-known2",b.known);
+    if(b.set){
+      if(typeof b.set.dayh==="number"&&b.set.dayh>0&&b.set.dayh<=12)store.set("pm-dayh",b.set.dayh);
+      if(Array.isArray(b.set.days)&&b.set.days.length)store.set("pm-days",b.set.days);
+      if([100,115,130].indexOf(b.set.fs)>=0)store.set("pm-fs",b.set.fs);
+      if(["auto","light","dark"].indexOf(b.set.theme)>=0)store.set("pm-theme",b.set.theme);
+      if(PALS.some(function(p){return p[0]===b.set.pal}))store.set("pm-pal",b.set.pal);
+      if(typeof b.set.nick==="string")store.set("pm-nick",b.set.nick.slice(0,8));
+    }
+    if(b.v2){known3=mergeObj("pm-known3",b.v2.known3);checkS=mergeObj("pm-check3",b.v2.check3)}
+    applyLook();save();render();toast("백업을 불러왔어요 ("+live().length+"개 기록)");
+  }catch(e){toast("백업 파일을 읽지 못했어요")}
+}
+
+/* ===== 화면 설정 ===== */
+function applyLook(){
+  document.documentElement.setAttribute("data-pal",curPal()[0]);
+  var fs=store.get("pm-fs",100);if([100,115,130].indexOf(fs)<0)fs=100;
+  document.documentElement.style.fontSize=fs+"%";
+  var th=store.get("pm-theme","auto"),r=document.documentElement;
+  if(th==="light"||th==="dark")r.setAttribute("data-theme",th);else r.removeAttribute("data-theme");
+}
+
+/* ===== 이벤트 ===== */
+var H={
+  "att-today":function(){var b=totalHours();attApply(today(),"",dayHours());var a=totalHours();burst();toast(cheerAfter(b,a))},
+  "att-open":function(a){openAtt(a.getAttribute("data-d"))},
+  "cal-prev":function(){var y=+attM.slice(0,4),m=+attM.slice(5,7)-1;if(m<1){m=12;y--}attM=y+"-"+pad(m);renderHome()},
+  "cal-next":function(){var y=+attM.slice(0,4),m=+attM.slice(5,7)+1;if(m>12){m=1;y++}attM=y+"-"+pad(m);renderHome()},
+  "a-st":function(a){aS=a.getAttribute("data-v");aRefresh()},
+  "a-minus":function(){aH=Math.max(0.5,aH-0.5);aRefresh()},
+  "a-plus":function(){aH=Math.min(24,aH+0.5);aRefresh()},
+  "a-save":function(){
+    if(aMulti){var ds=aMulti,st=aS,hv=aH,snap=JSON.stringify(memo);aMulti=null;closeSheet();ds.forEach(function(x){attApply(x,st,hv,true)});selMode=false;sel={};commit();if(st!=="absent")burst();
+      toast(ds.length+"일을 "+(st==="absent"?"결석":(st?STATUSNAME[st]+" ":"출석 ")+fh(hv)+"시간")+"으로 기록했어요",function(){memo=JSON.parse(snap);commit()},10000);return}
+    var d=aD,s=aS,v=aH;closeSheet();attApply(d,s,v);if(s!=="absent")burst();toast(dlabel(d)+" "+(s==="absent"?"결석":fh(v)+"시간")+" 기록했어요")},
+  "a-clear":function(){
+    if(aMulti){var ds=aMulti,snap=JSON.stringify(memo);aMulti=null;closeSheet();ds.forEach(function(x){attClear(x,true)});selMode=false;sel={};commit();toast(ds.length+"일의 출석을 지웠어요",function(){memo=JSON.parse(snap);commit()},10000);return}
+    var d=aD;closeSheet();attClear(d);toast("출석을 지웠어요 (쉬는 날처럼 합산 안 해요)")},
+  "a-memo":function(){recDate=aD;recMode="day";closeSheet();go("rec")},
+  "fill-missed":function(){
+    var un=unmarkedDays();if(!un.length)return;var snap=JSON.stringify(memo);
+    un.forEach(function(u){attApply(u.date,"",dayHours(),true)});commit();
+    toast(un.length+"일을 출석으로 기록했어요. 쉰 날이면 달력에서 그 날을 눌러 지워 주세요",function(){memo=JSON.parse(snap);commit()},10000);
+  },
+  "sel-start":function(){selMode=true;sel={};renderHome()},
+  "sel-cancel":function(){selMode=false;sel={};renderHome()},
+  "sel-toggle":function(a,e){if(e&&e.detail>0)return;var d=a.getAttribute("data-d");if(sel[d])delete sel[d];else sel[d]=1;renderHome()},
+  "sel-clear":function(){sel={};renderHome()},
+  "sel-unmarked":function(){unmarkedDays().forEach(function(u){sel[u.date]=1});if(!Object.keys(sel).length)toast("기록 안 한 실습일이 없어요");renderHome()},
+  "sel-weekdays":function(){var y=+attM.slice(0,4),m=+attM.slice(5,7),nd=new Date(y,m,0).getDate(),t=today();for(var i=1;i<=nd;i++){var k=y+"-"+pad(m)+"-"+pad(i);if(k<=t&&isWk(k))sel[k]=1}renderHome()},
+  "sel-apply":function(){var ds=Object.keys(sel).sort();if(!ds.length){toast("날짜를 먼저 골라 주세요");return}openAtt(ds[0],ds)},
+  "backup":function(){manualBackup()},
+  "restore":function(){var f=$("#b-file");if(f)f.click()},
+  "go-more":function(){go("more")},
+  /* 기록 */
+  "r-mode":function(a){recMode=a.getAttribute("data-v");renderRec()},
+  "r-prev":function(){recDate=addDays(recDate,-1);renderRec()},
+  "r-next":function(){recDate=addDays(recDate,1);renderRec()},
+  "r-pick":function(){openSheet("날짜 고르기",'<div class="field"><input class="in" type="date" id="r-pd" value="'+recDate+'"></div><div class="two"><button class="btn pri" data-act="r-pdgo">이동</button><button class="btn" data-act="r-pdtoday">오늘</button></div>')},
+  "r-pdgo":function(){var v=$("#r-pd").value;if(isDate(v))recDate=v;closeSheet();renderRec()},
+  "r-pdtoday":function(){recDate=today();closeSheet();renderRec()},
+  "r-kind":function(a){recKind=a.getAttribute("data-v");$$("#r-kinds button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===recKind)});$("#r-text").placeholder=PH[recKind]},
+  "r-place":function(){
+    var hs=hospitals();openSheet("실습장소 고르기",'<div class="menu" style="box-shadow:none;background:none">'+hs.map(function(h){return '<button data-act="r-place-set" data-n="'+esc(h.name)+'"><b>'+esc(h.name)+'</b>'+(h.name===curPlace()?'<span class="pill">선택됨</span>':"")+'</button>'}).join("")+'</div>');
+  },
+  "r-place-set":function(a){store.set("pm-place",a.getAttribute("data-n"));closeSheet();renderRec()},
+  "r-add":function(){
+    var ta=$("#r-text"),v=ta.value.trim();if(!v){toast("내용을 먼저 적어 주세요");ta.focus();return}
+    var it={id:uid(),kind:recKind,text:v,date:recDate,ts:Date.now()},pl=curPlace();
+    if(pl){it.place=pl;var h=hospitals().filter(function(x){return x.name===pl})[0];if(h&&h.org)it.org=h.org}
+    if(recKind==="todo")it.done=false;
+    memo.push(it);save();ta.value="";renderRecList();ta.focus();
+  },
+  "r-done":function(a){var m=memo.filter(function(x){return x.id===a.getAttribute("data-id")})[0];if(m){m.done=!m.done;m.ts=Date.now();save();renderRecList()}},
+  "r-edit":function(a){openEdit(a.getAttribute("data-id"))},
+  "r-filter":function(a){recFilter=a.getAttribute("data-v");renderRecList()},
+  "r-copy":function(){
+    var it=recItems(),pl=placeFor(recDate),ex=dayInfo()[recDate],head=dlabel(recDate)+(pl?" · "+pl:"")+(ex&&ex.h?" · "+fh(ex.h)+"시간":"");
+    var SEC=[["실습 내용",["log"]],["배운 점",["learn"]],["질문·주의",["ask","warn"]],["기타",["free","know","rule","mentor"]]],out=[head];
+    SEC.forEach(function(sc){
+      var l=it.filter(function(m){return sc[1].indexOf(m.kind)>=0});
+      if(l.length)out.push("","["+sc[0]+"]");
+      l.forEach(function(m){out.push("- "+m.text)});
+    });
+    copyText(out.join("\n"),function(ok){toast(ok?"복사했어요. 일지에 붙여 넣거나 옮겨 적으세요":"복사가 막혔어요")});
+  },
+  "e-save":function(a){
+    var m=memo.filter(function(x){return x.id===a.getAttribute("data-id")})[0];if(!m)return;
+    var v=$("#e-text").value.trim(),d=$("#e-date").value;if(!v){toast("내용이 비어 있어요");return}
+    m.text=v;if(isDate(d))m.date=d;m.ts=Date.now();closeSheet();commit();
+  },
+  "e-del":function(a){
+    var id=a.getAttribute("data-id"),snap=JSON.stringify(memo);
+    memo=memo.map(function(m){return m.id===id?{id:m.id,kind:m.kind,del:1,ts:Date.now()}:m});closeSheet();commit();
+    toast("삭제했어요",function(){memo=JSON.parse(snap);commit()});
+  },
+  /* 용어 */
+  "a-mode":function(a){aMode=a.getAttribute("data-v");renderAcad()},
+  "a-cat":function(a){aCat=a.getAttribute("data-v");renderAcadChips();renderAcadList()},
+  "a-flip":function(){aFlip=!aFlip;renderAcadCards()},
+  "a-move":function(a){aIdx+=parseInt(a.getAttribute("data-v"),10);aFlip=false;renderAcadCards()},
+  "t-mode":function(a){tMode=a.getAttribute("data-v");renderTerms()},
+  "t-cat":function(a){tCat=a.getAttribute("data-v");renderTermChips();renderTermList()},
+  "star":function(a){var k=a.getAttribute("data-key");if(star[k])delete star[k];else star[k]=true;store.set("pm-star",star);a.classList.toggle("on",!!star[k]);if(tMode==="dict")renderTermList()},
+  "term-new":function(){openTerm("")},
+  "term-edit":function(a){openTerm(a.getAttribute("data-id"))},
+  "term-save":function(a){
+    var ko=$("#tm-ko").value.trim();if(!ko){toast("용어를 적어 주세요");return}
+    var id=a.getAttribute("data-id"),m=id?memo.filter(function(x){return x.id===id})[0]:null;
+    if(!m){m={id:uid(),kind:"term",date:today()};memo.push(m)}
+    m.ko=ko;m.en=$("#tm-en").value.trim();m.ds=$("#tm-ds").value.trim();m.cat=$("#tm-cat").value;m.ts=Date.now();
+    closeSheet();save();renderTerms();toast("내 용어를 저장했어요");
+  },
+  "term-del":function(a){
+    var id=a.getAttribute("data-id"),snap=JSON.stringify(memo);
+    memo=memo.map(function(m){return m.id===id?{id:m.id,kind:m.kind,del:1,ts:Date.now()}:m});closeSheet();save();renderTerms();
+    toast("삭제했어요",function(){memo=JSON.parse(snap);save();renderTerms()});
+  },
+  "c-deck":function(a){cDeck=a.getAttribute("data-v");cIdx=0;cFlip=false;cOrder=null;renderCards()},
+  "c-only":function(){cOnly=!cOnly;cIdx=0;cFlip=false;renderCards()},
+  "c-shuffle":function(){var p=cardPool().map(function(c){return c.id});for(var i=p.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=p[i];p[i]=p[j];p[j]=t}cOrder=p;cIdx=0;cFlip=false;renderCards()},
+  "c-flip":function(){cFlip=!cFlip;renderCards()},
+  "c-know":function(){var p=cardPool(),c=p[cIdx];if(!c)return;known3[c.id]=true;store.set("pm-known3",known3);if(cOnly){cFlip=false;renderCards()}else cMove(1)},
+  "c-again":function(){var p=cardPool(),c=p[cIdx];if(!c)return;delete known3[c.id];store.set("pm-known3",known3);cMove(1)},
+  "c-prev":function(){cMove(-1)},
+  "c-next":function(){cMove(1)},
+  /* 더보기 */
+  "place-new":function(){openPlace("")},
+  "place-edit":function(a){openPlace(a.getAttribute("data-id"))},
+  "place-save":function(a){
+    var name=$("#p-name").value.trim(),org=$("#p-org").value,s=$("#p-start").value,e=$("#p-end").value;
+    if(!name){toast("병원 이름을 적어 주세요");return}
+    if(s&&e&&e<s){toast("종료일이 시작일보다 빨라요");return}
+    var id=a.getAttribute("data-id"),dup=hospitals().some(function(h){return h.name===name&&h.id!==id});
+    if(dup){toast("같은 이름의 실습장소가 이미 있어요");return}
+    var m=id?memo.filter(function(x){return x.id===id})[0]:null;
+    if(!m){m={id:uid(),kind:"place"};memo.push(m);store.set("pm-place",name)}
+    else if(m.name!==name){var old=m.name;memo.forEach(function(x){if(x.place===old)x.place=name})}
+    m.name=name;m.org=org;m.date=s||undefined;m.end=e||undefined;m.ts=Date.now();
+    closeSheet();commit();toast("실습장소를 저장했어요");
+  },
+  "place-del":function(a){
+    var id=a.getAttribute("data-id");memo.forEach(function(m){if(m.id===id){m.archived=true;m.ts=Date.now()}});closeSheet();commit();
+    toast("삭제했어요. 더보기에서 복원할 수 있어요",function(){memo.forEach(function(m){if(m.id===id){m.archived=false;m.ts=Date.now()}});commit()});
+  },
+  "place-restore":function(a){var id=a.getAttribute("data-id");memo.forEach(function(m){if(m.id===id){m.archived=false;m.ts=Date.now()}});commit()},
+  "day":function(a){
+    var d=+a.getAttribute("data-v"),cur=getDays(),i=cur.indexOf(d);
+    if(i>=0){if(cur.length===1){toast("실습 요일은 하나 이상 필요해요");return}cur.splice(i,1)}else cur.push(d);
+    store.set("pm-days",cur);renderMore();
+  },
+  "chk":function(a){var k=a.getAttribute("data-k");if(checkS[k])delete checkS[k];else checkS[k]=true;store.set("pm-check3",checkS);renderMore()},
+  "fs":function(a){store.set("pm-fs",+a.getAttribute("data-v"));applyLook();renderMore()},
+  "pal":function(a){store.set("pm-pal",a.getAttribute("data-v"));applyLook();renderMore();burst()},
+  "theme":function(a){store.set("pm-theme",a.getAttribute("data-v"));applyLook();renderMore()},
+  "reset":function(){
+    openSheet("기록 모두 지우기",'<p class="sub" style="margin-bottom:12px">메모, 실습장소, 출석 기록, 별표, 암기 표시, 체크가 모두 지워져요. 지우기 직전에 백업 파일을 자동으로 받고, 지운 뒤 12초 안에는 되돌릴 수 있어요.</p><div class="field"><span>확인하려면 "지우기"라고 입력</span><input class="in" id="x-in" autocomplete="off" placeholder="지우기"></div><button class="btn dng wide" id="x-go" data-act="x-go" disabled>모두 지우기</button>');
+    $("#x-in").addEventListener("input",function(){$("#x-go").disabled=this.value.trim()!=="지우기"});
+  },
+  "x-go":function(){
+    var snap={memo:JSON.stringify(memo),star:JSON.stringify(star),known:JSON.stringify(known3),chk:JSON.stringify(checkS)};
+    manualBackup();closeSheet();
+    memo=[];star={};known3={};checkS={};store.set("pm-star",star);store.set("pm-known3",known3);store.set("pm-check3",checkS);save();render();
+    toast("기록을 모두 지웠어요",function(){memo=JSON.parse(snap.memo);star=JSON.parse(snap.star);known3=JSON.parse(snap.known);checkS=JSON.parse(snap.chk);store.set("pm-star",star);store.set("pm-known3",known3);store.set("pm-check3",checkS);save();render()},12000);
+  }
+};
+/* 달력 위를 밀어서 여러 날 선택 */
+var drag=null;
+function dragApply(){
+  var a=drag.start<=drag.cur?drag.start:drag.cur,z=drag.start<=drag.cur?drag.cur:drag.start,s2=JSON.parse(JSON.stringify(drag.base)),d=a,g=0;
+  while(d<=z&&g<70){if(drag.mode==="add"){if(d===drag.start||isWk(d))s2[d]=1}else delete s2[d];d=addDays(d,1);g++}
+  sel=s2;
+  $$("#att-grid button[data-d]").forEach(function(b){b.classList.toggle("sel",!!sel[b.getAttribute("data-d")])});
+  var c=$(".selrow .cnt"),n=Object.keys(sel).length;if(c)c.textContent=n?n+"일 선택됨":"날짜를 누르거나 밀어서 고르세요";
+  var ap=$("[data-act=sel-apply]");if(ap)ap.disabled=!n;
+}
+document.addEventListener("pointerdown",function(e){
+  if(!selMode)return;var b=e.target.closest&&e.target.closest("#att-grid button[data-d]");if(!b||b.disabled)return;
+  var k=b.getAttribute("data-d");drag={start:k,cur:k,mode:sel[k]?"del":"add",base:JSON.parse(JSON.stringify(sel))};dragApply();
+});
+document.addEventListener("pointermove",function(e){
+  if(!drag)return;var el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest&&el.closest("#att-grid button[data-d]");
+  if(!b)return;var k=b.getAttribute("data-d");if(k!==drag.cur){drag.cur=k;dragApply()}
+});
+function endDrag(){if(!drag)return;drag=null;renderHome()}
+document.addEventListener("pointerup",endDrag);document.addEventListener("pointercancel",endDrag);
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("[data-act]");if(!a||a.disabled)return;
+  var f=H[a.getAttribute("data-act")];if(f)f(a,e);
+});
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.id==="a-q"){aQ=t.value;renderAcadList();return}
+  if(t.id==="t-q"){tQ=t.value;renderTermList()}
+  else if(t.id==="r-q"){recQ=t.value;renderRecList()}
+});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.id==="s-dayh"){store.set("pm-dayh",parseFloat(t.value));toast("하루 "+t.value+"시간으로 계산해요")}
+  else if(t.id==="s-nick"){store.set("pm-nick",t.value.trim().slice(0,8));toast("저장했어요")}
+  else if(t.id==="b-file"&&t.files&&t.files[0]){var r=new FileReader();r.onload=function(){importBackup(String(r.result))};r.readAsText(t.files[0]);t.value=""}
+});
+
+/* ===== 폰 뒤로가기 ===== */
+(function(){
+  var armed=false,exitArm=false;
+  function arm(){
+    if(armed)return;armed=true;
+    try{if(history.state&&(history.state.base||history.state.app))return;history.replaceState({base:1},"");history.pushState({app:1},"")}catch(e){}
+  }
+  document.addEventListener("pointerdown",arm,{once:true,capture:true});
+  window.addEventListener("popstate",function(e){
+    if(sheetOpen){closeSheet(true);return}
+    if(!(e.state&&e.state.base))return;
+    var h=location.hash.replace("#","");
+    if(h&&h!=="home"&&routes.indexOf(h)>=0){location.hash="#home";return}
+    if(exitArm){exitArm=false;history.back();return}
+    exitArm=true;toast("한 번 더 누르면 종료돼요");
+    try{history.pushState({app:1},"")}catch(err){}
+    setTimeout(function(){exitArm=false},2500);
+  });
+})();
+
+/* 자정이 지나면 오늘 표시를 새로 */
+var lastToday=today();
+function dayRoll(){var t=today();if(t===lastToday)return;if(recDate===lastToday)recDate=t;if(attM===lastToday.slice(0,7))attM=t.slice(0,7);lastToday=t;render()}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)dayRoll()});
+window.addEventListener("focus",dayRoll);
+
+applyLook();renderTasks();show();
+})();
+
+</script>
+</body>
+</html>
