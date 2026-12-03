@@ -301,7 +301,7 @@ var store={
   get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 };
-var VERSION="4.0.0 · 2026.12.03";
+var VERSION="4.1.2 · 2026.12.03";
 var GOAL=780,HGOAL=400;
 
 /* ===== 데이터 ===== */
@@ -1670,7 +1670,7 @@ function renderTermChips(){
   $("#t-chips").innerHTML=CATS.map(function(c){return '<button class="chip'+(c[0]===tCat?" on":"")+'" data-act="t-cat" data-v="'+c[0]+'">'+c[1]+'</button>'}).join("");
 }
 function termHtml(t){
-  return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p>'+rdLine(t)+(t.my?'<button class="link" data-act="term-edit" data-id="'+esc(t.id)+'">수정</button>':"")+'</div>'+(onlyAbbr(rdBase(t.ko))?"":spkBtn(t.en))+'<button class="star'+(star[t.key]?" on":"")+'" data-act="star" data-key="'+esc(t.key)+'" aria-label="별표">★</button></div>';
+  return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+speakify(esc(t.ds))+'</p>'+rdLine(t)+(t.my?'<button class="link" data-act="term-edit" data-id="'+esc(t.id)+'">수정</button>':"")+'</div>'+(onlyAbbr(rdBase(t.ko))?"":spkBtn(t.en))+'<button class="star'+(star[t.key]?" on":"")+'" data-act="star" data-key="'+esc(t.key)+'" aria-label="별표">★</button></div>';
 }
 function termList(){
   var q=tQ.trim().toLowerCase().replace(/\s+/g,"");
@@ -1995,19 +1995,30 @@ function DICTW(){
     var ab=e.match(/\(([A-Za-z0-9]+)\)/);if(ab)put(ab[1],{m:ko,f:base});
   });
   ACAD.forEach(function(a){put(a[0],{m:a[1],f:a[2]});String(a[2]).split(/[,]/).forEach(function(w){w=w.trim();if(/^[A-Za-z][A-Za-z0-9' \-]*$/.test(w)&&w.length>=4)put(w,{m:a[1]})})});
+  function putF(k,e){k=wkey(k);var a=_wd[k]||(_wd[k]=[]);for(var q=0;q<a.length;q++)if(a[q].m===e.m){a.splice(q,1);break}a.unshift(e)}
+  putF("rr",{m:"호흡수",f:"respiratory rate"});putF("pr",{m:"맥박수",f:"pulse rate"});putF("bt",{m:"체온",f:"body temperature"});putF("pp2",{m:"식후 2시간 혈당",f:"postprandial 2h"});
+  put("spo2",{m:"산소포화도",f:"oxygen saturation"});put("kf94",{m:"보건용 마스크 (KF94 등급)"});put("needlestick",{m:"바늘 찔림 사고"});put("droplet",{m:"비말(침방울) 전파"});put("airborne",{m:"공기 전파"});put("contact",{m:"접촉 전파"});put("foley",{m:"폴리 카테터(소변줄)"});
   return _wd;
 }
 function speakify(html){
   var W="[A-Za-z][A-Za-z0-9'\\-]*",U="(?:[A-Za-z](?:\\.[A-Za-z])+|[A-Z]{1,4}(?:\\/[A-Z]{1,4})+|"+W+")";
   var re=new RegExp(U+"(?: "+U+")*","g"),D=DICTW();
-  var parts=html.split(/(<[^>]+>|&[a-z]+;|&#\d+;)/),skip=0;
+  var parts=html.split(/(<[^>]+>|&[a-z]+;|&#\d+;)/),skip=0,blk=[],cur=[],bt=[];
+  parts.forEach(function(p,ix){
+    if(p&&p.charAt(0)==="<"){if(/^<\/?(div|li|p|h4|summary|details|ul|ol|tr|td|header|section)[ >]/i.test(p)){cur.forEach(function(j){blk[j]=cur})
+      cur=[];}return}
+    cur.push(ix);bt[ix]=p||"";
+  });
+  cur.forEach(function(j){blk[j]=cur});
+  function btxt(ix){var a=blk[ix]||[];return a.map(function(j){return bt[j]}).join("").replace(/\s+/g,"")}
   for(var i=0;i<parts.length;i++){
     var p=parts[i];if(!p)continue;
     if(p.charAt(0)==="<"){
-      if(/^<(summary|svg|mark)/i.test(p))skip++;else if(/^<\/(summary|svg|mark)/i.test(p))skip=Math.max(0,skip-1);
+      if(/^<(summary|svg|mark|button|label|textarea|select|a)[ >]/i.test(p))skip++;else if(/^<\/(summary|svg|mark|button|label|textarea|select|a)>/i.test(p))skip=Math.max(0,skip-1);
       continue;
     }
     if(p.charAt(0)==="&"||skip)continue;
+    var btx=btxt(i);
     parts[i]=p.replace(re,function(m){
       var toks=m.split(" "),out=[],q=0;
       while(q<toks.length){
@@ -2015,6 +2026,8 @@ function speakify(html){
         for(var n=Math.min(4,toks.length-q);n>=1;n--){
           var ph=toks.slice(q,q+n).join(" "),k=wkey(ph);
           if(k.length>=2&&!hasK(SPK_SKIP,k)&&!/^[a-z]{1,2}$/.test(ph)&&hasK(D,k)){
+            var shown=D[k].some(function(e){var mm=String(e.m).replace(/[\s()]/g,"");return mm.length<=14&&mm.length>=1&&btx.indexOf(mm)>=0});
+            if(shown){for(var z=0;z<n;z++)out.push(toks[q+z]);q+=n;hit=1;break}
             out.push('<span class="wd" data-act="wd" data-w="'+esc(ph)+'">'+ph+'</span>');q+=n;hit=1;break;
           }
         }
@@ -2088,7 +2101,7 @@ function renderAcadList(){
   var q=aQ.trim().toLowerCase().replace(/\s+/g,"");
   var l=ACT.filter(function(t){if(aCat!=="all"&&acat(t)!==aCat)return false;return !q||(t.ko+" "+t.en+" "+t.ds+" "+rdRead(t.ko)).toLowerCase().replace(/\s+/g,"").indexOf(q)>=0});
   $("#a-count").textContent=l.length+"개";
-  $("#a-list").innerHTML=l.length?l.map(function(t){return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p>'+rdLine(t)+'</div>'+(onlyAbbr(rdBase(t.ko))?"":spkBtn(t.en))+'</div>'}).join(""):'<p class="empty">찾는 용어가 없어요.</p>';
+  $("#a-list").innerHTML=l.length?l.map(function(t){return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+speakify(esc(t.ds))+'</p>'+rdLine(t)+'</div>'+(onlyAbbr(rdBase(t.ko))?"":spkBtn(t.en))+'</div>'}).join(""):'<p class="empty">찾는 용어가 없어요.</p>';
 }
 function renderAcadCards(){
   var n=ACAD.length;aIdx=(aIdx+n)%n;var x=ACAD[aIdx];
@@ -2105,7 +2118,7 @@ function renderTasks(){
     });
   });
   TASKS.forEach(function(x,i){if(!used[i])h+=taskHtml(x)});
-  $("#v-tasks").innerHTML=h;
+  $("#v-tasks").innerHTML=speakify(h);
 }
 function taskHtml(x){
   var h='<details class="tk"><summary><b>'+esc(x.t)+'</b>'+(x.tag?'<span class="pill n">'+esc(x.tag)+'</span>':"")+'</summary><div class="tkb">';
