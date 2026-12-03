@@ -131,6 +131,8 @@ h3{font-size:1rem;font-weight:700}
 .spk{flex:none;width:40px;height:40px;border-radius:12px;font-size:1.1rem;background:transparent;border:0;cursor:pointer;opacity:.75}
 .spk:active{opacity:1;background:var(--ln)}
 .spk.sm{width:30px;height:30px;font-size:.85rem;vertical-align:middle;margin-left:2px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.rd{display:block;margin-top:4px;color:var(--mu);font-size:.8rem;line-height:1.5}.rd b{color:var(--tx);font-weight:700}.rd i{font-style:normal}
+.std b i.en{font-style:normal;color:var(--mu);font-weight:600;font-size:.85em}
 .cardbox{position:relative}.cardbox .spk{position:absolute;top:10px;right:10px;width:46px;height:46px;font-size:1.3rem}
 .star.on{color:#ffb300}
 .cardbox{background:var(--card);border-radius:28px;box-shadow:var(--sh);min-height:260px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;margin-bottom:14px}
@@ -288,7 +290,7 @@ var store={
   get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 };
-var VERSION="3.3.0 · 2026.12.03";
+var VERSION="3.5.0 · 2026.12.03";
 var GOAL=780,HGOAL=400;
 
 /* ===== 데이터 ===== */
@@ -1591,6 +1593,29 @@ function allTerms(){
   var my=live().filter(function(m){return m.kind==="term"&&m.ko}).map(function(m){return {cat:m.cat||"rec",ko:m.ko,en:m.en||"",ds:m.ds||"",key:"my:"+m.id,my:true,id:m.id}});
   return my.concat(TERMS);
 }
+/* 영어·약어 한글 읽기 + 원래 말 */
+var RDL={A:"에이",B:"비",C:"씨",D:"디",E:"이",F:"에프",G:"지",H:"에이치",I:"아이",J:"제이",K:"케이",L:"엘",M:"엠",N:"엔",O:"오",P:"피",Q:"큐",R:"알",S:"에스",T:"티",U:"유",V:"브이",W:"더블유",X:"엑스",Y:"와이",Z:"제트","1":"원","2":"투","0":"제로"};
+var RDO={"Pt":"피티","Tx":"티엑스","Sx":"에스엑스","Cx":"씨엑스","Dx":"디엑스","Px":"피엑스","Fx":"에프엑스","BaE":"비에이이","qh / a.h":"큐에이치","dyspnea":"디스프니어","hyperpnea":"하이퍼프니어","arrhythmia":"어리드미아","hemovac":"헤모백","scalpel":"스칼펠","blade":"블레이드","fascia":"파시아","coagulation":"코애귤레이션","suction":"석션","Foley catheter":"폴리 카테터","indicator tape":"인디케이터 테이프","Forcep-Jar":"포셉 자","osmotic diuretics":"오스모틱 다이유레틱스","bilirubin":"빌리루빈","lactate":"락테이트","I&O":"아이앤오","I&D":"아이앤디","hr":"아워","ht":"하이트","Wt":"웨이트","amp":"앰플","amt":"어마운트","aq":"아쿠아","Tab":"타블렛","stat":"스탯","cap":"캡슐","inj":"인젝션","Med":"메드","supp":"서포지토리","para":"파라","grav":"그라비다","gtt":"거트","syr.":"시럽","syr":"시럽","adm.":"어드미션","Uro":"유로","Ped":"피디","V":"브이 (바이알)","c":"씨 (with, '위드'로 읽음)","aa":"에이에이","hook":"후크","saw":"소","drill":"드릴","Hct":"에이치씨티","Mannitol":"만니톨","Albumin":"알부민","Kypho":"카이포","bovie":"보비","Metzenbaum":"멧젠바움","Mosquito":"모스키토","Kelly":"켈리","Kocher":"코허","Allis":"앨리스","knife / mess":"나이프 / 메스","mess":"메스","cutting scissor":"커팅 시저","iris scissor":"아이리스 시저","Irris scissor":"아이리스 시저","cut scissor":"컷 시저","tooth forceps":"투스 포셉","smooth forceps":"스무스 포셉","sponge-holding forceps":"스펀지 홀딩 포셉","tissue forceps":"티슈 포셉","hemostatic forceps":"헤모스태틱 포셉","Towel clamp":"타월 클램프","suction tip":"석션 팁","retractor":"리트랙터","곡반 · bowl · tray":"볼 · 트레이","Mayo stand":"메이요 스탠드","dressing cart":"드레싱 카트","Betadine":"베타딘","Alcohol":"알코올","Boric-acid":"보릭 애시드","Povidone":"포비돈","long Forcep-Jar":"롱 포셉 자","Gauze":"거즈","Pus pan":"퍼스 팬","Elastic Bandage":"일래스틱 밴디지","Plaster":"플라스터","Stapler":"스테이플러","Remover":"리무버","Steri-Strip":"스테리 스트립","Fix roll":"픽스 롤","culture tube":"컬처 튜브","Ringer's Lactated":"링거 락테이티드","DW":"디더블유","bid":"비아이디","tid":"티아이디","qid":"큐아이디","prn":"피알엔","qod":"큐오디","X-ray":"엑스레이","qd":"큐디","hs":"에이치에스","ac":"에이씨","pc":"피씨","ad lib":"애드 립","L-tube":"엘 튜브","Rx":"알엑스"};
+var RDLAT={"bid":"bis in die (하루 두 번)","tid":"ter in die (하루 세 번)","qid":"quater in die (하루 네 번)","qd":"quaque die (매일)","q.d":"quaque die (매일)","qod":"quaque altera die (이틀에 한 번)","q.h":"quaque hora (매시간)","qh / a.h":"quaque hora (매시간)","prn":"pro re nata (필요할 때)","h.s":"hora somni (잠자는 시간)","hs":"hora somni (잠자는 시간)","a.c":"ante cibum (밥 먹기 전)","ac":"ante cibum (밥 먹기 전)","p.c":"post cibum (밥 먹은 후)","pc":"post cibum (밥 먹은 후)","c":"cum (라틴어 '~와 함께')","PO":"per os (입으로)","NPO":"nil per os (입으로 아무것도 없음)","aa":"ana (각각)","grav":"gravida (임신한)","aq":"aqua (물)","stat":"statim (즉시)"};
+function rdKo(w){
+  var o=w.replace(/[^A-Za-z0-9]/g,"").split("");
+  return o.map(function(ch){return RDL[ch.toUpperCase()]||ch}).join("");
+}
+function rdBase(k){return k.replace(/\s*\([^)]*\)\s*$/,"").trim()}
+function rdLine(t){
+  var k=t.ko,b=rdBase(k);
+  if(/[ㄱ-힣]/.test(b)&&!RDO[k]&&!RDO[b])return "";
+  var r=RDO[k]||RDO[b];
+  if(!r){
+    var tok=b.split(/[\s]+/)[0],core=tok.replace(/[^A-Za-z0-9]/g,"");
+    var up=/^[A-Z0-9]{1,7}$/.test(core)||/[.\/]/.test(tok);
+    if(b.indexOf(" ")>=0&&!/^[A-Z]{1,5}(\/[A-Z]{1,5})$/.test(b))up=false;
+    if(up&&core.length>=1&&core.length<=7)r=rdKo(core);
+  }
+  if(!r)return "";
+  var lt=RDLAT[k]||RDLAT[b]||"";
+  return '<small class="rd">읽기 <b>'+esc(r)+'</b>'+(lt?' · 원래 말 <i>'+esc(lt)+'</i>':'')+'</small>';
+}
 /* 발음 듣기 */
 function spkClean(en){
   var t=String(en||"").replace(/[\u3131-\u318E\uAC00-\uD7A3]+/g," ").replace(/[()→,;·]/g," ");
@@ -1628,7 +1653,7 @@ function renderTermChips(){
   $("#t-chips").innerHTML=CATS.map(function(c){return '<button class="chip'+(c[0]===tCat?" on":"")+'" data-act="t-cat" data-v="'+c[0]+'">'+c[1]+'</button>'}).join("");
 }
 function termHtml(t){
-  return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p>'+(t.my?'<button class="link" data-act="term-edit" data-id="'+esc(t.id)+'">수정</button>':"")+'</div>'+spkBtn(t.en)+'<button class="star'+(star[t.key]?" on":"")+'" data-act="star" data-key="'+esc(t.key)+'" aria-label="별표">★</button></div>';
+  return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p>'+rdLine(t)+(t.my?'<button class="link" data-act="term-edit" data-id="'+esc(t.id)+'">수정</button>':"")+'</div>'+spkBtn(t.en)+'<button class="star'+(star[t.key]?" on":"")+'" data-act="star" data-key="'+esc(t.key)+'" aria-label="별표">★</button></div>';
 }
 function termList(){
   var q=tQ.trim().toLowerCase().replace(/\s+/g,"");
@@ -1884,7 +1909,8 @@ var HARD=[
 10:[["아미노산","단백질을 이루는 기본 영양 성분"],["지질","지방 성분"],["무기질","칼슘·철 같은 미네랄"],["세포외액","세포 바깥에 있는 체액 (혈액·조직 사이 액)"],["조직간액","세포와 세포 사이를 채운 액체"],["염화나트륨 · 염화칼륨 · 염화칼슘","소금 종류의 전해질 (나트륨·칼륨·칼슘)"],["락트산나트륨","몸의 산성 정도를 맞추는 성분"],["정맥주사 · 피하주사","혈관으로 · 피부 밑으로 주사"],["대사성 산증","몸 대사 때문에 피가 산성 쪽으로 기움"]],
 11:[["고장성 · 고삼투압성","몸 체액보다 진한 상태"],["저장성 탈수","수분보다 염분이 더 많이 빠진 탈수"],["다뇨증","소변이 비정상적으로 많이 나옴"],["bilirubin","빌리루빈. 간·담즙과 관련된 노란 색소 (수치가 오르면 황달)"],["lactate","젖산. 수치가 오르면 몸이 산성 쪽으로 기움"],["등장성 · 저장성","체액과 농도가 같음 · 더 묽음"],["적절히 증감","상태에 따라 알맞게 늘리거나 줄임"]]
 };Object.keys(X).forEach(function(k){HARD[k]=HARD[k].concat(X[k])})})();
-HARD.forEach(function(l){l.forEach(function(x){ACT.push({cat:"ac",ko:x[0],en:"",ds:""+x[1]+" (어려운 말)",key:"ac:h:"+x[0]})})});
+var ENM={"징후": "sign", "심맥관": "cardiovascular", "진단적 검사": "diagnostic test", "투여": "administration", "상완동맥": "brachial artery", "청진법": "auscultation", "촉진법": "palpation", "커프 (만세트)": "cuff", "말초저항": "peripheral resistance", "동맥경화": "arteriosclerosis", "체위": "position", "액와": "axilla", "직장": "rectum", "고막": "tympanic membrane", "본태성 (1차성)": "essential (primary)", "2차성": "secondary", "유병률": "prevalence", "심박출량": "cardiac output", "관상동맥": "coronary artery", "뇌졸중": "stroke", "신부전": "renal failure", "합병증": "complication", "부신": "adrenal gland", "협심증": "angina pectoris", "심근경색": "myocardial infarction (MI)", "좌심실 비대": "left ventricular hypertrophy (LVH)", "이뇨제": "diuretic", "삼투압": "osmotic pressure", "혈전": "thrombus", "심계항진": "palpitation", "통풍": "gout", "발기부전": "erectile dysfunction (ED)", "서맥": "bradycardia", "고립성 수축기 고혈압": "isolated systolic hypertension", "평활근": "smooth muscle", "레닌": "renin", "안지오텐신": "angiotensin", "말초혈관": "peripheral vessel", "항울혈제": "decongestant", "코카인 · 암페타민": "cocaine · amphetamine", "선천성 심장질환": "congenital heart disease", "부신 종양": "adrenal tumor", "아스피린": "aspirin", "실신": "syncope", "현기증": "dizziness", "빈혈": "anemia", "속발성": "secondary", "기립성": "orthostatic", "쇼크": "shock", "교감신경 자극제": "sympathomimetic", "탄력 스타킹": "elastic stockings", "판막증": "valvular heart disease", "심근염 · 심낭염": "myocarditis · pericarditis", "패혈증": "sepsis", "독극물 중독": "poisoning", "전도 장애": "conduction disorder", "좌심실 기능장애": "left ventricular dysfunction", "대동맥 협착": "aortic stenosis", "정맥 폐색": "venous obstruction", "애디슨병": "Addison's disease", "점액수종": "myxedema", "전해질 이상": "electrolyte imbalance", "요붕증": "diabetes insipidus", "부신피질 부전": "adrenocortical insufficiency", "저알도스테론 혈증": "hypoaldosteronism", "크롬친화세포증": "pheochromocytoma", "다발성 경화증": "multiple sclerosis (MS)", "근위축성 측색경화증": "amyotrophic lateral sclerosis (ALS)", "당뇨병성 신경증": "diabetic neuropathy", "자율신경계": "autonomic nervous system", "파킨슨 병": "Parkinson's disease", "영양실조": "malnutrition", "골격근": "skeletal muscle", "아포": "spore", "병원성균": "pathogen", "숙주": "host", "내시경": "endoscope", "분비물": "secretion", "개방성 상처": "open wound", "인화성": "flammable", "휘발성": "volatile", "항곰팡이": "antifungal", "습진": "eczema", "박리": "dissection", "절제": "resection", "봉합사": "suture", "지혈": "hemostasis", "견인": "retraction", "강": "cavity", "디스크 (추간판)": "intervertebral disc", "탈출": "herniation", "인대": "ligament", "섬유륜": "annulus fibrosus", "경막외강": "epidural space", "카테터": "catheter", "골시멘트": "bone cement", "압박골절": "compression fracture", "경피적": "percutaneous", "융합": "fusion", "고주파": "radiofrequency (RF)", "나사못 고정": "pedicle screw fixation", "수핵": "nucleus pulposus", "추간판": "intervertebral disc", "경추 · 요추 · 후요부": "cervical · lumbar spine", "척추체": "vertebral body", "연동운동": "peristalsis", "가스배출": "flatus", "도뇨": "urinary catheterization", "뇌척수액": "cerebrospinal fluid (CSF)", "중추신경": "central nervous system (CNS)", "침윤": "infiltration", "말초신경": "peripheral nerve", "신경총": "plexus", "폐렴": "pneumonia", "배뇨": "urination", "위장관": "GI tract", "표면 마취": "topical anesthesia", "정맥 마취": "intravenous anesthesia", "비경구": "parenteral", "점적": "drip", "전해질": "electrolyte", "희석": "dilution", "영양수액": "parenteral nutrition", "혈장증량제": "plasma expander", "두개내압": "intracranial pressure (ICP)", "안내압": "intraocular pressure (IOP)", "저알부민혈증": "hypoalbuminemia", "출혈성 쇼크": "hemorrhagic shock", "아미노산": "amino acid", "지질": "lipid", "무기질": "mineral", "세포외액": "extracellular fluid (ECF)", "조직간액": "interstitial fluid", "정맥주사 · 피하주사": "IV · SC injection", "대사성 산증": "metabolic acidosis", "등장성": "isotonic", "울혈성 심부전": "congestive heart failure (CHF)", "핍뇨": "oliguria", "무뇨": "anuria", "산증": "acidosis", "젖산혈증": "lactic acidosis", "내당불내증": "glucose intolerance", "간성혼수": "hepatic coma", "티아민": "thiamine (vitamin B1)", "아디슨병": "Addison's disease", "고질소혈증": "azotemia", "순환허탈": "circulatory collapse", "정맥염": "phlebitis", "요독증": "uremia", "울혈 · 폐울혈": "congestion · pulmonary congestion", "고장성 · 고삼투압성": "hypertonic · hyperosmolar", "저장성 탈수": "hypotonic dehydration", "다뇨증": "polyuria", "등장성 · 저장성": "isotonic · hypotonic", "공복": "fasting", "당화혈색소": "HbA1c", "공복혈당장애": "impaired fasting glucose (IFG)", "포도당": "glucose", "인슐린": "insulin", "내분비계": "endocrine system", "과호흡": "hyperventilation", "혼수": "coma"};
+HARD.forEach(function(l){l.forEach(function(x){ACT.push({cat:"ac",ko:x[0],en:ENM[x[0]]||"",ds:""+x[1]+" (어려운 말)",key:"ac:h:"+x[0]})})});
 
 var CORE=[
  {l:["V/S는 BP·P·R·BT 4가지 — 건강 상태 변화를 보는 지표","측정이 필요한 때 7가지: 입원, 수술 전후, 약물 투여 전후, 몸 상태가 갑자기 나빠질 때 등","기록 순서 BP-P-R-T → 120/80-88-20-36.5℃"],t:"기록은 '혈압-맥박-호흡-체온' 순서로 외우면 쉬워요."},
@@ -1968,7 +1994,7 @@ function acadHtml(){
       if(x.svg)h+=SV[x.svg];
       if(x.note)h+='<div class="'+(x.note.indexOf("⚠")===0?"warnx":"sub small")+'" style="'+(x.note.indexOf("⚠")===0?"":"margin:6px 2px")+'">'+esc(x.note)+'</div>';
     });
-    if(HARD[ci])h+='<h4>어려운 말 · 영어 쉬운 풀이</h4>'+HARD[ci].map(function(r){return '<div class="std"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>'}).join("");
+    if(HARD[ci])h+='<h4>어려운 말 · 영어 쉬운 풀이</h4>'+HARD[ci].map(function(r){return '<div class="std"><b>'+esc(r[0])+(ENM[r[0]]?'<i class="en"> '+esc(ENM[r[0]])+'</i>':'')+'</b><span>'+esc(r[1])+'</span></div>'}).join("");
     h+='</div></details>';
   });
   var hh='';
@@ -1997,7 +2023,7 @@ function renderAcadList(){
   var q=aQ.trim().toLowerCase().replace(/\s+/g,"");
   var l=ACT.filter(function(t){if(aCat!=="all"&&acat(t)!==aCat)return false;return !q||(t.ko+" "+t.en+" "+t.ds).toLowerCase().replace(/\s+/g,"").indexOf(q)>=0});
   $("#a-count").textContent=l.length+"개";
-  $("#a-list").innerHTML=l.length?l.map(function(t){return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p></div>'+spkBtn(t.en)+'</div>'}).join(""):'<p class="empty">찾는 용어가 없어요.</p>';
+  $("#a-list").innerHTML=l.length?l.map(function(t){return '<div class="term"><div class="b"><strong>'+esc(t.ko)+'</strong>'+(t.en?'<em>'+esc(t.en)+'</em>':"")+'<p>'+esc(t.ds)+'</p>'+rdLine(t)+'</div>'+spkBtn(t.en)+'</div>'}).join(""):'<p class="empty">찾는 용어가 없어요.</p>';
 }
 function renderAcadCards(){
   var n=ACAD.length;aIdx=(aIdx+n)%n;var x=ACAD[aIdx];
